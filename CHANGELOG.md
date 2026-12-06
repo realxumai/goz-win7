@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-06
+
+Unofficial Windows 7 SP1 x64 fork of [goz-gui](https://github.com/mustafaahci/goz-gui) and the [goz](https://github.com/mustafaahci/goz) engine; not affiliated with or endorsed by the upstream authors. MIT-licensed; see NOTICE. Engine commit `b27fdb3`.
+
 ### Fixed
 
 - On Windows 7 the daemon's FILE_LAYOUT bootstrap pass is unsupported, so the ENUM fallback left sizes and dates unknown and `metadata_pending` was never cleared: the status bar kept saying "Reading sizes and dates…" forever and the 大小 / 修改日期 columns stayed blank. The daemon now stats the unresolved FRNs after a build or rebuild, fills the sizes and dates, clears the flag and sums folder sizes, so the columns populate and the status clears.
@@ -63,7 +67,8 @@ The first release: a native Windows front end for [goz-win7](https://github.com/
 - Settings in `%APPDATA%\goz-win7-gui`, or beside the exe for portable use (a `goz-win7-gui.ini` there with `app_data=0`).
 - With goz-win7d v0.7.0 or newer: live results from goz-win7d's change notifications instead of polling; Date Created, Date Accessed, Attributes and Date Recently Changed columns and sorting by them; folder sizes; Options → Indexes; and Everything 1.5's search syntax (OR, NOT, groups, modifiers, macros), with `content:` terms anywhere in it.
 
-[Unreleased]: https://github.com/realxumai/goz-win7/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/realxumai/goz-win7/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/realxumai/goz-win7/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/realxumai/goz-win7/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mustafaahci/goz-gui/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mustafaahci/goz-gui/releases/tag/v0.1.0
