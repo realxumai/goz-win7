@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- On Windows 7 the daemon's FILE_LAYOUT bootstrap pass is unsupported, so the ENUM fallback left sizes and dates unknown and `metadata_pending` was never cleared: the status bar kept saying "Reading sizes and dates…" forever and the 大小 / 修改日期 columns stayed blank. The daemon now stats the unresolved FRNs after a build or rebuild, fills the sizes and dates, clears the flag and sums folder sizes, so the columns populate and the status clears.
+
 ## [0.3.0] - 2026-12-06
 
 ### Changed
