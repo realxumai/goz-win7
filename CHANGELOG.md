@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
 ### Added
 
 - **New Window** in the tray icon's right-click menu (Show Window, New Window, Options, Exit).
@@ -76,7 +78,8 @@ The first release: a native Windows front end for [goz-win7](https://github.com/
 - Settings in `%APPDATA%\goz-win7-gui`, or beside the exe for portable use (a `goz-win7-gui.ini` there with `app_data=0`).
 - With goz-win7d v0.7.0 or newer: live results from goz-win7d's change notifications instead of polling; Date Created, Date Accessed, Attributes and Date Recently Changed columns and sorting by them; folder sizes; Options → Indexes; and Everything 1.5's search syntax (OR, NOT, groups, modifiers, macros), with `content:` terms anywhere in it.
 
-[Unreleased]: https://github.com/realxumai/goz-win7/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/realxumai/goz-win7/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/realxumai/goz-win7/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/realxumai/goz-win7/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/realxumai/goz-win7/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mustafaahci/goz-gui/compare/v0.1.0...v0.2.0

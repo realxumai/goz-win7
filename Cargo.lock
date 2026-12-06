@@ -62,7 +62,7 @@ dependencies = [
 
 [[package]]
 name = "goz-gui"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "goz-core",
  "goz-winfs",

@@ -47,6 +47,6 @@ It writes `dist/goz-win7-v<version>-win7-x64.zip` and `dist/SHA256SUMS.txt`. `WI
 Releases are made by [`.github/workflows/release.yml`](../.github/workflows/release.yml) when a version tag is pushed:
 
 1. Set the version in `Cargo.toml` and move the `[Unreleased]` notes in [`CHANGELOG.md`](../CHANGELOG.md) under a section for it.
-2. Tag and push: `git tag v0.3.1 && git push origin v0.3.1`.
+2. Tag and push: `git tag v0.4.0 && git push origin v0.4.0`.
 
 The workflow checks that the tag matches `Cargo.toml`, checks out the engine fork `goz-win7-engine` as `../goz` (branch `win7`), builds both for `x86_64-win7-windows-msvc`, runs the import gate, runs `cargo xtask dist`, and publishes a GitHub Release with `goz-win7-vX.Y.Z-win7-x64.zip`, `SHA256SUMS.txt`, `LICENSE`, `NOTICE` and `THIRD_PARTY_LICENSES.txt`. The release text is that version's section of `CHANGELOG.md` followed by GitHub's generated notes; a tag with a `-` (`v0.3.0-rc.1`) is marked as a pre-release. There is no MSI/WiX path.
