@@ -375,7 +375,8 @@ pub struct Settings {
 }
 
 /// Running in the background, the tray icon and the global hotkeys, under
-/// Everything's key names and with its defaults (all off).
+/// Everything's key names. `Default` is all off; [`Settings::default`] turns
+/// the tray behavior on for a new settings file, as Everything does.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Background {
     /// `run_in_background`: closing the window hides it; goz-gui keeps
@@ -388,6 +389,11 @@ pub struct Background {
     /// `single_click_tray`: one click on the tray icon shows the window
     /// (otherwise a double-click).
     pub single_click_tray: bool,
+    /// `toggle_window_from_tray_icon`: a click on the tray icon hides a
+    /// window in front instead of showing it (Everything's default: off;
+    /// a click brings the window forward, as a notification-area icon
+    /// conventionally does).
+    pub toggle_window_from_tray_icon: bool,
     /// `toggle_window_key` and `show_window_key`: global hotkeys, as a
     /// hotkey control holds them (virtual key in the low byte, `HOTKEYF_*`
     /// in the high byte); 0 for none.
@@ -432,7 +438,19 @@ impl Default for Settings {
             ini_backup: true,
             csv_backup: true,
             places: Places::default(),
-            background: Background::default(),
+            // Everything's out-of-the-box behavior: closing the window leaves
+            // the program at the tray icon, which a click brings forward.
+            background: Background {
+                run_in_background: true,
+                show_tray_icon: true,
+                minimize_to_tray: true,
+                single_click_tray: true,
+                // A tray click shows the window unless this opts into
+                // Everything's hide-when-in-front toggle.
+                toggle_window_from_tray_icon: false,
+                toggle_window_key: 0,
+                show_window_key: 0,
+            },
             filter_bar: false,
             zoom: crate::zoom::DEFAULT,
             live_update_ms: LIVE_UPDATE_MS,
@@ -562,6 +580,44 @@ impl Settings {
         };
         let r = d.bookmark_remember;
         let remember = |key: &str, default: bool| flag(ini, key).unwrap_or(default);
+        // v0.3.1 and earlier wrote all four tray keys as 0 into a new
+        // settings file; a file without the newer toggle key is theirs, so
+        // it gets Everything's defaults once. A file that has the key keeps
+        // every tray value as written.
+        let legacy_tray = ini.get("toggle_window_from_tray_icon").is_none()
+            && [
+                "run_in_background",
+                "show_tray_icon",
+                "minimize_to_tray",
+                "single_click_tray",
+            ]
+            .iter()
+            .all(|key| flag(ini, key) == Some(false));
+        let background = if legacy_tray {
+            Background {
+                run_in_background: true,
+                show_tray_icon: true,
+                minimize_to_tray: true,
+                single_click_tray: true,
+                toggle_window_from_tray_icon: false,
+                toggle_window_key: hotkey(ini, "toggle_window_key"),
+                show_window_key: hotkey(ini, "show_window_key"),
+            }
+        } else {
+            Background {
+                run_in_background: flag(ini, "run_in_background")
+                    .unwrap_or(d.background.run_in_background),
+                show_tray_icon: flag(ini, "show_tray_icon").unwrap_or(d.background.show_tray_icon),
+                minimize_to_tray: flag(ini, "minimize_to_tray")
+                    .unwrap_or(d.background.minimize_to_tray),
+                single_click_tray: flag(ini, "single_click_tray")
+                    .unwrap_or(d.background.single_click_tray),
+                toggle_window_from_tray_icon: flag(ini, "toggle_window_from_tray_icon")
+                    .unwrap_or(d.background.toggle_window_from_tray_icon),
+                toggle_window_key: hotkey(ini, "toggle_window_key"),
+                show_window_key: hotkey(ini, "show_window_key"),
+            }
+        };
         Settings {
             window,
             maximized: flag(ini, "maximized").unwrap_or(d.maximized),
@@ -623,17 +679,7 @@ impl Settings {
             ini_backup: flag(ini, "ini_backup").unwrap_or(d.ini_backup),
             csv_backup: flag(ini, "csv_backup").unwrap_or(d.csv_backup),
             places: Places::from_keys(|k| ini.get(k)),
-            background: Background {
-                run_in_background: flag(ini, "run_in_background")
-                    .unwrap_or(d.background.run_in_background),
-                show_tray_icon: flag(ini, "show_tray_icon").unwrap_or(d.background.show_tray_icon),
-                minimize_to_tray: flag(ini, "minimize_to_tray")
-                    .unwrap_or(d.background.minimize_to_tray),
-                single_click_tray: flag(ini, "single_click_tray")
-                    .unwrap_or(d.background.single_click_tray),
-                toggle_window_key: hotkey(ini, "toggle_window_key"),
-                show_window_key: hotkey(ini, "show_window_key"),
-            },
+            background,
             filter_bar: flag(ini, "filters_visible").unwrap_or(d.filter_bar),
             zoom: number(ini, "zoom").map_or(d.zoom, crate::zoom::clamp),
             live_update_ms: number(ini, "live_update_interval_ms")
@@ -752,6 +798,10 @@ impl Settings {
         put("show_tray_icon", bit(b.show_tray_icon));
         put("minimize_to_tray", bit(b.minimize_to_tray));
         put("single_click_tray", bit(b.single_click_tray));
+        put(
+            "toggle_window_from_tray_icon",
+            bit(b.toggle_window_from_tray_icon),
+        );
         put("toggle_window_key", b.toggle_window_key.to_string());
         put("show_window_key", b.show_window_key.to_string());
         put("ini_backup", bit(self.ini_backup));
@@ -870,6 +920,79 @@ mod tests {
         size_column_pos=2\r\nsize_column_width=96\r\nlast_write_time_column_visible=1\r\n\
         last_write_time_column_pos=3\r\nlast_write_time_column_width=153\r\n";
 
+    /// A new settings file starts in the tray background, as Everything's does:
+    /// closing the window leaves goz-win7-gui running at the tray icon.
+    #[test]
+    fn a_new_settings_file_starts_in_the_tray_background() {
+        let s = Settings::from_ini(&Ini::default());
+        assert!(s.background.run_in_background);
+        assert!(s.background.show_tray_icon);
+        assert!(s.background.minimize_to_tray);
+        assert!(s.background.single_click_tray);
+        assert!(!s.background.toggle_window_from_tray_icon);
+    }
+
+    /// An existing settings file that turned the tray behavior off keeps it
+    /// off; only a new file gets Everything's defaults.
+    #[test]
+    fn an_existing_settings_file_keeps_its_tray_keys_as_written() {
+        let s = Settings::from_ini(&Ini::from_text(
+            "run_in_background=0\r\nshow_tray_icon=0\r\nminimize_to_tray=0\r\n\
+             single_click_tray=0\r\ntoggle_window_from_tray_icon=1\r\n",
+        ));
+        assert!(!s.background.run_in_background);
+        assert!(!s.background.show_tray_icon);
+        assert!(!s.background.minimize_to_tray);
+        assert!(!s.background.single_click_tray);
+        assert!(s.background.toggle_window_from_tray_icon);
+    }
+
+    /// v0.3.1's new settings files wrote the four tray keys as 0 and had no
+    /// toggle key; such a file gets Everything's tray defaults once, or the
+    /// new behavior would never reach an upgraded install.
+    #[test]
+    fn a_settings_file_from_an_earlier_build_gets_the_tray_defaults() {
+        let s = Settings::from_ini(&Ini::from_text(
+            "run_in_background=0\r\nshow_tray_icon=0\r\nminimize_to_tray=0\r\n\
+             single_click_tray=0\r\n",
+        ));
+        assert!(s.background.run_in_background);
+        assert!(s.background.show_tray_icon);
+        assert!(s.background.minimize_to_tray);
+        assert!(s.background.single_click_tray);
+        assert!(!s.background.toggle_window_from_tray_icon);
+    }
+
+    /// A file that has the toggle key (this build's) keeps all four off.
+    #[test]
+    fn a_newer_settings_file_can_keep_the_tray_off() {
+        let s = Settings::from_ini(&Ini::from_text(
+            "run_in_background=0\r\nshow_tray_icon=0\r\nminimize_to_tray=0\r\n\
+             single_click_tray=0\r\ntoggle_window_from_tray_icon=0\r\n",
+        ));
+        assert!(!s.background.run_in_background);
+        assert!(!s.background.show_tray_icon);
+        assert!(!s.background.minimize_to_tray);
+        assert!(!s.background.single_click_tray);
+    }
+
+    /// A click on the tray icon brings the window forward unless Everything's
+    /// `toggle_window_from_tray_icon` asks for a toggle; it is off by
+    /// default, as in Everything.
+    #[test]
+    fn toggle_window_from_tray_icon_is_off_by_default() {
+        let d = Settings::default();
+        assert!(!d.background.toggle_window_from_tray_icon);
+        let s = Settings::from_ini(&Ini::from_text("toggle_window_from_tray_icon=1\r\n"));
+        assert!(s.background.toggle_window_from_tray_icon);
+        let pairs = s.to_pairs();
+        assert!(
+            pairs
+                .iter()
+                .any(|(k, v)| { k == "toggle_window_from_tray_icon" && v == "1" })
+        );
+    }
+
     #[test]
     fn everythings_defaults_are_goz_guis() {
         // The same keys under goz-gui's section header.
@@ -971,6 +1094,7 @@ mod tests {
                 show_tray_icon: true,
                 minimize_to_tray: true,
                 single_click_tray: true,
+                toggle_window_from_tray_icon: false,
                 toggle_window_key: 0x0247,
                 show_window_key: 0x0647,
             },

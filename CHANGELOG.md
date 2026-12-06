@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **New Window** in the tray icon's right-click menu (Show Window, New Window, Options, Exit).
+
+### Changed
+
+- A tray click brings the window forward, as notification-area icons conventionally do, instead of hiding a window that is already in front. Everything's `toggle_window_from_tray_icon` (off by default) restores click-to-toggle: a click hides a window on screen and shows a hidden one. A double click opens in either click mode.
+- A new settings file starts with run in background, the tray icon, minimize to tray and single-click tray on, as in Everything. A settings file written by an earlier version (all four tray keys 0 and no `toggle_window_from_tray_icon`) gets those defaults once; a file with the toggle key keeps every value as written.
+
 ## [0.3.1] - 2026-12-06
 
 Unofficial Windows 7 SP1 x64 fork of [goz-gui](https://github.com/mustafaahci/goz-gui) and the [goz](https://github.com/mustafaahci/goz) engine; not affiliated with or endorsed by the upstream authors. MIT-licensed; see NOTICE. Engine commit `b27fdb3`.

@@ -22,6 +22,34 @@ use crate::{menu, msgbox, tray};
 /// The tray icon chosen with the keyboard (NIN_SELECT | NINF_KEY).
 const NIN_KEYSELECT: u32 = NIN_SELECT | 1;
 
+/// What a tray icon click asks for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum TrayClick {
+    /// Not a click this configuration opens or hides on.
+    Ignore,
+    /// Bring the window forward.
+    Show,
+    /// Put a window in front away (Everything's optional toggle).
+    Toggle,
+}
+
+/// Everything's click model: a click brings the window forward; hiding it
+/// again is the opt-in `toggle_window_from_tray_icon`. A double click opens
+/// too (with single click on, its first click already did).
+fn tray_click(event: u32, single_click: bool, toggle: bool) -> TrayClick {
+    match event {
+        NIN_SELECT | NIN_KEYSELECT if single_click => {
+            if toggle {
+                TrayClick::Toggle
+            } else {
+                TrayClick::Show
+            }
+        }
+        WM_LBUTTONDBLCLK if !single_click => TrayClick::Show,
+        _ => TrayClick::Ignore,
+    }
+}
+
 /// The global hotkeys' ids.
 const HOTKEY_TOGGLE: i32 = 1;
 const HOTKEY_SHOW: i32 = 2;
@@ -137,13 +165,31 @@ impl App {
         let in_front = self.shown() && win::foreground() == self.hwnd;
         if !in_front {
             self.show_window();
-            return;
+        } else {
+            self.put_away();
         }
+    }
+
+    /// Puts a visible window away: into the tray if there is one or goz-gui
+    /// runs in the background, else minimized.
+    fn put_away(&self) {
         let b = self.background.get();
         if b.run_in_background || b.tray_icon() {
             self.hide_to_background();
         } else {
             win::show(self.hwnd, SW_MINIMIZE);
+        }
+    }
+
+    /// Everything's opt-in tray toggle goes by whether the window is visible:
+    /// a click on the tray icon hides a window on screen, and shows one that
+    /// is not. The click itself takes the foreground to the taskbar, so it
+    /// cannot go by the foreground as the hotkey's toggle does.
+    fn tray_toggle(&self) {
+        if self.shown() {
+            self.put_away();
+        } else {
+            self.show_window();
         }
     }
 
@@ -159,31 +205,31 @@ impl App {
     /// word, the anchor point in wParam).
     pub(super) fn on_tray(&self, m: &Msg) {
         let (w, event) = (m.w, (m.l as u32) & 0xffff);
-        match event {
-            WM_CONTEXTMENU => {
-                let pt = POINT {
-                    x: (w & 0xffff) as i16 as i32,
-                    y: ((w >> 16) & 0xffff) as i16 as i32,
-                };
-                self.tray_menu(pt);
-            }
-            NIN_SELECT | NIN_KEYSELECT if self.background.get().single_click_tray => {
-                self.tray_open(true)
-            }
-            WM_LBUTTONDBLCLK if !self.background.get().single_click_tray => self.tray_open(false),
-            _ => {}
+        if event == WM_CONTEXTMENU {
+            let pt = POINT {
+                x: (w & 0xffff) as i16 as i32,
+                y: ((w >> 16) & 0xffff) as i16 as i32,
+            };
+            self.tray_menu(pt);
+            return;
+        }
+        let b = self.background.get();
+        match tray_click(event, b.single_click_tray, b.toggle_window_from_tray_icon) {
+            TrayClick::Show => self.tray_open(false),
+            TrayClick::Toggle => self.tray_open(true),
+            TrayClick::Ignore => {}
         }
     }
 
-    /// The tray icon was clicked to open goz-gui (`toggle`: a single click,
-    /// which puts a window in front away again): another window with
-    /// Options > UI's "Create a new window from the system tray", else
-    /// this one.
+    /// The tray icon was clicked to open goz-gui (`toggle`: Everything's
+    /// opt-in `toggle_window_from_tray_icon`, which puts a window in front
+    /// away again): another window with Options > UI's "Create a new window
+    /// from the system tray", else this one.
     fn tray_open(&self, toggle: bool) {
         if self.ui().new_window_from_tray {
             self.open_new_window(true);
         } else if toggle {
-            self.toggle_window();
+            self.tray_toggle();
         } else {
             self.show_window();
         }
@@ -198,6 +244,7 @@ impl App {
             let m = win::menu::create_popup();
             let command = |id: u16, text| NewItem::command(u32::from(id), crate::text::tr(text));
             win::menu::append(m, &command(menu::TRAY_SHOW, "&Show Window"));
+            win::menu::append(m, &command(crate::tabs::NEW_WINDOW, "&New Window"));
             win::menu::append(m, &NewItem::separator());
             win::menu::append(m, &command(menu::OPTIONS, "&Options..."));
             win::menu::append(m, &NewItem::separator());
@@ -293,5 +340,29 @@ impl App {
         } else {
             self.navigate(&text, o);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{NIN_KEYSELECT, TrayClick, tray_click};
+    use windows_sys::Win32::UI::WindowsAndMessaging::WM_LBUTTONDBLCLK;
+
+    /// A click brings the window forward, as a notification-area icon
+    /// conventionally does, in either click mode: with single click off a
+    /// double click opens, with it on the first click does. Hiding a window
+    /// in front stays behind Everything's opt-in toggle, which defaults off.
+    #[test]
+    fn a_tray_click_shows_unless_the_toggle_is_asked_for() {
+        for event in [super::NIN_SELECT, NIN_KEYSELECT] {
+            assert_eq!(tray_click(event, true, false), TrayClick::Show);
+            assert_eq!(tray_click(event, true, true), TrayClick::Toggle);
+            assert_eq!(tray_click(event, false, false), TrayClick::Ignore);
+        }
+        assert_eq!(tray_click(WM_LBUTTONDBLCLK, false, false), TrayClick::Show);
+        // With single click on, the double click's first click already
+        // showed the window; a second action would toggle it away.
+        assert_eq!(tray_click(WM_LBUTTONDBLCLK, true, false), TrayClick::Ignore);
+        assert_eq!(tray_click(WM_LBUTTONDBLCLK, true, true), TrayClick::Ignore);
     }
 }
