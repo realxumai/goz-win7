@@ -184,6 +184,7 @@ pub mod class;
 pub mod clipboard;
 pub mod com;
 pub mod combo;
+mod compat;
 pub mod datetime;
 pub mod dib;
 pub mod dlg;

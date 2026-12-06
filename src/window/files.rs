@@ -200,11 +200,18 @@ impl App {
         if self.fetch_first(Then::Delete { permanent }) {
             return;
         }
-        let held = self.selected_held();
+        let mut held = self.selected_held();
+        if held.is_empty() {
+            // A click sets the focus row, not the selection: with nothing
+            // selected, Delete takes the focused row, as Everything does.
+            if let Ok(row) = usize::try_from(lv::next_item(self.list, -1, LVNI_FOCUSED)) {
+                held.push(row);
+            }
+        }
         if held.is_empty() {
             return;
         }
-        let selected = lv::selected_count(self.list);
+        let selected = lv::selected_count(self.list).max(held.len());
         let (paths, next) = {
             let m = self.model.borrow();
             let path = |i: usize| m.peek(i).map(|r| &*r.path);

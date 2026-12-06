@@ -1748,13 +1748,15 @@ impl App {
                 0
             }
             WM_CONTEXTMENU => {
+                // Windows 7 does not always name the list in `w` for a mouse
+                // right-click; a point over the list is the same request.
                 if (w as HWND == self.list || w as HWND == self.header)
                     && l != -1
                     && self.over_header(point(l))
                 {
                     self.header_menu(point(l), header::item_at_screen(self, point(l)));
                     0
-                } else if w as HWND == self.list {
+                } else if w as HWND == self.list || (l != -1 && self.over_results(point(l))) {
                     self.list_menu(l);
                     0
                 } else if w as HWND == self.hwnd && self.status_menu(l) {
@@ -2942,6 +2944,13 @@ impl App {
         out
     }
 
+    /// The row the keyboard's focus is on, if any: a click sets it (as
+    /// Everything's list does), and with nothing selected the actions and
+    /// the File menu's items take it.
+    pub fn focused_result(&self) -> Option<usize> {
+        usize::try_from(lv::next_item(self.list, -1, LVNI_FOCUSED)).ok()
+    }
+
     fn sort_by_column(&self, col: usize) {
         self.sort_by_key(match col {
             COL_NAME => SortKey::Name,
@@ -3118,6 +3127,11 @@ impl App {
         // The header's place on the screen.
         let rc = win::window_rect(self.header);
         in_rect(&rc, pt)
+    }
+
+    /// Whether `pt` (screen) is on the results list.
+    fn over_results(&self, pt: POINT) -> bool {
+        in_rect(&win::window_rect(self.list), pt)
     }
 }
 

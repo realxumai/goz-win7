@@ -10,14 +10,14 @@ use windows_sys::Win32::UI::Controls::{
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CheckMenuItem, CreateMenu, CreatePopupMenu, DeleteMenu, DestroyMenu, DrawMenuBar,
-    EnableMenuItem, GET_MENU_DEFAULT_ITEM_FLAGS, GetMenuBarInfo, GetMenuDefaultItem,
-    GetMenuItemCount, GetMenuItemID, GetMenuItemInfoW, GetMenuState, GetMenuStringW, GetSystemMenu,
-    HBMMENU_CALLBACK, HMENU, InsertMenuItemW, MENU_ITEM_FLAGS, MENU_ITEM_STATE, MENU_ITEM_TYPE,
-    MENUBARINFO, MENUITEMINFOW, MF_BYCOMMAND, MF_BYPOSITION, MF_CHECKED, MF_DISABLED, MF_ENABLED,
-    MF_GRAYED, MF_UNCHECKED, MFT_OWNERDRAW, MFT_RADIOCHECK, MFT_SEPARATOR, MFT_STRING, MIIM_BITMAP,
-    MIIM_DATA, MIIM_FTYPE, MIIM_ID, MIIM_STATE, MIIM_STRING, MIIM_SUBMENU, OBJECT_IDENTIFIER,
-    SetMenu, SetMenuDefaultItem, SetMenuItemInfoW, TRACK_POPUP_MENU_FLAGS, TrackPopupMenuEx,
-    WM_DRAWITEM, WM_MEASUREITEM,
+    EnableMenuItem, GET_MENU_DEFAULT_ITEM_FLAGS, GetMenu, GetMenuBarInfo, GetMenuDefaultItem,
+    GetMenuItemCount, GetMenuItemID, GetMenuItemInfoW, GetMenuState, GetMenuStringW, GetSubMenu,
+    GetSystemMenu, HBMMENU_CALLBACK, HMENU, InsertMenuItemW, MENU_ITEM_FLAGS, MENU_ITEM_STATE,
+    MENU_ITEM_TYPE, MENUBARINFO, MENUITEMINFOW, MF_BYCOMMAND, MF_BYPOSITION, MF_CHECKED,
+    MF_DISABLED, MF_ENABLED, MF_GRAYED, MF_UNCHECKED, MFT_OWNERDRAW, MFT_RADIOCHECK, MFT_SEPARATOR,
+    MFT_STRING, MIIM_BITMAP, MIIM_DATA, MIIM_FTYPE, MIIM_ID, MIIM_STATE, MIIM_STRING, MIIM_SUBMENU,
+    OBJECT_IDENTIFIER, SetMenu, SetMenuDefaultItem, SetMenuItemInfoW, TRACK_POPUP_MENU_FLAGS,
+    TrackPopupMenuEx, WM_DRAWITEM, WM_MEASUREITEM,
 };
 
 use super::{send_raw, until_nul, wz};
@@ -72,6 +72,18 @@ pub fn create_popup() -> HMENU {
 pub fn create_bar() -> HMENU {
     // SAFETY: no pointers.
     unsafe { CreateMenu() }
+}
+
+/// The menu bar `hwnd` shows now (null when it has none).
+pub fn for_window(hwnd: HWND) -> HMENU {
+    // SAFETY: no pointers.
+    unsafe { GetMenu(hwnd) }
+}
+
+/// The submenu at `pos` of `menu` (null when there is none).
+pub fn submenu(menu: HMENU, pos: i32) -> HMENU {
+    // SAFETY: no pointers; user32 checks the handles.
+    unsafe { GetSubMenu(menu, pos) }
 }
 
 /// Destroys the menu and its submenus; false if it could not.

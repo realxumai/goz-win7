@@ -220,6 +220,17 @@ fn edit_message(app: &App, m: &Msg) -> LRESULT {
                     return 0;
                 }
             }
+            // The File menu says F2 renames; with a result selected or focused it
+            // does, even while the search box has the keyboard, as
+            // Everything's results list does. With none, F2 keeps its
+            // search-box meaning, Advanced Search...
+            let cmd = if cmd == crate::searchtools::ADVANCED_SEARCH
+                && (!app.selected(1).is_empty() || app.focused_result().is_some())
+            {
+                crate::menu::RENAME
+            } else {
+                cmd
+            };
             app.command(cmd);
             return 0;
         }

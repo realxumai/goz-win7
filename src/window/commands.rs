@@ -313,7 +313,10 @@ impl App {
     /// bookmarks), then sets its checks and greyed items.
     pub(super) fn init_menu_popup(&self, popup: HMENU) {
         self.finish_selecting();
-        let selection = !self.selected(1).is_empty();
+        // A click sets the focus row, not the selection (as Everything's
+        // list does); with nothing selected the File menu's items follow the
+        // focused row, so they are there after a plain click too.
+        let selection = !self.selected(1).is_empty() || self.focused_result().is_some();
         // Only the menu bar's Edit menu acts on a text box's text while it
         // has the keyboard (`menu_command`); the row menu's Cut and Copy are
         // the results' commands wherever the keyboard is, so they follow the
@@ -334,11 +337,11 @@ impl App {
             }
             None => selection,
         };
-        if popup == self.menus.get().file {
+        if popup == self.menus.get().file || self.is_top_menu(popup, 0) {
             let layout = self.layout.get();
             let shown = core::array::from_fn(|id| layout.is_shown(id));
             menu::fill_file(popup, selection, &shown);
-        } else if popup == self.menus.get().history {
+        } else if popup == self.menus.get().history || self.is_top_menu(popup, 5) {
             // The search on screen is listed, and stays where it is while
             // the menu is open.
             self.commit_nav();
@@ -358,6 +361,15 @@ impl App {
         // features' own (slots.rs).
         self.check_pane_items(popup);
         self.feature_menu_popup(popup);
+    }
+
+    /// Whether `popup` is the top-level menu at `pos` of the bar the window
+    /// shows now. Compared against the live bar, not the cached [`menu::Bar`]:
+    /// Windows 7 recycles popup handles, so a handle cached when the bar was
+    /// built can stop matching the one WM_INITMENUPOPUP brings.
+    fn is_top_menu(&self, popup: HMENU, pos: i32) -> bool {
+        let bar = crate::win::menu::for_window(self.hwnd);
+        !bar.is_null() && crate::win::menu::submenu(bar, pos) == popup
     }
 
     fn menu_state(&self, can_copy: bool, can_paste: bool) -> menu::State {
@@ -386,6 +398,9 @@ impl App {
             view: view_id(self.view()),
             can_go_back: self.can_go_back(),
             can_go_forward: self.can_go_forward(),
+            service_running: goz_winfs::service_state(goz_core::proto::SERVICE_NAME)
+                .ok()
+                .map(|s| s == goz_winfs::ServiceState::Running),
         }
     }
 

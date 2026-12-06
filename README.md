@@ -59,7 +59,7 @@ goz-gui is a native Windows front end for **goz**, the open-source instant file 
 
 ## Requirements
 
-- Windows 10 or 11, 64-bit.
+- Windows 10 or 11, 64-bit. The `win7` branch also builds and ships for Windows 7 SP1 x64 — see [docs/WIN7.md](docs/WIN7.md) for the portable install, service commands and known differences.
 - **gozd**, goz's search service, installed and running. Download `goz.exe` and `gozd.exe` from the [latest goz release](https://github.com/mustafaahci/goz/releases/latest) and run `gozd.exe install` in an elevated terminal: it registers gozd as an auto-start Windows service and starts it.
 
 gozd v0.7.0 or newer is recommended. It adds change notifications, folder sizes, sorting by Date Created, Date Accessed, Attributes and Date Recently Changed, Options → Indexes, and Everything 1.5's OR, NOT and groups. goz-gui asks gozd what it supports, so with gozd v0.6.0 everything else works as before.

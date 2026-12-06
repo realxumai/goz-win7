@@ -663,6 +663,9 @@ pub struct State {
     pub view: u16,
     pub can_go_back: bool,
     pub can_go_forward: bool,
+    /// What the SCM says about the goz service, when it could be read:
+    /// Tools' Start, Stop and Restart follow it.
+    pub service_running: Option<bool>,
 }
 
 fn check(menu: HMENU, id: u16, on: bool) {
@@ -715,6 +718,11 @@ pub fn update(menu: HMENU, s: &State) {
     enable(menu, PASTE, s.can_paste);
     enable(menu, NAV_BACK, s.can_go_back);
     enable(menu, NAV_FORWARD, s.can_go_forward);
+    if let Some(running) = s.service_running {
+        enable(menu, SERVICE_START, !running);
+        enable(menu, SERVICE_STOP, running);
+        enable(menu, SERVICE_RESTART, running);
+    }
 }
 
 /// Puts the row menu's own items at the top of `menu`, above the shell's

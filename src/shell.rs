@@ -334,14 +334,18 @@ pub enum FileOp {
 /// progress and no error box, so nothing shows on the screen. Without it
 /// Windows asks its own questions.
 pub fn fileop_flags(op: FileOp, silent: bool) -> u32 {
+    // FOFX_ADDUNDORECORD and FOFX_RECYCLEONDELETE arrived with Windows 8;
+    // Windows 7's IFileOperation refuses flags it does not know, and the
+    // whole operation then fails with E_INVALIDARG (a rename, say).
+    let win8 = crate::win::sys::windows_build() >= 9200;
+    let undo_record = if win8 { FOFX_ADDUNDORECORD.0 } else { 0 };
+    let recycle = if win8 { FOFX_RECYCLEONDELETE.0 } else { 0 };
     let mut flags = match op {
-        FileOp::Delete { permanent: false } => {
-            FOF_ALLOWUNDO.0 | FOFX_ADDUNDORECORD.0 | FOFX_RECYCLEONDELETE.0
-        }
+        FileOp::Delete { permanent: false } => FOF_ALLOWUNDO.0 | undo_record | recycle,
         // Gone for good: nothing to undo.
         FileOp::Delete { permanent: true } => 0,
-        FileOp::Transfer => FOF_ALLOWUNDO.0 | FOFX_ADDUNDORECORD.0,
-        FileOp::Duplicate => FOF_ALLOWUNDO.0 | FOFX_ADDUNDORECORD.0 | FOF_RENAMEONCOLLISION.0,
+        FileOp::Transfer => FOF_ALLOWUNDO.0 | undo_record,
+        FileOp::Duplicate => FOF_ALLOWUNDO.0 | undo_record | FOF_RENAMEONCOLLISION.0,
     };
     if silent {
         flags |= FOF_NOCONFIRMATION.0 | FOF_SILENT.0 | FOF_NOERRORUI.0 | FOF_NOCONFIRMMKDIR.0;

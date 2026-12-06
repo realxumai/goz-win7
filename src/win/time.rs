@@ -1,19 +1,33 @@
 //! Times: the system's clock, and times converted between their forms
 //! (FILETIME, SYSTEMTIME) and between UTC and the current time zone.
 
+use std::sync::OnceLock;
+
 use windows_sys::Win32::Foundation::{FILETIME, SYSTEMTIME};
-use windows_sys::Win32::System::SystemInformation::GetSystemTimePreciseAsFileTime;
+use windows_sys::Win32::System::SystemInformation::GetSystemTimeAsFileTime;
 use windows_sys::Win32::System::Time::{
     FileTimeToSystemTime, SystemTimeToFileTime, SystemTimeToTzSpecificLocalTime,
     TzSpecificLocalTimeToSystemTime,
 };
 
 /// The system's precise time now (GetSystemTimePreciseAsFileTime): 100 ns
-/// since 1601, as a FILETIME counts.
+/// since 1601, as a FILETIME counts. Windows 7 has no precise clock; its
+/// GetSystemTimeAsFileTime (the same 100 ns unit, ~15 ms resolution) answers.
 pub fn precise_time() -> u64 {
+    type Fn = unsafe extern "system" fn(*mut FILETIME);
+    static F: OnceLock<Option<Fn>> = OnceLock::new();
+    // SAFETY: kernel32 is always loaded; the export's documented signature.
+    let f = *F.get_or_init(|| unsafe {
+        super::compat::load("kernel32.dll", b"GetSystemTimePreciseAsFileTime\0")
+    });
     let mut ft = FILETIME::default();
     // SAFETY: an out-struct.
-    unsafe { GetSystemTimePreciseAsFileTime(&mut ft) };
+    unsafe {
+        match f {
+            Some(f) => f(&mut ft),
+            None => GetSystemTimeAsFileTime(&mut ft),
+        }
+    }
     (u64::from(ft.dwHighDateTime) << 32) | u64::from(ft.dwLowDateTime)
 }
 

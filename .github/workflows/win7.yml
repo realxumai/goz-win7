@@ -1,0 +1,62 @@
+name: win7
+
+# Windows 7 port: host tests + the Tier-3 `x86_64-win7-windows-msvc` build
+# (Tier-3 has no prebuilt std, hence -Z build-std) + the PE import gate.
+on:
+  push:
+    branches: [win7]
+  pull_request:
+    branches: [win7]
+
+concurrency:
+  group: win7-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  win7:
+    runs-on: windows-latest
+    steps:
+      # goz-gui depends on the engine by relative path (../goz), so the
+      # engine checkout is laid out as its sibling here.
+      - uses: actions/checkout@v4
+        with:
+          path: goz-gui
+      - name: Check out the goz engine
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/goz
+          ref: win7
+          path: goz
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: nightly-2026-12-04
+          components: rust-src, rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            goz-gui -> target
+            goz -> target
+
+      # The host suites run on Windows 10/11; the Win7 target has no test
+      # runner (the binary is exercised by the Win7 VM smoke tests).
+      - name: host tests
+        working-directory: goz-gui
+        run: cargo test --locked
+
+      - name: win7 build (build-std)
+        working-directory: goz-gui
+        run: >
+          cargo build --locked --release
+          --target x86_64-win7-windows-msvc
+          -Z build-std=std,panic_abort
+
+      # Parses the PE import and delay-load tables against the forbidden
+      # list; any Win8+/Win10-only symbol fails the job.
+      - name: import gate
+        working-directory: goz-gui
+        run: >
+          cargo run --quiet --manifest-path tools/win7-import-gate/Cargo.toml --
+          target/x86_64-win7-windows-msvc/release/goz-gui.exe
+          --check tools/win7-import-gate/win7-forbidden-imports.txt

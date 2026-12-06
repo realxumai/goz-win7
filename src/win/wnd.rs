@@ -2,6 +2,8 @@
 //! goz-gui's own messages to them. Re-exported at [`super`]'s root, so
 //! these read `win::set_focus(edit)`.
 
+use std::sync::OnceLock;
+
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows_sys::Win32::Graphics::Dwm::DwmSetWindowAttribute;
 use windows_sys::Win32::Graphics::Gdi::{
@@ -9,25 +11,24 @@ use windows_sys::Win32::Graphics::Gdi::{
     ScreenToClient,
 };
 use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
-use windows_sys::Win32::UI::HiDpi::AdjustWindowRectExForDpi;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     EnableWindow, GetActiveWindow, GetCapture, GetFocus, IsWindowEnabled, ReleaseCapture,
     SetCapture, SetFocus, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent,
 };
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{RegisterHotKey, UnregisterHotKey};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    BeginDeferWindowPos, DeferWindowPos, EndDeferWindowPos, RegisterWindowMessageW,
-    SMTO_ABORTIFHUNG, SendMessageTimeoutW, SetParent, WINDOWPOS, WM_COPYDATA, WM_SETCURSOR,
-    WM_WINDOWPOSCHANGED,
-};
-use windows_sys::Win32::UI::WindowsAndMessaging::{
-    DestroyWindow, GET_WINDOW_CMD, GWL_EXSTYLE, GWL_STYLE, GetClientRect, GetDlgCtrlID,
-    GetForegroundWindow, GetParent, GetWindow, GetWindowLongPtrW, GetWindowPlacement,
+    AdjustWindowRectEx, DestroyWindow, GET_WINDOW_CMD, GWL_EXSTYLE, GWL_STYLE, GetClientRect,
+    GetDlgCtrlID, GetForegroundWindow, GetParent, GetWindow, GetWindowLongPtrW, GetWindowPlacement,
     GetWindowRect, GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsChild,
     IsIconic, IsWindow, IsWindowVisible, IsZoomed, KillTimer, MoveWindow, PostMessageW,
     SET_WINDOW_POS_FLAGS, SHOW_WINDOW_CMD, SetForegroundWindow, SetTimer, SetWindowLongPtrW,
     SetWindowPlacement, SetWindowPos, SetWindowTextW, ShowWindow, WINDOWPLACEMENT, WM_APP,
     WM_CLOSE, WM_GETFONT, WM_SETFONT, WM_SETREDRAW, WindowFromPoint,
+};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    BeginDeferWindowPos, DeferWindowPos, EndDeferWindowPos, RegisterWindowMessageW,
+    SMTO_ABORTIFHUNG, SendMessageTimeoutW, SetParent, WINDOWPOS, WM_COPYDATA, WM_SETCURSOR,
+    WM_WINDOWPOSCHANGED,
 };
 
 use super::msg::APP_END;
@@ -199,11 +200,28 @@ pub fn defer_pos(moves: &[WindowMove], flags: SET_WINDOW_POS_FLAGS) -> bool {
 }
 
 /// The window rectangle whose client area is `rc`, for these styles at
-/// `dpi` (AdjustWindowRectExForDpi).
+/// `dpi`; the system DPI's rectangle before Windows 10 1607, which added
+/// AdjustWindowRectExForDpi.
 pub fn adjust_rect_for_dpi(rc: RECT, style: u32, menu: bool, ex_style: u32, dpi: u32) -> RECT {
+    type Fn = unsafe extern "system" fn(*mut RECT, u32, i32, u32, u32) -> i32;
+    static F: OnceLock<Option<Fn>> = OnceLock::new();
     let mut r = rc;
+    // SAFETY: user32 is loaded by any windowed process; the export's
+    // documented signature.
+    let f = *F.get_or_init(|| unsafe {
+        super::compat::load("user32.dll", b"AdjustWindowRectExForDpi\0")
+    });
     // SAFETY: an in-out struct.
-    unsafe { AdjustWindowRectExForDpi(&mut r, style, menu.into(), ex_style, dpi) };
+    unsafe {
+        match f {
+            Some(f) => {
+                f(&mut r, style, menu.into(), ex_style, dpi);
+            }
+            None => {
+                AdjustWindowRectEx(&mut r, style, menu.into(), ex_style);
+            }
+        }
+    }
     r
 }
 

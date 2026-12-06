@@ -19,8 +19,8 @@ path = "src/main.rs"
 #
 # goz v0.7.0: Hello.features, Watch, GetConfig/SetConfig, the column flags and
 # sort keys, the content: helper and Everything 1.5's search syntax.
-goz-core = { git = "https://github.com/mustafaahci/goz", tag = "v0.7.0" }
-goz-winfs = { git = "https://github.com/mustafaahci/goz", tag = "v0.7.0" }
+goz-core = { path = "../goz/crates/goz-core" }
+goz-winfs = { path = "../goz/crates/goz-winfs" }
 # The windows crate's own core (already built for it): `#[implement]`, for
 # the COM objects goz-gui makes itself (the preview handlers' frame and
 # stream, F1; the file operations' progress sink, F5), names it in the code
@@ -112,3 +112,11 @@ inherits = "release"
 lto = "thin"
 codegen-units = 16
 incremental = true
+
+# Win7 port: windows-core 0.62 links CoTaskMemAlloc/CoTaskMemFree/
+# CoCreateFreeThreadedMarshaler from combase.dll, which Windows 7 does not
+# have; the vendored copy links those three from ole32.dll instead, where
+# Windows 7 exports them.
+[patch.crates-io]
+windows-core = { path = "vendor/windows-core" }
+windows = { path = "vendor/windows" }

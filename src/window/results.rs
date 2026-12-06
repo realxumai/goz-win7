@@ -28,8 +28,8 @@ use std::sync::Arc;
 
 use windows_sys::Win32::Foundation::{HWND, POINT};
 use windows_sys::Win32::UI::Controls::{
-    LVIF_STATE, LVIS_SELECTED, LVN_ITEMCHANGED, LVN_ODSTATECHANGED, LVNI_SELECTED, NMLISTVIEW,
-    NMLVODSTATECHANGE,
+    LVIF_STATE, LVIS_SELECTED, LVN_ITEMCHANGED, LVN_ODSTATECHANGED, LVNI_FOCUSED, LVNI_SELECTED,
+    NMLISTVIEW, NMLVODSTATECHANGE,
 };
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_CONTROL;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
@@ -586,7 +586,13 @@ impl App {
     fn picked(&self) -> (Vec<usize>, usize) {
         let selected = lv::selected_count(self.list);
         if selected == 0 {
-            return (Vec::new(), 0);
+            // A click sets the focus row, not the selection (as
+            // Everything's list does): with nothing selected, that row is
+            // the pick.
+            return match usize::try_from(lv::next_item(self.list, -1, LVNI_FOCUSED)) {
+                Ok(row) => (vec![row], 1),
+                Err(_) => (Vec::new(), 0),
+            };
         }
         (self.selected_held(), selected)
     }

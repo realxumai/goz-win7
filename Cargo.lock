@@ -45,7 +45,6 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 [[package]]
 name = "goz-core"
 version = "0.7.0"
-source = "git+https://github.com/mustafaahci/goz?tag=v0.7.0#7ac5040489c96c9647a138274fa1129a265cd442"
 dependencies = [
  "hashbrown",
  "memchr",
@@ -77,7 +76,6 @@ dependencies = [
 [[package]]
 name = "goz-winfs"
 version = "0.7.0"
-source = "git+https://github.com/mustafaahci/goz?tag=v0.7.0#7ac5040489c96c9647a138274fa1129a265cd442"
 dependencies = [
  "windows-sys",
 ]
@@ -288,8 +286,6 @@ dependencies = [
 [[package]]
 name = "windows"
 version = "0.62.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "527fadee13e0c05939a6a05d5bd6eec6cd2e3dbd648b9f8e447c6518133d8580"
 dependencies = [
  "windows-collections",
  "windows-core",
@@ -309,8 +305,6 @@ dependencies = [
 [[package]]
 name = "windows-core"
 version = "0.62.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb"
 dependencies = [
  "windows-implement",
  "windows-interface",

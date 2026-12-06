@@ -13,7 +13,6 @@ use windows_sys::Win32::UI::Controls::{
     CloseThemeData, DrawThemeBackground, DrawThemeParentBackground, EnableThemeDialogTexture,
     GetThemePartSize, HTHEME, OpenThemeData, SetWindowTheme, THEMESIZE,
 };
-use windows_sys::Win32::UI::HiDpi::OpenThemeDataForDpi;
 
 use super::wz;
 
@@ -23,11 +22,24 @@ pub struct Theme(HTHEME);
 
 impl Theme {
     /// The theme data of `classes` ("Button", "ListView;TreeView") for
-    /// `hwnd` at `dpi`; `None` without visual styles.
+    /// `hwnd` at `dpi`; `None` without visual styles. Windows 7 has no DPI
+    /// variant; its OpenThemeData (system DPI) answers.
     pub fn open(hwnd: HWND, classes: &str, dpi: u32) -> Option<Theme> {
+        type Fn = unsafe extern "system" fn(HWND, *const u16, u32) -> HTHEME;
+        static F: OnceLock<Option<Fn>> = OnceLock::new();
         let z = super::wz(classes);
+        // SAFETY: uxtheme is loaded by the themed controls this module
+        // draws; the export's documented signature.
+        let f = *F.get_or_init(|| unsafe {
+            super::compat::load("uxtheme.dll", b"OpenThemeDataForDpi\0")
+        });
         // SAFETY: a NUL-terminated class list read during the call.
-        let t = unsafe { OpenThemeDataForDpi(hwnd, z.as_ptr(), dpi) };
+        let t = unsafe {
+            match f {
+                Some(f) => f(hwnd, z.as_ptr(), dpi),
+                None => OpenThemeData(hwnd, z.as_ptr()),
+            }
+        };
         (t != 0).then_some(Theme(t))
     }
 

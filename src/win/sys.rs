@@ -2,27 +2,29 @@
 //! metrics and DPI, monitors, sounds, the last error and its text, the
 //! system folder and the environment.
 
+use std::sync::OnceLock;
+
 use windows_sys::Win32::Foundation::{GetLastError, POINT, RECT};
 use windows_sys::Win32::Graphics::Gdi::{
-    GetMonitorInfoW, HMONITOR, MONITOR_FROM_FLAGS, MONITORINFO, MonitorFromPoint, MonitorFromRect,
-    MonitorFromWindow,
+    GetDC, GetDeviceCaps, GetMonitorInfoW, HMONITOR, LOGPIXELSX, MONITOR_FROM_FLAGS, MONITORINFO,
+    MonitorFromPoint, MonitorFromRect, MonitorFromWindow, ReleaseDC,
 };
 use windows_sys::Win32::System::Diagnostics::Debug::{
     FORMAT_MESSAGE_FROM_SYSTEM, FORMAT_MESSAGE_IGNORE_INSERTS, FormatMessageW, MessageBeep,
 };
 use windows_sys::Win32::System::Threading::{GetCurrentProcessId, GetCurrentThreadId};
-use windows_sys::Win32::UI::HiDpi::{
-    GetDpiForWindow, GetSystemMetricsForDpi, SystemParametersInfoForDpi,
-};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetAsyncKeyState, GetDoubleClickTime, GetKeyState,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     GetCursorPos, GetMessageTime, GetSystemMetrics, HCURSOR, LoadCursorW, MESSAGEBOX_STYLE,
     NONCLIENTMETRICSW, SPI_GETNONCLIENTMETRICS, SYSTEM_METRICS_INDEX, SetCursor,
+    SystemParametersInfoW,
 };
 
 use windows_sys::Win32::Foundation::HWND;
+
+use super::compat::load;
 
 /// Whether key `vk` is down, as this thread's messages so far have it.
 pub fn key_down(vk: u16) -> bool {
@@ -110,19 +112,55 @@ pub fn metric(index: SYSTEM_METRICS_INDEX) -> i32 {
     unsafe { GetSystemMetrics(index) }
 }
 
-/// A system metric (SM_*) at `dpi`.
+/// A system metric (SM_*) at `dpi`; the system DPI's value before Windows 10
+/// 1607, which added GetSystemMetricsForDpi.
 pub fn metric_for_dpi(index: SYSTEM_METRICS_INDEX, dpi: u32) -> i32 {
-    // SAFETY: no pointers.
-    unsafe { GetSystemMetricsForDpi(index, dpi) }
+    type Fn = unsafe extern "system" fn(SYSTEM_METRICS_INDEX, u32) -> i32;
+    static F: OnceLock<Option<Fn>> = OnceLock::new();
+    // SAFETY: user32 is loaded by any windowed process; the export's
+    // documented signature.
+    let f = *F.get_or_init(|| unsafe { load("user32.dll", b"GetSystemMetricsForDpi\0") });
+    match f {
+        // SAFETY: the export's documented signature; no pointers.
+        Some(f) => unsafe { f(index, dpi) },
+        None => metric(index),
+    }
 }
 
-/// The window's DPI (96 at 100 %); 96 for a window that is not there.
+/// The window's DPI (96 at 100 %); the system DPI before Windows 10 1607,
+/// which added GetDpiForWindow.
 pub fn dpi_for_window(hwnd: HWND) -> u32 {
-    // SAFETY: no pointers.
-    match unsafe { GetDpiForWindow(hwnd) } {
-        0 => 96,
-        dpi => dpi,
+    type Fn = unsafe extern "system" fn(HWND) -> u32;
+    static F: OnceLock<Option<Fn>> = OnceLock::new();
+    // SAFETY: user32 is loaded by any windowed process; the export's
+    // documented signature.
+    let f = *F.get_or_init(|| unsafe { load("user32.dll", b"GetDpiForWindow\0") });
+    if let Some(f) = f {
+        // SAFETY: the export's documented signature; a window handle.
+        let dpi = unsafe { f(hwnd) };
+        if dpi != 0 {
+            return dpi;
+        }
     }
+    system_dpi()
+}
+
+/// The desktop's DPI, cached: on Windows 7 the whole desktop has one value,
+/// and it cannot change without a logoff.
+fn system_dpi() -> u32 {
+    static DPI: OnceLock<u32> = OnceLock::new();
+    *DPI.get_or_init(|| {
+        // SAFETY: the screen DC, released after the metric is read.
+        unsafe {
+            let dc = GetDC(core::ptr::null_mut());
+            if dc.is_null() {
+                return 96;
+            }
+            let dpi = GetDeviceCaps(dc, LOGPIXELSX as i32);
+            ReleaseDC(core::ptr::null_mut(), dc);
+            if dpi > 0 { dpi as u32 } else { 96 }
+        }
+    })
 }
 
 /// The most time between the clicks of a double-click, in ms.
@@ -181,21 +219,36 @@ pub fn thread_id() -> u32 {
     unsafe { GetCurrentThreadId() }
 }
 
-/// The non-client metrics (fonts of captions, menus, messages) at `dpi`.
+/// The non-client metrics (fonts of captions, menus, messages) at `dpi`;
+/// the system DPI's metrics before Windows 10 1607, which added
+/// SystemParametersInfoForDpi.
 pub fn non_client_metrics(dpi: u32) -> Option<NONCLIENTMETRICSW> {
+    type Fn = unsafe extern "system" fn(u32, u32, *mut core::ffi::c_void, u32, u32) -> i32;
+    static F: OnceLock<Option<Fn>> = OnceLock::new();
     let mut ncm = NONCLIENTMETRICSW {
         cbSize: size_of::<NONCLIENTMETRICSW>() as u32,
         ..Default::default()
     };
-    // SAFETY: an out-struct and its size.
+    // SAFETY: user32 is loaded by any windowed process; the export's
+    // documented signature.
+    let f = *F.get_or_init(|| unsafe { load("user32.dll", b"SystemParametersInfoForDpi\0") });
+    // SAFETY: an out-struct and its size; no inserts.
     let ok = unsafe {
-        SystemParametersInfoForDpi(
-            SPI_GETNONCLIENTMETRICS,
-            ncm.cbSize,
-            (&raw mut ncm).cast(),
-            0,
-            dpi,
-        )
+        match f {
+            Some(f) => f(
+                SPI_GETNONCLIENTMETRICS,
+                ncm.cbSize,
+                (&raw mut ncm).cast(),
+                0,
+                dpi,
+            ),
+            None => SystemParametersInfoW(
+                SPI_GETNONCLIENTMETRICS,
+                ncm.cbSize,
+                (&raw mut ncm).cast(),
+                0,
+            ),
+        }
     };
     (ok != 0).then_some(ncm)
 }
@@ -265,13 +318,21 @@ pub fn display_monitors() -> Vec<HMONITOR> {
     out
 }
 
-/// A monitor's effective DPI (horizontal); `None` if the system would not
-/// say.
+/// A monitor's effective DPI (horizontal); the system DPI before Windows 8.1,
+/// which added GetDpiForMonitor (shcore, through the shcore-scaling API set).
 pub fn monitor_dpi(mon: HMONITOR) -> Option<u32> {
-    use windows_sys::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
+    type Fn = unsafe extern "system" fn(HMONITOR, i32, *mut u32, *mut u32) -> i32;
+    static F: OnceLock<Option<Fn>> = OnceLock::new();
+    // SAFETY: shcore is loaded if it exists; the export's documented
+    // signature.
+    let f = *F.get_or_init(|| unsafe { load("shcore.dll", b"GetDpiForMonitor\0") });
+    let Some(f) = f else {
+        // Windows 7: one DPI for the desktop; the system value is the answer.
+        return Some(system_dpi());
+    };
     let (mut dx, mut dy) = (96u32, 96u32);
-    // SAFETY: two out-values.
-    let hr = unsafe { GetDpiForMonitor(mon, MDT_EFFECTIVE_DPI, &mut dx, &mut dy) };
+    // SAFETY: two out-values; MDT_EFFECTIVE_DPI is 0.
+    let hr = unsafe { f(mon, 0, &mut dx, &mut dy) };
     (hr >= 0).then_some(dx)
 }
 
