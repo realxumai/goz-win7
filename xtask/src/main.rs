@@ -35,7 +35,7 @@ fn dist(out: &Path) -> Result<(), String> {
     let version = package_version(Path::new("Cargo.toml"))?;
     let gui_release = Path::new("target").join(TARGET).join("release");
     let goz_release = Path::new("..")
-        .join("goz-win7")
+        .join("goz")
         .join("target")
         .join(TARGET)
         .join("release");

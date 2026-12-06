@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-06
+
 ### Changed
 
 - Renamed the fork to **goz-win7**: `goz-win7-gui.exe`, `goz-win7.exe` (CLI) and `goz-win7d.exe` (daemon); service `goz-win7`; pipe `\\.\pipe\goz-win7-v1`; `goz-win7:` URL scheme; `%APPDATA%\goz-win7-gui`; `goz-win7-gui.ini` / `[goz-win7-gui]`; Run value and Explorer verb `goz-win7-gui`; `.efu` ProgID `goz-win7-gui.FileList`; AUMID `goz-win7.<key>`. The upstream names are not used, so the fork can coexist with an upstream install.
@@ -57,6 +59,7 @@ The first release: a native Windows front end for [goz-win7](https://github.com/
 - Settings in `%APPDATA%\goz-win7-gui`, or beside the exe for portable use (a `goz-win7-gui.ini` there with `app_data=0`).
 - With goz-win7d v0.7.0 or newer: live results from goz-win7d's change notifications instead of polling; Date Created, Date Accessed, Attributes and Date Recently Changed columns and sorting by them; folder sizes; Options → Indexes; and Everything 1.5's search syntax (OR, NOT, groups, modifiers, macros), with `content:` terms anywhere in it.
 
-[Unreleased]: https://github.com/mustafaahci/goz-gui/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/realxumai/goz-win7/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/realxumai/goz-win7/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mustafaahci/goz-gui/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mustafaahci/goz-gui/releases/tag/v0.1.0

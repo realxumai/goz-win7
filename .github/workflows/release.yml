@@ -56,7 +56,7 @@ jobs:
       - name: Check out the goz engine
         uses: actions/checkout@v4
         with:
-          repository: ${{ github.repository_owner }}/goz
+          repository: ${{ github.repository_owner }}/goz-win7-engine
           ref: win7
           path: goz
 
@@ -117,3 +117,6 @@ jobs:
           files: |
             goz-gui/dist/goz-win7-*-win7-x64.zip
             goz-gui/dist/SHA256SUMS.txt
+            goz-gui/LICENSE
+            goz-gui/NOTICE
+            goz-gui/THIRD_PARTY_LICENSES.txt

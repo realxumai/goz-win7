@@ -1,11 +1,11 @@
 [package]
 name = "goz-gui"
 description = "Native Windows GUI for goz, the instant NTFS file search engine"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.94"
 license = "MIT"
-repository = "https://github.com/mustafaahci/goz-gui"
+repository = "https://github.com/realxumai/goz-win7"
 authors = ["Mustafa Ahci"]
 publish = false
 

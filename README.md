@@ -9,12 +9,15 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform: Windows 7 SP1 x64](https://img.shields.io/badge/platform-Windows%207%20SP1%20x64-0078D6.svg)](#requirements)
 [![Rust](https://img.shields.io/badge/rust-1.94%2B-orange.svg)](Cargo.toml)
+[![Release](https://img.shields.io/github/v/release/realxumai/goz-win7?label=release)](https://github.com/realxumai/goz-win7/releases/latest)
 
 </div>
 
 goz-win7 is an unofficial, portable Windows 7 SP1 x64 fork of **goz-gui** and its **goz** engine. It is not affiliated with or endorsed by the upstream authors; the original MIT copyright, license and attribution are kept (see [NOTICE](NOTICE) and [LICENSE](LICENSE)). The three programs are renamed: `goz-win7-gui.exe` (this desktop app), `goz-win7.exe` (the `es.exe`-style CLI) and `goz-win7d.exe` (the indexing service). The service is `goz-win7` and links use the `goz-win7:` scheme.
 
 Type a few letters and every matching file and folder appears as you type, in a window that looks, works and keeps its settings like voidtools Everything 1.5.
+
+Download the portable zip from [Releases](https://github.com/realxumai/goz-win7/releases/latest).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">

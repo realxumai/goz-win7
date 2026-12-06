@@ -24,7 +24,7 @@ jobs:
       - name: Check out the goz engine
         uses: actions/checkout@v4
         with:
-          repository: ${{ github.repository_owner }}/goz
+          repository: ${{ github.repository_owner }}/goz-win7-engine
           ref: win7
           path: goz
 

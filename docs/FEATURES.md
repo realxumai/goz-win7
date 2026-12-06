@@ -1,6 +1,6 @@
 # goz-win7-gui feature reference
 
-goz-win7-gui is a native Windows front end for [goz-win7](https://github.com/mustafaahci/goz), the instant NTFS file search engine. This is the full reference: every menu, pane, dialog, option and file goz-win7-gui has. For a short introduction see the [README](../README.md); for the keys, [Keyboard shortcuts](KEYBOARD.md).
+goz-win7-gui is a native Windows front end for [goz-win7](https://github.com/realxumai/goz-win7-engine), the instant NTFS file search engine. This is the full reference: every menu, pane, dialog, option and file goz-win7-gui has. For a short introduction see the [README](../README.md); for the keys, [Keyboard shortcuts](KEYBOARD.md).
 
 goz-win7-gui follows Everything 1.5: its menus, dialogs, keys, INI keys and file formats, under Everything's names. Where this reference says *a newer goz-win7d* it means goz-win7d v0.7.0 or newer; *an older goz-win7d* is goz-win7d v0.6.0.
 
