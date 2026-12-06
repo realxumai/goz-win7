@@ -6,6 +6,8 @@
 
 **A Windows 7 SP1 x64 fork of [goz-gui](https://github.com/mustafaahci/goz-gui), powered by the [goz](https://github.com/mustafaahci/goz) engine.**
 
+[**简体中文**](README.zh-CN.md) | English
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform: Windows 7 SP1 x64](https://img.shields.io/badge/platform-Windows%207%20SP1%20x64-0078D6.svg)](#requirements)
 [![Rust](https://img.shields.io/badge/rust-1.94%2B-orange.svg)](Cargo.toml)
