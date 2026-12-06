@@ -28,7 +28,7 @@ use crate::win::scroll;
 use crate::win::{self, Msg, gdi};
 use crate::window::App;
 
-const CLASS: &str = "goz-gui-dropdown";
+const CLASS: &str = "goz-win7-gui-dropdown";
 /// Rows shown before the list scrolls, as Everything's
 /// `search_history_visible_count_max`.
 const MAX_ROWS: usize = 12;

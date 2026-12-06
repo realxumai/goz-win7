@@ -79,17 +79,17 @@ fn megabytes(bytes: u64) -> String {
 /// The text, lines ending in `\n`.
 pub fn text(f: &Facts, os: &str, memory: Option<(u64, u64)>) -> String {
     let mut lines = vec![
-        concat!("goz-gui ", env!("CARGO_PKG_VERSION"), " (x64)").to_owned(),
+        concat!("goz-win7-gui ", env!("CARGO_PKG_VERSION"), " (x64)").to_owned(),
         crate::text::fmt("OS:\t{}", &[&os]),
     ];
     let speaks = goz_core::proto::PROTO_VERSION;
     lines.push(match &f.gozd {
         Some((server, proto)) => crate::text::fmt(
-            "gozd:\t{}, protocol {} (goz-gui speaks {})",
+            "goz-win7d:\t{}, protocol {} (goz-win7-gui speaks {})",
             &[&server, &proto, &speaks],
         ),
         None => crate::text::fmt(
-            "gozd:\tnot reached yet (goz-gui speaks protocol {})",
+            "goz-win7d:\tnot reached yet (goz-win7-gui speaks protocol {})",
             &[&speaks],
         ),
     });
@@ -98,13 +98,13 @@ pub fn text(f: &Facts, os: &str, memory: Option<(u64, u64)>) -> String {
         &[&crate::text::tr(if f.boolean_syntax {
             "OR, NOT and groups (Everything 1.5's)"
         } else {
-            "goz's first syntax (no OR, NOT or groups)"
+            "goz-win7's first syntax (no OR, NOT or groups)"
         })],
     ));
     lines.push(crate::text::fmt(
-        "gozd features:\t{}",
+        "goz-win7d features:\t{}",
         &[&if f.features.is_empty() {
-            crate::text::tr("none listed (a gozd before goz 0.7)").to_owned()
+            crate::text::tr("none listed (a goz-win7d before goz-win7 0.7)").to_owned()
         } else {
             f.features.join(", ")
         }],
@@ -112,7 +112,7 @@ pub fn text(f: &Facts, os: &str, memory: Option<(u64, u64)>) -> String {
     lines.push(crate::text::fmt(
         "Live updates:\t{}",
         &[&crate::text::tr(if f.watching {
-            "gozd's watch (pushed)"
+            "goz-win7d's watch (pushed)"
         } else {
             "polling"
         })],
@@ -121,7 +121,7 @@ pub fn text(f: &Facts, os: &str, memory: Option<(u64, u64)>) -> String {
     lines.push(crate::text::fmt("Binary:\t{}", &[&f.exe]));
     let source = match f.data_source {
         Some(Source::Variable) => " (GOZ_GUI_DATA_DIR)",
-        Some(Source::Portable) => " (portable: app_data=0 in the goz-gui.ini beside the exe)",
+        Some(Source::Portable) => " (portable: app_data=0 in the goz-win7-gui.ini beside the exe)",
         Some(Source::AppData) => " (%APPDATA%)",
         None => "",
     };
@@ -280,15 +280,15 @@ mod tests {
     #[test]
     fn says_what_a_bug_report_needs() {
         let f = Facts {
-            gozd: Some(("gozd 0.6.0".into(), 1)),
+            gozd: Some(("goz-win7d 0.6.0".into(), 1)),
             boolean_syntax: true,
             features: vec!["watch".into(), "columns".into()],
             watching: true,
             command_line: "-s x".into(),
-            exe: r"C:\goz-gui.exe".into(),
+            exe: r"C:\goz-win7-gui.exe".into(),
             data_dir: Some(r"C:\data".into()),
             data_source: Some(Source::Portable),
-            instance_key: "goz-gui-abc".into(),
+            instance_key: "goz-win7-gui-abc".into(),
             instance: None,
             dpi: 144,
             zoom: 100,
@@ -298,10 +298,10 @@ mod tests {
             config: vec![("theme".into(), "2".into())],
         };
         let t = text(&f, "Windows NT 10.0 26300 (x64)", Some((5 << 20, 12 << 20)));
-        assert!(t.starts_with(concat!("goz-gui ", env!("CARGO_PKG_VERSION"))));
+        assert!(t.starts_with(concat!("goz-win7-gui ", env!("CARGO_PKG_VERSION"))));
         for want in [
             "OS:\tWindows NT 10.0 26300 (x64)\n",
-            "gozd:\tgozd 0.6.0, protocol 1",
+            "goz-win7d:\tgoz-win7d 0.6.0, protocol 1",
             "Search syntax:\tOR, NOT and groups",
             "Data folder:\tC:\\data (portable",
             "DPI:\t144 (150 %)",
@@ -313,7 +313,7 @@ mod tests {
             assert!(t.contains(want), "{want:?} in {t}");
         }
         let none = Facts { gozd: None, ..f };
-        assert!(text(&none, "x", None).contains("gozd:\tnot reached yet"));
+        assert!(text(&none, "x", None).contains("goz-win7d:\tnot reached yet"));
         assert!(os_version().starts_with("Windows NT 10."));
         assert!(memory().is_some_and(|(p, w)| p > 0 && w > 0));
     }

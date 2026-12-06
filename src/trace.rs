@@ -249,7 +249,7 @@ mod tests {
         std::thread::spawn(|| {
             LOG.set(Some(Vec::new()));
             mark("dialog run");
-            push('g', 0x1a2b, 0x0111, 1600, "goz-gui".into());
+            push('g', 0x1a2b, 0x0111, 1600, "goz-win7-gui".into());
             mark("dialog shown");
             let log = LOG.take().unwrap();
             assert_eq!(log.len(), 3);
@@ -261,7 +261,7 @@ mod tests {
             assert_eq!(lines[0][1..7], ["m", "0x0000", "", "dialog run", "0", "0"]);
             assert_eq!(
                 lines[1][1..7],
-                ["g", "0x0111", "WM_COMMAND", "goz-gui", "1a2b", "1600"]
+                ["g", "0x0111", "WM_COMMAND", "goz-win7-gui", "1a2b", "1600"]
             );
             assert_eq!(lines[2][4], "dialog shown");
             // Time and cycles are numbers, as a probe reads them.

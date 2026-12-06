@@ -371,7 +371,7 @@ impl HistoryFile {
         let _lock = file::Lock::for_write(path, file::WRITE_WAIT)?;
         let mut theirs = read(path).map_err(|why| {
             crate::text::fmt(
-                "{} could not be read, so goz-gui does not write over it: {}",
+                "{} could not be read, so goz-win7-gui does not write over it: {}",
                 &[&path.display(), &why],
             )
         })?;

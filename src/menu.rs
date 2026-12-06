@@ -369,21 +369,21 @@ pub fn menu_bar(run_history: bool) -> Bar {
         append(tools, &Sep);
     }
     for item in [
-        Cmd(SERVICE_START, "&Start goz Service"),
-        Cmd(SERVICE_STOP, "S&top goz Service"),
-        Cmd(SERVICE_RESTART, "&Restart goz Service"),
+        Cmd(SERVICE_START, "&Start goz-win7 Service"),
+        Cmd(SERVICE_STOP, "S&top goz-win7 Service"),
+        Cmd(SERVICE_RESTART, "&Restart goz-win7 Service"),
         Sep,
         Cmd(OPTIONS, "&Options...	Ctrl+P"),
     ] {
         append(tools, &item);
     }
     let help = popup(&[
-        Cmd(HELP, "goz &Help\tF1"),
+        Cmd(HELP, "goz-win7 &Help\tF1"),
         Cmd(SEARCH_SYNTAX, "&Search Syntax"),
         Sep,
-        Cmd(WEBSITE, "goz &Website"),
+        Cmd(WEBSITE, "Upstream goz &Website"),
         Sep,
-        Cmd(ABOUT, "&About goz-gui\tCtrl+F1"),
+        Cmd(ABOUT, "&About goz-win7-gui\tCtrl+F1"),
     ]);
     let bar = wmenu::create_bar();
     let menus = [

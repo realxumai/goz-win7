@@ -369,7 +369,7 @@ impl Thumbs {
         });
         let thread = Arc::clone(&shared);
         std::thread::Builder::new()
-            .name("goz-thumbs".into())
+            .name("goz-win7-thumbs".into())
             .spawn(move || thumb_thread(&thread))
             .expect("spawn thumbnail thread");
         Thumbs {
@@ -742,7 +742,7 @@ mod tests {
     #[test]
     fn a_shortcut_to_a_picture_shows_the_picture() {
         assert!(crate::shell::ole_ready());
-        let dir = crate::store::file::tests::fresh_dir("goz-gui-thumbs", "lnk");
+        let dir = crate::store::file::tests::fresh_dir("goz-win7-gui-thumbs", "lnk");
         let picture = dir.join("red.bmp");
         std::fs::write(&picture, bmp(64, 48, [0, 0, 255])).expect("picture");
         let w = |s: &str| s.encode_utf16().collect::<Vec<u16>>();

@@ -558,7 +558,7 @@ mod tests {
 
     #[test]
     fn a_named_mutex_is_owned_once_per_holder() {
-        let name = format!("Local\\goz-gui-test-process-{}", std::process::id());
+        let name = format!("Local\\goz-win7-gui-test-process-{}", std::process::id());
         let (first, existed) = NamedMutex::create(&name).expect("made");
         assert!(!existed);
         let (second, existed) = NamedMutex::create(&name).expect("opened");
@@ -579,7 +579,7 @@ mod tests {
         use windows_sys::Win32::System::Pipes::{
             CreateNamedPipeW, PIPE_READMODE_BYTE, PIPE_TYPE_BYTE, PIPE_WAIT,
         };
-        let name = format!(r"\\.\pipe\goz-gui-test-process-{}", std::process::id());
+        let name = format!(r"\\.\pipe\goz-win7-gui-test-process-{}", std::process::id());
         let wide = wz(&name);
         // SAFETY: a NUL-terminated name; the handle is owned below.
         let server = unsafe {

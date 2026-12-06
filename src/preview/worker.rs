@@ -217,7 +217,7 @@ impl Worker {
         });
         let thread = Arc::clone(&shared);
         std::thread::Builder::new()
-            .name("goz-preview".into())
+            .name("goz-win7-preview".into())
             .spawn(move || run(&thread))
             .ok()?;
         Some(Worker { shared })

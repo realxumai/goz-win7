@@ -132,8 +132,8 @@ const BAR_HIGH: i32 = 22;
 /// The top item's node: no folder.
 const TOP: u32 = 0;
 /// What the Subfolders box's tooltip says.
-const SUBFOLDERS_TIP: &str = "goz searches a folder with its subfolders. Searching only the \
-                              folder's own items needs a newer gozd.";
+const SUBFOLDERS_TIP: &str = "goz-win7 searches a folder with its subfolders. Searching only the \
+                              folder's own items needs a newer goz-win7d.";
 /// The same with a gozd that reads `parent:`.
 const SUBFOLDERS_TIP_ON: &str = "Search the folder's subfolders too. Unticked, only the \
                                  folder's own items (parent:).";
@@ -1429,7 +1429,7 @@ impl crate::pane::PaneContent for FoldersPane {
             let mut images = self.images.borrow_mut();
             images.as_mut().map_or(-1, |i| i.get(Source::App))
         };
-        let goz: Vec<u16> = "goz".encode_utf16().collect();
+        let goz: Vec<u16> = "goz-win7".encode_utf16().collect();
         self.quietly(|| {
             self.add(None, After::Last, Vec::new(), &goz, top, false);
             let top = self.nodes.borrow().get(TOP as usize).map(|n| n.item);

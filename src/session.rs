@@ -654,7 +654,7 @@ impl SessionFile {
             Loaded::Missing | Loaded::Recovered { .. } => (false, None),
             Loaded::Unreadable(why) => {
                 return Err(crate::text::fmt(
-                    "{} could not be read, so goz-gui does not write over it: {}",
+                    "{} could not be read, so goz-win7-gui does not write over it: {}",
                     &[&path.display(), &why],
                 ));
             }

@@ -246,7 +246,7 @@ impl BookmarkFile {
         };
         let Some(path) = &self.path else {
             return Err(crate::text::tr(
-                "The bookmarks could not be saved: goz-gui has no data folder \
+                "The bookmarks could not be saved: goz-win7-gui has no data folder \
                  (Windows did not say where the user's AppData folder is).",
             )
             .into());
@@ -260,7 +260,7 @@ impl BookmarkFile {
         let theirs = read(path, &base);
         if let Some(why) = theirs.unreadable {
             return Err(crate::text::fmt(
-                "{} could not be read, so goz-gui does not write over it: {}",
+                "{} could not be read, so goz-win7-gui does not write over it: {}",
                 &[&path.display(), &why],
             ));
         }

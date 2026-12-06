@@ -86,7 +86,7 @@ impl Job {
         let shared = Arc::new(Mutex::new(Found::default()));
         let (s, f) = (Arc::clone(&stop), Arc::clone(&shared));
         std::thread::Builder::new()
-            .name("goz-list-editor-scan".into())
+            .name("goz-win7-list-editor-scan".into())
             .spawn(move || {
                 let mut out = Out::new(&f, hwnd, msg);
                 for source in sources {
@@ -444,7 +444,7 @@ impl Saving {
         let (o, to) = (Arc::clone(&outcome), path.clone());
         let rows = entries.len();
         std::thread::Builder::new()
-            .name("goz-list-editor-save".into())
+            .name("goz-win7-list-editor-save".into())
             .spawn(move || {
                 let bytes = exported.map_or_else(|| super::to_efu(&entries), |f| f.bytes(&entries));
                 drop(entries);
@@ -492,7 +492,7 @@ mod tests {
     use super::*;
 
     fn scratch(name: &str) -> PathBuf {
-        crate::store::file::tests::fresh_dir("goz-gui-listedit", name)
+        crate::store::file::tests::fresh_dir("goz-win7-gui-listedit", name)
     }
 
     /// Runs a job to its end and gathers what it found.

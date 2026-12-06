@@ -104,9 +104,9 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("File | Set File List Slot 8", "文件 | 设置文件列表槽 8"),
     ("File | Set File List Slot 9", "文件 | 设置文件列表槽 9"),
     ("File | Set Run Count...", "文件 | 设置运行次数..."),
-    ("Help | About goz-gui", "帮助 | 关于 goz-gui"),
-    ("Help | goz Help", "帮助 | goz 帮助"),
-    ("Help | goz Website", "帮助 | goz 网站"),
+    ("Help | About goz-win7-gui", "帮助 | 关于 goz-win7-gui"),
+    ("Help | goz-win7 Help", "帮助 | goz-win7 帮助"),
+    ("Help | Upstream goz Website", "帮助 | 上游 goz 网站"),
     ("Help | Search Syntax", "帮助 | 搜索语法"),
     ("Help | Troubleshooting Information", "帮助 | 疑难解答信息"),
     ("History | Back", "历史 | 后退"),
@@ -196,12 +196,12 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("Global", "全局"),
     ("(empty)", "（空）"),
     (
-        "{} does not take that value (goz-gui reads it as {}).",
-        "{} 不接受此值（goz-gui 将其读取为 {}）。",
+        "{} does not take that value (goz-win7-gui reads it as {}).",
+        "{} 不接受此值（goz-win7-gui 将其读取为 {}）。",
     ),
     (
-        "{} does not take that value: goz-gui cannot read it ({}).",
-        "{} 不接受此值，goz-gui 无法读取它（{}）。",
+        "{} does not take that value: goz-win7-gui cannot read it ({}).",
+        "{} 不接受此值，goz-win7-gui 无法读取它（{}）。",
     ),
     (
         "Starting with Windows could not be changed",
@@ -220,8 +220,8 @@ pub const ENTRIES: &[(&str, &str)] = &[
         "无法更改桌面快捷方式",
     ),
     (
-        "The goz: URL protocol could not be changed",
-        "无法更改 goz: URL 协议",
+        "The goz-win7: URL protocol could not be changed",
+        "无法更改 goz-win7: URL 协议",
     ),
     (
         "The EFU file association could not be changed",
@@ -386,17 +386,17 @@ pub const ENTRIES: &[(&str, &str)] = &[
     // Tools.
     ("&Options...", "选项(&O)..."),
     ("Run &History...", "运行历史(&H)..."),
-    ("&Start goz Service", "启动 goz 服务(&S)"),
-    ("S&top goz Service", "停止 goz 服务(&T)"),
-    ("&Restart goz Service", "重启 goz 服务(&R)"),
+    ("&Start goz-win7 Service", "启动 goz-win7 服务(&S)"),
+    ("S&top goz-win7 Service", "停止 goz-win7 服务(&T)"),
+    ("&Restart goz-win7 Service", "重启 goz-win7 服务(&R)"),
     ("File List &Editor...", "文件列表编辑器(&E)..."),
     ("Edit File List Slot...", "编辑文件列表槽..."),
     ("Edit File List...", "编辑文件列表..."),
     // Help.
-    ("goz &Help", "goz 帮助(&H)"),
+    ("goz-win7 &Help", "goz-win7 帮助(&H)"),
     ("&Search Syntax", "搜索语法(&S)"),
-    ("goz &Website", "goz 网站(&W)"),
-    ("&About goz-gui", "关于 goz-gui(&A)"),
+    ("Upstream goz &Website", "上游 goz 网站(&W)"),
+    ("&About goz-win7-gui", "关于 goz-win7-gui(&A)"),
     ("&Troubleshooting Information", "疑难解答信息(&T)"),
     // The tray.
     ("&Show Window", "显示窗口(&S)"),
@@ -441,8 +441,8 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("Add Files", "添加文件"),
     ("Subfolders", "子文件夹"),
     (
-        "goz searches a folder with its subfolders. Searching only the folder's own items needs a newer gozd.",
-        "goz 会同时搜索子文件夹。若要仅搜索当前文件夹中的项目，请更新 gozd。",
+        "goz-win7 searches a folder with its subfolders. Searching only the folder's own items needs a newer goz-win7d.",
+        "goz-win7 会同时搜索子文件夹。若要仅搜索当前文件夹中的项目，请更新 goz-win7d。",
     ),
     (
         "Search the folder's subfolders too. Unticked, only the folder's own items (parent:).",
@@ -547,7 +547,7 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("The preview could not be started.", "无法启动预览。"),
     ("Date modified: ", "修改日期："),
     // About.
-    ("About goz-gui", "关于 goz-gui"),
+    ("About goz-win7-gui", "关于 goz-win7-gui"),
     // Advanced Search.
     ("Advanced Search", "高级搜索"),
     ("Filenames containing...", "文件名包含..."),
@@ -637,16 +637,16 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("Indexes", "索引"),
     ("Advanced", "高级"),
     (
-        "&Start goz-gui on system startup",
-        "系统启动时运行 goz-gui(&S)",
+        "&Start goz-win7-gui on system startup",
+        "系统启动时运行 goz-win7-gui(&S)",
     ),
     (
-        "Show \"Search goz...\" folder context &menu item",
-        "显示“搜索 goz...”文件夹右键菜单项(&M)",
+        "Show \"Search goz-win7...\" folder context &menu item",
+        "显示“搜索 goz-win7...”文件夹右键菜单项(&M)",
     ),
     ("S&tart menu shortcut", "开始菜单快捷方式(&T)"),
     ("D&esktop shortcut", "桌面快捷方式(&E)"),
-    ("goz: URL &protocol", "goz: URL 协议(&P)"),
+    ("goz-win7: URL &protocol", "goz-win7: URL 协议(&P)"),
     ("EFU &file association", "EFU 文件关联(&F)"),
     ("&Enable search history", "启用搜索历史(&E)"),
     ("Always show search su&ggestions", "始终显示搜索建议(&G)"),
@@ -735,8 +735,8 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ),
     ("&Minimize to tray", "最小化到托盘(&M)"),
     (
-        "Create a &new window when running goz-gui",
-        "运行 goz-gui 时新建窗口(&N)",
+        "Create a &new window when running goz-win7-gui",
+        "运行 goz-win7-gui 时新建窗口(&N)",
     ),
     ("Alternate row &color", "交替行颜色(&C)"),
     ("Show row &mouseover", "显示行鼠标悬停(&M)"),
@@ -755,7 +755,7 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("Go back one search", "后退一个搜索"),
     ("Go forward one search", "前进一个搜索"),
     // The Search Syntax window.
-    ("Search Syntax - goz", "搜索语法 - goz"),
+    ("Search Syntax - goz-win7", "搜索语法 - goz-win7"),
     // Messages whose values the code fills in.
     ("{} of {} items", "{} / {} 个项目"),
     ("Opened {}", "已打开 {}"),
@@ -769,8 +769,8 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("Ran the command on {}", "已对 {} 运行命令"),
     ("{}; scroll to load the rest", "{}；滚动以加载其余项目"),
     (
-        "Not done: goz-gui was not in front when the selected items had loaded",
-        "未完成：已选择的项目加载完成时 goz-gui 不在前台",
+        "Not done: goz-win7-gui was not in front when the selected items had loaded",
+        "未完成：已选择的项目加载完成时 goz-win7-gui 不在前台",
     ),
     (
         "Not copied: something else was copied while the selected items loaded",
@@ -791,7 +791,7 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("Zoom: {}%", "缩放：{}%"),
     ("Searching... {}%", "正在搜索... {}%"),
     ("Find: {}", "查找：{}"),
-    ("gozd could not be verified.", "无法验证 gozd。"),
+    ("goz-win7d could not be verified.", "无法验证 goz-win7d。"),
     (
         "Reached end of results, continued from the top.",
         "已到达结果末尾，从顶部继续。",
@@ -927,22 +927,22 @@ pub const ENTRIES: &[(&str, &str)] = &[
         "没有可更新的内容：列表中不含文件夹",
     ),
     (
-        "The bookmarks cannot be saved: goz-gui has no data folder",
-        "无法保存书签：goz-gui 没有数据文件夹",
+        "The bookmarks cannot be saved: goz-win7-gui has no data folder",
+        "无法保存书签：goz-win7-gui 没有数据文件夹",
     ),
     (
         "Only the first file list dropped was opened",
         "只打开了拖入的第一个文件列表",
     ),
     (
-        "Waiting for the other goz-gui windows to close...",
-        "正在等待其他 goz-gui 窗口关闭...",
+        "Waiting for the other goz-win7-gui windows to close...",
+        "正在等待其他 goz-win7-gui 窗口关闭...",
     ),
     ("The find could not be started", "无法启动查找"),
-    ("goz can't sort by {} yet", "goz 暂不能按 {} 排序"),
+    ("goz-win7 can't sort by {} yet", "goz-win7 暂不能按 {} 排序"),
     (
-        "goz can't sort by {} yet: {} does not list \"{}\"",
-        "goz 暂不能按 {} 排序：{} 未提供“{}”",
+        "goz-win7 can't sort by {} yet: {} does not list \"{}\"",
+        "goz-win7 暂不能按 {} 排序：{} 未提供“{}”",
     ),
     ("Value for {}", "{} 的值"),
     (
@@ -971,25 +971,28 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("smallest", "最小"),
     ("largest", "最大"),
     (
-        "Asking gozd for its index settings…\n\n{}",
-        "正在向 gozd 询问其索引设置…\n\n{}",
+        "Asking goz-win7d for its index settings…\n\n{}",
+        "正在向 goz-win7d 询问其索引设置…\n\n{}",
     ),
     (
-        "These are gozd's settings, for every user of this computer; changing them takes goz-gui run as administrator.\n\n{}",
-        "这些是本计算机所有用户共用的 gozd 设置；更改它们需要以管理员身份运行 goz-gui。\n\n{}",
+        "These are goz-win7d's settings, for every user of this computer; changing them takes goz-win7-gui run as administrator.\n\n{}",
+        "这些是本计算机所有用户共用的 goz-win7d 设置；更改它们需要以管理员身份运行 goz-win7-gui。\n\n{}",
     ),
     (
         "{} Until then they cannot be shown or changed here.\n\n{}",
         "{} 在此之前无法在此显示或更改。\n\n{}",
     ),
     (
-        "goz always indexes file sizes and dates modified. The database \
-                      location, the journal and Force Rebuild are Everything's own: gozd keeps \
+        "goz-win7 always indexes file sizes and dates modified. The database \
+                      location, the journal and Force Rebuild are Everything's own: goz-win7d keeps \
                       its index in its service's folder, keeps no journal and rebuilds by itself.",
-        "goz 始终索引文件大小和修改日期。数据库位置、日志和强制重建是 Everything 自身的功能：gozd 将其索引保存在服务的文件夹中，不保留日志，并会自行重建。",
+        "goz-win7 始终索引文件大小和修改日期。数据库位置、日志和强制重建是 Everything 自身的功能：goz-win7d 将其索引保存在服务的文件夹中，不保留日志，并会自行重建。",
     ),
     ("The settings could not be read.", "无法读取设置。"),
-    ("gozd closed the connection: {}", "gozd 关闭了连接：{}"),
+    (
+        "goz-win7d closed the connection: {}",
+        "goz-win7d 关闭了连接：{}",
+    ),
     ("unknown filter: {}", "未知筛选器：{}"),
     ("unknown sort: {}", "未知排序：{}"),
     ("unknown switch: {}", "未知开关：{}"),
@@ -1012,30 +1015,30 @@ pub const ENTRIES: &[(&str, &str)] = &[
         "{} 需要大于 0 的尺寸，而不是 {}",
     ),
     ("{} needs a process id, not {}", "{} 需要进程 ID，而不是 {}"),
-    ("{} needs a goz: link", "{} 需要 goz: 链接"),
+    ("{} needs a goz-win7: link", "{} 需要 goz-win7: 链接"),
     (
-        "goz: URL option {}={} is neither 1 nor 0",
-        "goz: URL 选项 {}={} 既不是 1 也不是 0",
+        "goz-win7: URL option {}={} is neither 1 nor 0",
+        "goz-win7: URL 选项 {}={} 既不是 1 也不是 0",
     ),
     (
-        "goz: URL option {} is not one goz-gui knows",
-        "goz: URL 选项 {} 不是 goz-gui 认识的选项",
+        "goz-win7: URL option {} is not one goz-win7-gui knows",
+        "goz-win7: URL 选项 {} 不是 goz-win7-gui 认识的选项",
     ),
     (
-        "goz: URL filter {} is not one goz-gui has",
-        "goz: URL 筛选器 {} 不是 goz-gui 中的筛选器",
+        "goz-win7: URL filter {} is not one goz-win7-gui has",
+        "goz-win7: URL 筛选器 {} 不是 goz-win7-gui 中的筛选器",
     ),
     (
-        "goz: URL sort {} is not one goz can sort by",
-        "goz: URL 排序 {} 不是 goz 可用的排序方式",
+        "goz-win7: URL sort {} is not one goz-win7 can sort by",
+        "goz-win7: URL 排序 {} 不是 goz-win7 可用的排序方式",
     ),
     (
-        "{}\n\nSee Help > Search Syntax and the README for goz-gui's switches.",
-        "{}\n\n请参阅“帮助 > 搜索语法”和 README，了解 goz-gui 的开关。",
+        "{}\n\nSee Help > Search Syntax and the README for goz-win7-gui's switches.",
+        "{}\n\n请参阅“帮助 > 搜索语法”和 README，了解 goz-win7-gui 的开关。",
     ),
     ("Error 0x{}", "错误 0x{}"),
     ("Error {}.", "错误 {}。"),
-    ("gozd kept {} as it was", "gozd 保留了 {} 原样"),
+    ("goz-win7d kept {} as it was", "goz-win7d 保留了 {} 原样"),
     ("a function has no closing {}", "函数缺少结束的 {}"),
     (
         "it is not valid JSON ({}, line {})",
@@ -1079,12 +1082,12 @@ pub const ENTRIES: &[(&str, &str)] = &[
     // The troubleshooting information.
     ("OS:\t{}", "操作系统:\t{}"),
     (
-        "gozd:\t{}, protocol {} (goz-gui speaks {})",
-        "gozd:\t{}，协议 {}（goz-gui 使用 {}）",
+        "goz-win7d:\t{}, protocol {} (goz-win7-gui speaks {})",
+        "goz-win7d:\t{}，协议 {}（goz-win7-gui 使用 {}）",
     ),
     (
-        "gozd:\tnot reached yet (goz-gui speaks protocol {})",
-        "gozd:\t尚未连接（goz-gui 使用协议 {}）",
+        "goz-win7d:\tnot reached yet (goz-win7-gui speaks protocol {})",
+        "goz-win7d:\t尚未连接（goz-win7-gui 使用协议 {}）",
     ),
     ("Search syntax:\t{}", "搜索语法:\t{}"),
     (
@@ -1092,23 +1095,23 @@ pub const ENTRIES: &[(&str, &str)] = &[
         "OR、NOT 和分组（Everything 1.5 的语法）",
     ),
     (
-        "goz's first syntax (no OR, NOT or groups)",
-        "goz 最初的语法（没有 OR、NOT 或分组）",
+        "goz-win7's first syntax (no OR, NOT or groups)",
+        "goz-win7 最初的语法（没有 OR、NOT 或分组）",
     ),
-    ("gozd features:\t{}", "gozd 功能:\t{}"),
+    ("goz-win7d features:\t{}", "goz-win7d 功能:\t{}"),
     (
-        "none listed (a gozd before goz 0.7)",
-        "未列出（goz 0.7 之前的 gozd）",
+        "none listed (a goz-win7d before goz-win7 0.7)",
+        "未列出（goz-win7 0.7 之前的 goz-win7d）",
     ),
     ("Live updates:\t{}", "实时更新:\t{}"),
-    ("gozd's watch (pushed)", "gozd 的监视（推送）"),
+    ("goz-win7d's watch (pushed)", "goz-win7d 的监视（推送）"),
     ("polling", "轮询"),
     ("Command line:\t{}", "命令行:\t{}"),
     ("Binary:\t{}", "可执行文件:\t{}"),
     (" (GOZ_GUI_DATA_DIR)", "（GOZ_GUI_DATA_DIR）"),
     (
-        " (portable: app_data=0 in the goz-gui.ini beside the exe)",
-        "（便携：exe 旁的 goz-gui.ini 中 app_data=0）",
+        " (portable: app_data=0 in the goz-win7-gui.ini beside the exe)",
+        "（便携：exe 旁的 goz-win7-gui.ini 中 app_data=0）",
     ),
     (" (%APPDATA%)", "（%APPDATA%）"),
     (
@@ -1166,8 +1169,8 @@ pub const ENTRIES: &[(&str, &str)] = &[
         "<旧文件名与旧格式不匹配>",
     ),
     (
-        "The built-in filters are goz-gui's own: they are listed, not edited.",
-        "内置筛选器属于 goz-gui 本身：只能列出，不能编辑。",
+        "The built-in filters are goz-win7-gui's own: they are listed, not edited.",
+        "内置筛选器属于 goz-win7-gui 本身：只能列出，不能编辑。",
     ),
     (
         "Are you sure you want to delete all run history?",
@@ -1212,7 +1215,10 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("; checking the folders...", "；正在检查文件夹..."),
     ("; {} ({})", "；{}（{}）"),
     ("; {} not there now", "；{} 已不在此处"),
-    ("a dry run: goz.exe was not run", "演练：未运行 goz.exe"),
+    (
+        "a dry run: goz-win7.exe was not run",
+        "演练：未运行 goz-win7.exe",
+    ),
     (
         "Another program already uses the {} hotkey",
         "另一个程序已使用 {} 热键",
@@ -1232,29 +1238,32 @@ pub const ENTRIES: &[(&str, &str)] = &[
         "文件列表槽 {} 中有 {}（filelist{}：可找到它们）",
     ),
     (
-        "goz cannot apply this filter's {} yet: it is kept, but not offered in the menus.",
-        "goz 暂不能应用此筛选器的 {}：已保留，但不会在菜单中提供。",
+        "goz-win7 cannot apply this filter's {} yet: it is kept, but not offered in the menus.",
+        "goz-win7 暂不能应用此筛选器的 {}：已保留，但不会在菜单中提供。",
     ),
     (
-        "goz.exe --config set did not finish in a minute",
-        "goz.exe --config set 在一分钟内未完成",
+        "goz-win7.exe --config set did not finish in a minute",
+        "goz-win7.exe --config set 在一分钟内未完成",
     ),
     (
-        "goz.exe --config set ended with code {}",
-        "goz.exe --config set 以代码 {} 结束",
+        "goz-win7.exe --config set ended with code {}",
+        "goz-win7.exe --config set 以代码 {} 结束",
     ),
     (
-        "gozd has not answered goz-gui yet, so its index settings cannot be shown.",
-        "gozd 尚未响应 goz-gui，因此无法显示其索引设置。",
-    ),
-    ("gozd refused this client: {}", "gozd 拒绝了此客户端：{}"),
-    (
-        "gozd's index settings were not changed: {}",
-        "gozd 的索引设置未更改：{}",
+        "goz-win7d has not answered goz-win7-gui yet, so its index settings cannot be shown.",
+        "goz-win7d 尚未响应 goz-win7-gui，因此无法显示其索引设置。",
     ),
     (
-        "Import {} from {}?\n\nThe files they replace are kept beside them (goz-gui.before-import.ini, ...), and goz-gui restarts to use them.",
-        "从 {1} 导入 {0}？\n\n被替换的文件会保留在它们旁边（goz-gui.before-import.ini 等），goz-gui 将重启以使用它们。",
+        "goz-win7d refused this client: {}",
+        "goz-win7d 拒绝了此客户端：{}",
+    ),
+    (
+        "goz-win7d's index settings were not changed: {}",
+        "goz-win7d 的索引设置未更改：{}",
+    ),
+    (
+        "Import {} from {}?\n\nThe files they replace are kept beside them (goz-win7-gui.before-import.ini, ...), and goz-win7-gui restarts to use them.",
+        "从 {1} 导入 {0}？\n\n被替换的文件会保留在它们旁边（goz-win7-gui.before-import.ini 等），goz-win7-gui 将重启以使用它们。",
     ),
     ("it has more than {} results", "结果超过 {} 个"),
     (
@@ -1354,25 +1363,28 @@ pub const ENTRIES: &[(&str, &str)] = &[
         "The settings file could not be read ({}); it was kept as {} and {}",
         "无法读取设置文件（{}）；已将其保留为 {}，并且{}",
     ),
-    ("unexpected reply from gozd", "来自 gozd 的意外回复"),
+    (
+        "unexpected reply from goz-win7d",
+        "来自 goz-win7d 的意外回复",
+    ),
     ("{} (before new-search:)", "{}（新搜索前：）"),
     (
-        "{} already holds goz-gui's files ({}).\n\nReplace them?",
-        "{} 中已有 goz-gui 的文件（{}）。\n\n要替换它们吗？",
+        "{} already holds goz-win7-gui's files ({}).\n\nReplace them?",
+        "{} 中已有 goz-win7-gui 的文件（{}）。\n\n要替换它们吗？",
     ),
     (
-        "{} cannot report or change its index settings: that takes a gozd that lists the \"config\" feature (goz 0.7).",
-        "{} 无法报告或更改其索引设置：这需要一个提供“config”功能的 gozd（goz 0.7）。",
+        "{} cannot report or change its index settings: that takes a goz-win7d that lists the \"config\" feature (goz-win7 0.7).",
+        "{} 无法报告或更改其索引设置：这需要一个提供“config”功能的 goz-win7d（goz-win7 0.7）。",
     ),
     (
-        "{} could not be read, so goz-gui does not write over it: {}",
-        "无法读取 {}，因此 goz-gui 不会覆盖它：{}",
+        "{} could not be read, so goz-win7-gui does not write over it: {}",
+        "无法读取 {}，因此 goz-win7-gui 不会覆盖它：{}",
     ),
     ("{} could not be updated: {}", "无法更新 {}：{}"),
     ("{} could not be written: {}", "无法写入 {}：{}"),
     (
-        "{} is goz-gui's own file. Export the filters to another file or folder.",
-        "{} 是 goz-gui 自身的文件。请将筛选器导出到其他文件或文件夹。",
+        "{} is goz-win7-gui's own file. Export the filters to another file or folder.",
+        "{} 是 goz-win7-gui 自身的文件。请将筛选器导出到其他文件或文件夹。",
     ),
     ("{}: {} renamed, {} unchanged", "{}：{} 已重命名，{} 未更改"),
     ("{}: {} to {}, {} renamed", "{}：{} 待{}，{} 已重命名"),
@@ -1437,8 +1449,8 @@ pub const ENTRIES: &[(&str, &str)] = &[
         "搜索历史、运行历史、筛选器、书签和会话随设置一起导出和导入。重置会保留它们，只重置设置和会话。",
     ),
     (
-        "Reset goz-gui's settings and session to their defaults?\n\nThe search history, run history, filters and bookmarks are kept; the old settings are kept as goz-gui.before-reset.ini. goz-gui restarts.",
-        "要将 goz-gui 的设置和会话重置为默认值吗？\n\n搜索历史、运行历史、筛选器和书签将保留；旧设置将保留为 goz-gui.before-reset.ini。goz-gui 将重启。",
+        "Reset goz-win7-gui's settings and session to their defaults?\n\nThe search history, run history, filters and bookmarks are kept; the old settings are kept as goz-win7-gui.before-reset.ini. goz-win7-gui restarts.",
+        "要将 goz-win7-gui 的设置和会话重置为默认值吗？\n\n搜索历史、运行历史、筛选器和书签将保留；旧设置将保留为 goz-win7-gui.before-reset.ini。goz-win7-gui 将重启。",
     ),
     (
         "Windows can't create a shortcut here.\n\nDo you want the shortcut to be placed on the desktop instead?",
@@ -1561,8 +1573,8 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("Keep run history &for", "保留运行历史(&F)"),
     ("days", "天"),
     (
-        "Turning a history on or off, and how long it keeps, take effect the next time goz-gui starts.",
-        "打开或关闭历史记录，以及历史记录的保留时长，将在下次启动 goz-gui 时生效。",
+        "Turning a history on or off, and how long it keeps, take effect the next time goz-win7-gui starts.",
+        "打开或关闭历史记录，以及历史记录的保留时长，将在下次启动 goz-win7-gui 时生效。",
     ),
     ("(Use last value)", "（使用上次的值）"),
     ("&View:", "视图(&V):"),
@@ -1611,28 +1623,28 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("While Searching", "搜索时"),
     // Messages the code builds from a template and its values.
     (
-        "{} is goz-gui's own file. Export the bookmarks to another file or folder.",
-        "{} 是 goz-gui 自身的文件。请将书签导出到其他文件或文件夹。",
+        "{} is goz-win7-gui's own file. Export the bookmarks to another file or folder.",
+        "{} 是 goz-win7-gui 自身的文件。请将书签导出到其他文件或文件夹。",
     ),
     (
-        "{} is goz-gui's own file. Export the search history to another file or folder.",
-        "{} 是 goz-gui 自身的文件。请将搜索历史导出到其他文件或文件夹。",
+        "{} is goz-win7-gui's own file. Export the search history to another file or folder.",
+        "{} 是 goz-win7-gui 自身的文件。请将搜索历史导出到其他文件或文件夹。",
     ),
     (
-        "{} is goz-gui's own file. Export the run history to another file or folder.",
-        "{} 是 goz-gui 自身的文件。请将运行历史导出到其他文件或文件夹。",
+        "{} is goz-win7-gui's own file. Export the run history to another file or folder.",
+        "{} 是 goz-win7-gui 自身的文件。请将运行历史导出到其他文件或文件夹。",
     ),
     (
-        "{} is one of goz-gui's own files; an export would replace it. Choose another file.",
-        "{} 是 goz-gui 自身的文件之一，导出会替换它。请选择其他文件。",
+        "{} is one of goz-win7-gui's own files; an export would replace it. Choose another file.",
+        "{} 是 goz-win7-gui 自身的文件之一，导出会替换它。请选择其他文件。",
     ),
     (
         "{} holds no filters of the user's own.",
         "{} 中没有用户自己的筛选器。",
     ),
     (
-        "{} holds none of goz-gui's files.",
-        "{} 中没有 goz-gui 的文件。",
+        "{} holds none of goz-win7-gui's files.",
+        "{} 中没有 goz-win7-gui 的文件。",
     ),
     (
         "{} files were exported to {}:\n\n{}",
@@ -1658,8 +1670,8 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ),
     ("{} cannot be written: {}", "无法写入 {}：{}"),
     (
-        "The filters could not be saved: goz-gui has no data folder.",
-        "无法保存筛选器：goz-gui 没有数据文件夹。",
+        "The filters could not be saved: goz-win7-gui has no data folder.",
+        "无法保存筛选器：goz-win7-gui 没有数据文件夹。",
     ),
     (
         "Type a result number from 1 to {}.",
@@ -1689,7 +1701,7 @@ pub const ENTRIES: &[(&str, &str)] = &[
         "{}: \"{}\" is not a date.\n\nType in an ISO 8601 date:\nYYYY-MM-DDThh:mm:ss\nThe earliest time is used for omitted information.\nFor example: {}",
         "{}：“{}”不是日期。\n\n请输入 ISO 8601 格式的日期：\nYYYY-MM-DDThh:mm:ss\n省略的部分使用最早的时间。\n例如：{}",
     ),
-    ("goz-gui {} Settings", "goz-gui {} 设置"),
+    ("goz-win7-gui {} Settings", "goz-win7-gui {} 设置"),
     // The renamer's new format menu: its variables.
     (
         "\\0   Text matched in old format",
@@ -1720,38 +1732,47 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("(none)", "（无）"),
     // gozd, the service and the connection to it.
     (
-        "The goz service is not installed. Run gozd.exe install from an elevated terminal.",
-        "goz 服务未安装。请在提升权限的终端中运行 gozd.exe install。",
+        "The goz-win7 service is not installed. Run goz-win7d.exe install from an elevated terminal.",
+        "goz-win7 服务未安装。请在提升权限的终端中运行 goz-win7d.exe install。",
     ),
-    ("The goz service is disabled.", "goz 服务已禁用。"),
-    ("The goz service is stopped. {}", "goz 服务已停止。{}"),
-    ("The goz service is starting…", "goz 服务正在启动…"),
-    ("The goz service is stopping.", "goz 服务正在停止。"),
-    ("The goz service is paused.", "goz 服务已暂停。"),
-    ("Waiting for gozd…", "正在等待 gozd…"),
-    ("gozd is not running.", "gozd 未运行。"),
-    ("gozd is not running", "gozd 未运行"),
-    ("gozd could not be verified", "无法验证 gozd"),
+    ("The goz-win7 service is disabled.", "goz-win7 服务已禁用。"),
     (
-        "Something other than gozd holds goz's pipe; goz-gui will not read from it.",
-        "goz 的管道被 gozd 以外的程序占用；goz-gui 不会从中读取。",
+        "The goz-win7 service is stopped. {}",
+        "goz-win7 服务已停止。{}",
     ),
     (
-        "the pipe's owner is not the goz service",
-        "管道的所有者不是 goz 服务",
+        "The goz-win7 service is starting…",
+        "goz-win7 服务正在启动…",
     ),
     (
-        "this gozd does not list the \"config\" feature",
-        "此 gozd 未提供“config”功能",
+        "The goz-win7 service is stopping.",
+        "goz-win7 服务正在停止。",
     ),
-    ("gozd closed the connection", "gozd 关闭了连接"),
-    ("gozd did not reply in time", "gozd 未及时响应"),
+    ("The goz-win7 service is paused.", "goz-win7 服务已暂停。"),
+    ("Waiting for goz-win7d…", "正在等待 goz-win7d…"),
+    ("goz-win7d is not running.", "goz-win7d 未运行。"),
+    ("goz-win7d is not running", "goz-win7d 未运行"),
+    ("goz-win7d could not be verified", "无法验证 goz-win7d"),
+    (
+        "Something other than goz-win7d holds goz-win7's pipe; goz-win7-gui will not read from it.",
+        "goz-win7 的管道被 goz-win7d 以外的程序占用；goz-win7-gui 不会从中读取。",
+    ),
+    (
+        "the pipe's owner is not the goz-win7 service",
+        "管道的所有者不是 goz-win7 服务",
+    ),
+    (
+        "this goz-win7d does not list the \"config\" feature",
+        "此 goz-win7d 未提供“config”功能",
+    ),
+    ("goz-win7d closed the connection", "goz-win7d 关闭了连接"),
+    ("goz-win7d did not reply in time", "goz-win7d 未及时响应"),
     ("cannot open {}: {}", "无法打开 {}：{}"),
-    ("cannot write to gozd: {}", "无法写入 gozd：{}"),
+    ("cannot write to goz-win7d: {}", "无法写入 goz-win7d：{}"),
     ("cancelled", "已取消"),
     (
-        "unexpected reply from gozd to Watch",
-        "来自 gozd 的 Watch 意外回复",
+        "unexpected reply from goz-win7d to Watch",
+        "来自 goz-win7d 的 Watch 意外回复",
     ),
     // Index Status.
     ("{} entries", "{} 个条目"),
@@ -1761,8 +1782,8 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ),
     ("No volumes indexed yet.\n", "尚未索引任何卷。\n"),
     (
-        "\ngozd memory: {} in use, {} committed",
-        "\ngozd 内存：已使用 {}，已提交 {}",
+        "\ngoz-win7d memory: {} in use, {} committed",
+        "\ngoz-win7d 内存：已使用 {}，已提交 {}",
     ),
     ("\nLast search: {} ms", "\n上次搜索：{} 毫秒"),
     ("bootstrapping", "正在初始化"),
@@ -1776,8 +1797,8 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("failed ({})", "失败（{}）"),
     // About.
     (
-        "goz-gui {}\n\nA native Windows front end for goz, the instant NTFS file search.\n{}",
-        "goz-gui {}\n\ngoz 的原生 Windows 前端，goz 是即时 NTFS 文件搜索工具。\n{}",
+        "goz-win7-gui {}\n\nA native Windows front end for goz-win7, the instant NTFS file search.\n{}",
+        "goz-win7-gui {}\n\ngoz 的原生 Windows 前端，goz-win7 是即时 NTFS 文件搜索工具。\n{}",
     ),
     // What Windows refuses as a name, in Chinese Explorer's words, and
     // why a step of a file operation was not done.
@@ -1848,12 +1869,12 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("Indexing…", "正在索引…"),
     ("Reading sizes and dates…", "正在读取大小和日期…"),
     (
-        "{} items dropped; goz searches one path at a time, so this is the first",
-        "拖入了 {} 个项目；goz 一次只搜索一个路径，因此使用第一个",
+        "{} items dropped; goz-win7 searches one path at a time, so this is the first",
+        "拖入了 {} 个项目；goz-win7 一次只搜索一个路径，因此使用第一个",
     ),
     (
-        "Some of the settings changed take effect when goz-gui starts again",
-        "部分已更改的设置将在 goz-gui 再次启动时生效",
+        "Some of the settings changed take effect when goz-win7-gui starts again",
+        "部分已更改的设置将在 goz-win7-gui 再次启动时生效",
     ),
     (
         "A name holding | or \" cannot be written after {}; put the names in a file list slot instead (filelist1:)",
@@ -1891,16 +1912,16 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("The content search failed", "内容搜索失败"),
     // gozd's index settings.
     (
-        "gozd's index settings are as they were",
-        "gozd 的索引设置保持不变",
+        "goz-win7d's index settings are as they were",
+        "goz-win7d 的索引设置保持不变",
     ),
     (
-        "goz.exe was not found beside gozd.exe or on the PATH, and goz-gui is not running as administrator",
-        "在 gozd.exe 旁和 PATH 中均未找到 goz.exe，且 goz-gui 未以管理员身份运行",
+        "goz-win7.exe was not found beside goz-win7d.exe or on the PATH, and goz-win7-gui is not running as administrator",
+        "在 goz-win7d.exe 旁和 PATH 中均未找到 goz-win7.exe，且 goz-win7-gui 未以管理员身份运行",
     ),
     (
-        "gozd's index settings were changed",
-        "gozd 的索引设置已更改",
+        "goz-win7d's index settings were changed",
+        "goz-win7d 的索引设置已更改",
     ),
     (
         "the administrator prompt was cancelled",
@@ -1934,12 +1955,12 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ),
     ("The To folder does not exist.", "目标文件夹不存在。"),
     (
-        "gozd's index settings could not be changed",
-        "无法更改 gozd 的索引设置",
+        "goz-win7d's index settings could not be changed",
+        "无法更改 goz-win7d 的索引设置",
     ),
     (
-        "The bookmarks could not be saved: goz-gui has no data folder (Windows did not say where the user's AppData folder is).",
-        "无法保存书签：goz-gui 没有数据文件夹（Windows 未说明用户的 AppData 文件夹在哪里）。",
+        "The bookmarks could not be saved: goz-win7-gui has no data folder (Windows did not say where the user's AppData folder is).",
+        "无法保存书签：goz-win7-gui 没有数据文件夹（Windows 未说明用户的 AppData 文件夹在哪里）。",
     ),
     // Why a file of goz-gui's could not be read, as the messages that
     // name it say.
@@ -1988,11 +2009,11 @@ pub const ENTRIES: &[(&str, &str)] = &[
     // Two notes on files, one after the other.
     ("{}; {}", "{}；{}"),
     (
-        "that is goz-gui's own data folder",
-        "那是 goz-gui 自己的数据文件夹",
+        "that is goz-win7-gui's own data folder",
+        "那是 goz-win7-gui 自己的数据文件夹",
     ),
     (
-        "it holds none of goz-gui's files",
-        "其中没有 goz-gui 的文件",
+        "it holds none of goz-win7-gui's files",
+        "其中没有 goz-win7-gui 的文件",
     ),
 ];

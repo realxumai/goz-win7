@@ -251,7 +251,7 @@ impl Run {
         let reader = Reader::of(plan);
         let combine = Arc::clone(&plan.combine);
         let spawned = std::thread::Builder::new()
-            .name("goz-content".into())
+            .name("goz-win7-content".into())
             .spawn(move || {
                 let state = thread.read_all(&searches, &reader, &combine);
                 *thread.ended.lock().unwrap_or_else(|e| e.into_inner()) =
@@ -689,7 +689,8 @@ mod tests {
     /// disk, listed by a file list.
     #[test]
     fn the_exact_plan_lists_folders_and_keeps_the_sort() {
-        let dir = std::env::temp_dir().join(format!("goz-gui-w9r-exact-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("goz-win7-gui-w9r-exact-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("report")).unwrap();
         std::fs::create_dir_all(dir.join("notes.md")).unwrap();
         for (name, body) in [("x.txt", "foo"), ("y.md", "foo"), ("z.md", "bar")] {
@@ -748,7 +749,8 @@ mod tests {
     /// tested twice or never. Each is tested once.
     #[test]
     fn one_search_is_gathered_in_one_answer() {
-        let dir = std::env::temp_dir().join(format!("goz-gui-w9r-gather-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("goz-win7-gui-w9r-gather-{}", std::process::id()));
         let paths: Vec<String> = (0..5_000)
             .map(|i| {
                 dir.join(format!("f{i:05}.txt"))
@@ -846,7 +848,8 @@ mod tests {
     /// files read, matched in order, folders and unreadable files left out.
     #[test]
     fn a_run_tests_its_candidates_in_order() {
-        let dir = std::env::temp_dir().join(format!("goz-gui-w9-content-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("goz-win7-gui-w9-content-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let file = |name: &str, body: &[u8]| {
             let p = dir.join(name);

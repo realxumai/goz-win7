@@ -54,8 +54,8 @@ use super::zh_cn::ENTRIES;
 /// string with no ASCII letter, `"..."` or `"{} ({})"`, needs no entry.)
 const UNTRANSLATED: &[&str] = &[
     // The programs' names, as message boxes' titles.
-    "goz",
-    "goz-gui",
+    "goz-win7",
+    "goz-win7-gui",
     // A language's name is written in that language (Options > General).
     "English",
     // `GOZ_GUI_TEST_PANES`' panes, there only to test the docks.
@@ -2005,7 +2005,7 @@ fn the_scan_follows_a_private_function_into_the_modules_under_it() {
     );
     let (commands, _) = File::new(
         "src/window/commands.rs",
-        r#"fn about(app: &App) { app.message_box(&text, "About goz-gui"); }"#,
+        r#"fn about(app: &App) { app.message_box(&text, "About goz-win7-gui"); }"#,
     );
     let (other, _) = File::new(
         "src/other.rs",
@@ -2016,5 +2016,5 @@ fn the_scan_follows_a_private_function_into_the_modules_under_it() {
         .into_iter()
         .map(|(key, ..)| key)
         .collect();
-    assert_eq!(keys, ["About goz-gui"]);
+    assert_eq!(keys, ["About goz-win7-gui"]);
 }

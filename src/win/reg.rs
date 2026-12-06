@@ -201,14 +201,14 @@ mod tests {
             None
         );
         assert_eq!(
-            get_dword(Hive::CurrentUser, r"Software\goz-gui-no-such-key", "x"),
+            get_dword(Hive::CurrentUser, r"Software\goz-win7-gui-no-such-key", "x"),
             None
         );
     }
 
     #[test]
     fn a_value_round_trips_under_a_throwaway_key() {
-        let root = format!(r"Software\goz-gui-reg-test-{}", std::process::id());
+        let root = format!(r"Software\goz-win7-gui-reg-test-{}", std::process::id());
         let key = format!(r"{root}\a");
         assert_eq!(get_string(Hive::CurrentUser, &key, None), None);
         assert!(set_string(Hive::CurrentUser, &key, None, "default"));

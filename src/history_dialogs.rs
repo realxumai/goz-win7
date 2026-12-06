@@ -642,7 +642,7 @@ impl Dlg<'_> {
                 dlg,
                 self.title,
                 &crate::text::fmt(
-                    "{} is goz-gui's own file. Export the search history to another file or \
+                    "{} is goz-win7-gui's own file. Export the search history to another file or \
                      folder.",
                     &[&path.display()],
                 ),

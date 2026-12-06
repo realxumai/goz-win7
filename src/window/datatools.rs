@@ -925,7 +925,7 @@ impl App {
         let there = settings_io::present_in(folder);
         if !there.is_empty() {
             let ask = crate::text::fmt(
-                "{} already holds goz-gui's files ({}).\n\nReplace them?",
+                "{} already holds goz-win7-gui's files ({}).\n\nReplace them?",
                 &[&folder.display(), &there.join(", ")],
             );
             if !self.confirm(&ask, "Export Settings", test) {
@@ -964,7 +964,10 @@ impl App {
             if !test {
                 msgbox::show(
                     self.hwnd,
-                    &crate::text::fmt("{} holds none of goz-gui's files.", &[&folder.display()]),
+                    &crate::text::fmt(
+                        "{} holds none of goz-win7-gui's files.",
+                        &[&folder.display()],
+                    ),
                     "Import Settings",
                     MB_OK | MB_ICONWARNING,
                 );
@@ -972,7 +975,7 @@ impl App {
             return;
         }
         let ask = crate::text::fmt(
-            "Import {} from {}?\n\nThe files they replace are kept beside them (goz-gui.before-import.ini, ...), and goz-gui restarts to use them.",
+            "Import {} from {}?\n\nThe files they replace are kept beside them (goz-win7-gui.before-import.ini, ...), and goz-win7-gui restarts to use them.",
             &[&there.join(", "), &folder.display()],
         );
         if !self.confirm(&ask, "Import Settings", test) {
@@ -988,10 +991,10 @@ impl App {
     }
 
     fn reset_settings(&self, data: &Path, test: bool) {
-        let ask = "Reset goz-gui's settings and session to their defaults?\n\n\
+        let ask = "Reset goz-win7-gui's settings and session to their defaults?\n\n\
                    The search history, run history, filters and bookmarks are \
-                   kept; the old settings are kept as goz-gui.before-reset.ini. \
-                   goz-gui restarts.";
+                   kept; the old settings are kept as goz-win7-gui.before-reset.ini. \
+                   goz-win7-gui restarts.";
         if !self.confirm(ask, "Reset Settings", test) {
             return;
         }
@@ -1018,7 +1021,9 @@ impl App {
             return;
         }
         *self.data_tools.replacing.borrow_mut() = Some(replace);
-        self.show_note(crate::text::tr("Waiting for the other goz-gui windows to close...").into());
+        self.show_note(
+            crate::text::tr("Waiting for the other goz-win7-gui windows to close...").into(),
+        );
         let hwnd = self.hwnd as usize;
         let wait = move || {
             let end = std::time::Instant::now()
@@ -1032,7 +1037,7 @@ impl App {
             win::post_app(hwnd as HWND, WM_OTHERS_ENDED, 0, 0);
         };
         if let Err(e) = std::thread::Builder::new()
-            .name("goz-wait-windows".into())
+            .name("goz-win7-wait-windows".into())
             .spawn(wait)
         {
             // No thread (the processes are not waited for): replace
@@ -1158,7 +1163,7 @@ mod tests {
 
     #[test]
     fn a_list_is_known_by_its_path_in_any_case() {
-        let dir = crate::store::file::tests::fresh_dir("goz-gui-islist", "");
+        let dir = crate::store::file::tests::fresh_dir("goz-win7-gui-islist", "");
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("List.efu");
         std::fs::write(&file, "Filename\r\nC:\\a.txt\r\n").unwrap();
@@ -1183,7 +1188,7 @@ mod tests {
     /// next search, so it is kept, not opened (and read) again and again.
     #[test]
     fn a_list_opened_for_a_path_is_known_by_it_however_written() {
-        let dir = crate::store::file::tests::fresh_dir("goz-gui-fullpath", "");
+        let dir = crate::store::file::tests::fresh_dir("goz-win7-gui-fullpath", "");
         std::fs::create_dir_all(dir.join("sub")).unwrap();
         let file = dir.join("List.efu");
         std::fs::write(&file, "Filename\r\nC:\\a.txt\r\n").unwrap();

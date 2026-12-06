@@ -1096,7 +1096,7 @@ impl App {
             .set_progress(self, Some("Searching...".to_owned()));
         let hwnd = self.hwnd as usize;
         let spawned = std::thread::Builder::new()
-            .name("goz-find".into())
+            .name("goz-win7-find".into())
             .spawn(move || {
                 let reply = scan(&stop, &job, &|done, of| {
                     post(hwnd, generation, Reply::Progress { done, of });
@@ -1417,7 +1417,7 @@ fn scan(stop: &Stop, job: &Job, progress: &dyn Fn(u64, u64)) -> Option<Reply> {
                     let why = match f {
                         client::Failure::NotRunning => client::not_running_text(),
                         client::Failure::Untrusted => {
-                            crate::text::tr("gozd could not be verified.").into()
+                            crate::text::tr("goz-win7d could not be verified.").into()
                         }
                         client::Failure::Refused(m) | client::Failure::Other(m) => m,
                     };

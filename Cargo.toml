@@ -10,7 +10,7 @@ authors = ["Mustafa Ahci"]
 publish = false
 
 [[bin]]
-name = "goz-gui"
+name = "goz-win7-gui"
 path = "src/main.rs"
 
 [dependencies]

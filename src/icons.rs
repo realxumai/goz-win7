@@ -110,7 +110,7 @@ impl Icons {
         });
         let thread = Arc::clone(&shared);
         std::thread::Builder::new()
-            .name("goz-icons".into())
+            .name("goz-win7-icons".into())
             .spawn(move || icon_thread(&thread))
             .expect("spawn icon thread");
         Icons {

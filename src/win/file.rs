@@ -285,7 +285,7 @@ mod tests {
 
     #[test]
     fn a_listing_goes_through_a_folder() {
-        let base = std::env::temp_dir().join(format!("goz-gui-find-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("goz-win7-gui-find-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&base);
         std::fs::create_dir_all(base.join("inner")).expect("make dirs");
         std::fs::write(base.join("file.txt"), b"x").expect("make a file");

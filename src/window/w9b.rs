@@ -223,10 +223,10 @@ impl App {
         let title = columns::display_title(col);
         let why = match (super::w9a::sort_feature(col), client::server()) {
             (Some(feature), Some((server, _))) => crate::text::fmt(
-                "goz can't sort by {} yet: {} does not list \"{}\"",
+                "goz-win7 can't sort by {} yet: {} does not list \"{}\"",
                 &[&title, &server, &feature],
             ),
-            _ => crate::text::fmt("goz can't sort by {} yet", &[&title]),
+            _ => crate::text::fmt("goz-win7 can't sort by {} yet", &[&title]),
         };
         self.show_note(why);
     }

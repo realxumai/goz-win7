@@ -4,7 +4,7 @@ name: Release
 # origin v0.1.0`). It guards that the tag matches Cargo.toml, builds the
 # Windows 7 portable package (goz-gui + goz + gozd for the win7 target),
 # and publishes the zip with its SHA-256 sum. Delivery is portable-only
-# (ADR-5); service registration is `gozd.exe install` after unzipping.
+# (ADR-5); service registration is `goz-win7d.exe install` after unzipping.
 on:
   push:
     tags:
@@ -71,7 +71,7 @@ jobs:
             goz-gui -> target
             goz -> target
 
-      # The engine first: goz.exe and gozd.exe go into the same archive.
+      # The engine first: goz-win7.exe and goz-win7d.exe go into the same archive.
       - name: Build the engine (win7 target)
         working-directory: goz
         run: >
@@ -79,9 +79,10 @@ jobs:
           --target x86_64-win7-windows-msvc
           -Z build-std=std,panic_abort
 
-      # goz-gui-v<version>-win7-x64.zip: goz-gui.exe, goz.exe, gozd.exe,
-      # LICENSE, README.md and WIN7.md, plus SHA256SUMS.txt (`sha256sum -c`
-      # format). `cargo xtask dist` names the zip from Cargo.toml.
+      # goz-win7-v<version>-win7-x64.zip: goz-win7-gui.exe, goz-win7.exe,
+      # goz-win7d.exe, LICENSE, NOTICE, THIRD_PARTY_LICENSES.txt, README.md
+      # and WIN7.md, plus SHA256SUMS.txt (`sha256sum -c` format).
+      # `cargo xtask dist` names the zip from Cargo.toml.
       - name: Build goz-gui and package
         working-directory: goz-gui
         run: |
@@ -114,5 +115,5 @@ jobs:
           prerelease: ${{ contains(github.ref_name, '-') }}
           fail_on_unmatched_files: true
           files: |
-            goz-gui/dist/goz-*-win7-x64.zip
+            goz-gui/dist/goz-win7-*-win7-x64.zip
             goz-gui/dist/SHA256SUMS.txt

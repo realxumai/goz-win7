@@ -404,7 +404,7 @@ pub fn notify_icon(op: NOTIFY_ICON_MESSAGE, d: &NOTIFYICONDATAW) -> bool {
     } else {
         assert!(
             (WM_APP..APP_END).contains(&d.uCallbackMessage),
-            "not one of goz-gui's private messages"
+            "not one of goz-win7-gui's private messages"
         );
     }
     // SAFETY: a complete structure (no pointers in it) with its size.

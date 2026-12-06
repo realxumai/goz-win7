@@ -136,7 +136,7 @@ pub fn edit(
         );
     if note_h > 0 {
         let note = crate::text::fmt(
-            "goz cannot apply this filter's {} yet: it is kept, but not offered in the menus.",
+            "goz-win7 cannot apply this filter's {} yet: it is kept, but not offered in the menus.",
             &[&unsupported.join(", ")],
         );
         t.control(
@@ -510,7 +510,7 @@ impl Organize {
         enable(dlg, ID_DOWN, custom.is_some_and(|i| i + 1 < count));
         let about = match row {
             Some(Row::Builtin(_)) => crate::text::tr(
-                "The built-in filters are goz-gui's own: they are listed, not edited.",
+                "The built-in filters are goz-win7-gui's own: they are listed, not edited.",
             )
             .to_owned(),
             Some(Row::Custom(i)) => {
@@ -520,7 +520,7 @@ impl Organize {
                     String::new()
                 } else {
                     crate::text::fmt(
-                        "goz cannot apply this filter's {} yet: it is kept, but not offered in the menus.",
+                        "goz-win7 cannot apply this filter's {} yet: it is kept, but not offered in the menus.",
                         &[&missing.join(", ")],
                     )
                 }
@@ -653,7 +653,7 @@ impl Organize {
                 dlg,
                 "Export Filters",
                 &crate::text::fmt(
-                    "{} is goz-gui's own file. Export the filters to another file or folder.",
+                    "{} is goz-win7-gui's own file. Export the filters to another file or folder.",
                     &[&path.display()],
                 ),
             );

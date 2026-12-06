@@ -279,7 +279,7 @@ impl FileList {
             .unwrap_or_default();
         let reading = Arc::clone(&list);
         std::thread::Builder::new()
-            .name("goz-filelist".into())
+            .name("goz-win7-filelist".into())
             .spawn(move || {
                 let file = match file.map_or_else(|| open_file(&reading.path), Ok) {
                     Ok(file) => file,
@@ -1223,7 +1223,7 @@ mod tests {
 
     #[test]
     fn reads_efu_csv_and_plain_lists() {
-        let dir = crate::store::file::tests::fresh_dir("goz-gui-filelist", "");
+        let dir = crate::store::file::tests::fresh_dir("goz-win7-gui-filelist", "");
         std::fs::create_dir_all(&dir).unwrap();
         let efu = dir.join("a.efu");
         std::fs::write(
@@ -1289,7 +1289,7 @@ mod tests {
     /// refused with why. A file that is there reads as `open` reads it.
     #[test]
     fn a_list_opened_later_is_opened_on_its_own_thread() {
-        let dir = crate::store::file::tests::fresh_dir("goz-gui-filelist-later", "");
+        let dir = crate::store::file::tests::fresh_dir("goz-win7-gui-filelist-later", "");
         std::fs::create_dir_all(&dir).unwrap();
         let efu = dir.join("a.efu");
         std::fs::write(&efu, "Filename\r\nC:\\x\\a.txt\r\nrel\\b.txt\r\n").unwrap();

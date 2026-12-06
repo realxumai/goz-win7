@@ -1,5 +1,5 @@
 //! `cargo xtask dist [OUT_DIR]` — packages the Win7 portable zip and its
-//! SHA-256 sum (ADR-5: a portable zip plus `gozd.exe install/uninstall`,
+//! SHA-256 sum (ADR-5: a portable zip plus `goz-win7d.exe install/uninstall`,
 //! not an MSI). No external tools: the zip writer (stored entries), CRC-32
 //! and SHA-256 are implemented here.
 //!
@@ -35,19 +35,24 @@ fn dist(out: &Path) -> Result<(), String> {
     let version = package_version(Path::new("Cargo.toml"))?;
     let gui_release = Path::new("target").join(TARGET).join("release");
     let goz_release = Path::new("..")
-        .join("goz")
+        .join("goz-win7")
         .join("target")
         .join(TARGET)
         .join("release");
-    let gui = env_path("WIN7_DIST_GUI", gui_release.join("goz-gui.exe"));
-    let goz = env_path("WIN7_DIST_GOZ", goz_release.join("goz.exe"));
-    let gozd = env_path("WIN7_DIST_GOZD", goz_release.join("gozd.exe"));
+    let gui = env_path("WIN7_DIST_GUI", gui_release.join("goz-win7-gui.exe"));
+    let goz = env_path("WIN7_DIST_GOZ", goz_release.join("goz-win7.exe"));
+    let gozd = env_path("WIN7_DIST_GOZD", goz_release.join("goz-win7d.exe"));
 
-    let entries: [(&str, PathBuf); 6] = [
-        ("goz-gui.exe", gui),
-        ("goz.exe", goz),
-        ("gozd.exe", gozd),
+    let entries: [(&str, PathBuf); 8] = [
+        ("goz-win7-gui.exe", gui),
+        ("goz-win7.exe", goz),
+        ("goz-win7d.exe", gozd),
         ("LICENSE", PathBuf::from("LICENSE")),
+        ("NOTICE", PathBuf::from("NOTICE")),
+        (
+            "THIRD_PARTY_LICENSES.txt",
+            PathBuf::from("THIRD_PARTY_LICENSES.txt"),
+        ),
         ("README.md", PathBuf::from("README.md")),
         ("WIN7.md", PathBuf::from("docs").join("WIN7.md")),
     ];
@@ -62,7 +67,7 @@ fn dist(out: &Path) -> Result<(), String> {
     }
 
     fs::create_dir_all(out).map_err(|e| format!("creating {}: {e}", out.display()))?;
-    let name = format!("goz-v{version}-win7-x64.zip");
+    let name = format!("goz-win7-v{version}-win7-x64.zip");
     let zip = out.join(&name);
     write_zip(&zip, &entries)?;
     let hash = sha256_file(&zip)?;
@@ -214,7 +219,7 @@ fn sha256(data: &[u8]) -> [u8; 32] {
         msg.push(0);
     }
     msg.extend_from_slice(&((data.len() as u64).wrapping_mul(8)).to_be_bytes());
-    for chunk in msg.chunks_exact(64) {
+    for chunk in msg.as_chunks::<64>().0 {
         let mut w = [0u32; 64];
         for i in 0..16 {
             w[i] = u32::from_be_bytes([

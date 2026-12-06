@@ -134,17 +134,17 @@ fn greeted(shared: &Shared, identify: bool) -> Result<(Pipe, Vec<String>), Failu
     pipe.send(&Request::Hello {
         proto_min: PROTO_VERSION,
         proto_max: PROTO_VERSION,
-        client: concat!("goz-gui ", env!("CARGO_PKG_VERSION")).into(),
+        client: concat!("goz-win7-gui ", env!("CARGO_PKG_VERSION")).into(),
     })
     .map_err(Io::into_failure)?;
     match pipe.response(shared, None).map_err(Io::into_failure)? {
         Response::Hello { features, .. } => Ok((pipe, features)),
         Response::Error { message, .. } => Err(Failure::Other(crate::text::fmt(
-            "gozd refused this client: {}",
+            "goz-win7d refused this client: {}",
             &[&message],
         ))),
         _ => Err(Failure::Other(
-            crate::text::tr("unexpected reply from gozd").into(),
+            crate::text::tr("unexpected reply from goz-win7d").into(),
         )),
     }
 }
@@ -163,13 +163,13 @@ fn config_request(request: &Request) -> Result<IndexConfig, String> {
     let (mut pipe, features) =
         greeted(&stop.0, identifies(request)).map_err(|f| failure_text(&f))?;
     if !lists(&features, feature::CONFIG) {
-        return Err(crate::text::tr("this gozd does not list the \"config\" feature").into());
+        return Err(crate::text::tr("this goz-win7d does not list the \"config\" feature").into());
     }
     pipe.send(request).map_err(|e| io_text(&e))?;
     match pipe.response(&stop.0, None).map_err(|e| io_text(&e))? {
         Response::Config(config) => Ok(config),
         Response::Error { message, .. } => Err(message),
-        _ => Err(crate::text::tr("unexpected reply from gozd").into()),
+        _ => Err(crate::text::tr("unexpected reply from goz-win7d").into()),
     }
 }
 
@@ -187,8 +187,10 @@ pub fn set_config(change: ConfigChange) -> Result<IndexConfig, String> {
 
 fn failure_text(f: &Failure) -> String {
     match f {
-        Failure::NotRunning => crate::text::tr("gozd is not running").into(),
-        Failure::Untrusted => crate::text::tr("the pipe's owner is not the goz service").into(),
+        Failure::NotRunning => crate::text::tr("goz-win7d is not running").into(),
+        Failure::Untrusted => {
+            crate::text::tr("the pipe's owner is not the goz-win7 service").into()
+        }
         Failure::Refused(m) | Failure::Other(m) => m.clone(),
     }
 }
@@ -231,7 +233,7 @@ impl Watcher {
             crate::win::post_app(hwnd as HWND, msg, what, 0);
         };
         std::thread::Builder::new()
-            .name("goz-watch".into())
+            .name("goz-win7-watch".into())
             .spawn(move || {
                 watch(&thread, min_interval_ms, &mut |news| {
                     if !thread.stopped() {
@@ -314,7 +316,7 @@ pub(super) fn follow(
             Ok(Response::Error { message, .. }) => return Ended::Failed(message),
             Ok(_) => {
                 return Ended::Failed(
-                    crate::text::tr("unexpected reply from gozd to Watch").into(),
+                    crate::text::tr("unexpected reply from goz-win7d to Watch").into(),
                 );
             }
             Err(e) => return ended(stop, &e),

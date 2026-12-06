@@ -1040,7 +1040,7 @@ mod tests {
 
     /// A fresh folder of the test's own under the temporary folder.
     fn scratch(name: &str) -> PathBuf {
-        crate::store::file::tests::fresh_dir("goz-gui-filetools", name)
+        crate::store::file::tests::fresh_dir("goz-win7-gui-filetools", name)
     }
 
     fn task(steps: Vec<Step>, checked: bool) -> Task {

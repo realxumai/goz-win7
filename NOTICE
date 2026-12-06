@@ -1,0 +1,20 @@
+goz-win7
+========
+
+This project is a fork of goz-gui (https://github.com/mustafaahci/goz-gui)
+and of the goz engine (https://github.com/mustafaahci/goz), both
+Copyright (c) 2026 Mustafa Ahci and licensed under the MIT License.
+The original MIT license text is kept in LICENSE.
+
+Changes in this fork include: the Windows 7 SP1 x64 port (Tier-3 Rust
+target, build-std, static CRT), run-time loading of Windows 8+ entry
+points, a vendored windows/windows-core that links some symbols from
+ole32.dll, portable zip packaging (no MSI), and the goz-win7 renaming
+and identity separation described in README.md and docs/WIN7.md.
+
+This fork is not affiliated with or endorsed by the upstream authors.
+Modifications Copyright (c) 2026 goz-win7 contributors.
+
+The binaries distributed in the portable zip statically link third-party
+Rust crates. Their licenses and notices are reproduced in
+THIRD_PARTY_LICENSES.txt, which is included in the zip.

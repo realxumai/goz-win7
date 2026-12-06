@@ -179,7 +179,7 @@ mod tests {
 
     #[test]
     fn a_name_learnt_is_kept_and_never_replaced() {
-        let key = key(&row(r"C:\a\x.goz-learnt", false));
+        let key = key(&row(r"C:\a\x.goz-win7-learnt", false));
         assert_eq!(known(&key), None);
         learn(key.clone(), "First".encode_utf16().collect());
         // A second answer for the same type (looked up here meanwhile, say)
@@ -187,6 +187,9 @@ mod tests {
         learn(key.clone(), "Second".encode_utf16().collect());
         let kept = known(&key).expect("kept");
         assert_eq!(String::from_utf16_lossy(&kept), "First");
-        assert!(Rc::ptr_eq(&kept, &name(&row(r"C:\b\y.GOZ-LEARNT", false))));
+        assert!(Rc::ptr_eq(
+            &kept,
+            &name(&row(r"C:\b\y.GOZ-WIN7-LEARNT", false))
+        ));
     }
 }

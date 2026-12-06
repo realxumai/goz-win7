@@ -450,7 +450,7 @@ fn fnv(text: &str) -> u64 {
 fn lock_name(path: &Path) -> String {
     let full = std::path::absolute(path).unwrap_or_else(|_| path.to_owned());
     let key = full.to_string_lossy().to_lowercase();
-    format!("Local\\goz-gui-file-{:016x}", fnv(&key))
+    format!("Local\\goz-win7-gui-file-{:016x}", fnv(&key))
 }
 
 /// What waiting for a file's lock came to.
@@ -497,8 +497,8 @@ impl Lock {
             Acquired::Held(lock) => Ok(Some(lock)),
             Acquired::NoMutex => Ok(None),
             Acquired::Busy => Err(format!(
-                "{} was not saved yet: another goz-gui has been writing it for over {} s \
-                 (goz-gui tries again)",
+                "{} was not saved yet: another goz-win7-gui has been writing it for over {} s \
+                 (goz-win7-gui tries again)",
                 name_of(path),
                 timeout.as_secs_f32()
             )),
@@ -542,7 +542,7 @@ pub mod tests {
 
     /// A fresh folder for one test.
     pub fn scratch(name: &str) -> PathBuf {
-        fresh_dir("goz-gui-test", name)
+        fresh_dir("goz-win7-gui-test", name)
     }
 
     fn attributes(path: &Path) -> u32 {
@@ -556,15 +556,15 @@ pub mod tests {
 
     #[test]
     fn names_beside_the_file() {
-        let ini = Path::new(r"C:\d\goz-gui.ini");
-        assert_eq!(backup_path(ini), Path::new(r"C:\d\goz-gui.backup.ini"));
+        let ini = Path::new(r"C:\d\goz-win7-gui.ini");
+        assert_eq!(backup_path(ini), Path::new(r"C:\d\goz-win7-gui.backup.ini"));
         assert_eq!(
             corrupt_path(ini, 3),
-            Path::new(r"C:\d\goz-gui.corrupt-3.ini")
+            Path::new(r"C:\d\goz-win7-gui.corrupt-3.ini")
         );
         assert_eq!(
             tmp_path(ini),
-            PathBuf::from(format!(r"C:\d\goz-gui.ini.{}.tmp", std::process::id()))
+            PathBuf::from(format!(r"C:\d\goz-win7-gui.ini.{}.tmp", std::process::id()))
         );
         let csv = Path::new(r"C:\d\Search History.csv");
         assert_eq!(
@@ -577,7 +577,7 @@ pub mod tests {
     #[test]
     fn writes_replace_whole_files_and_keep_the_one_read_before() {
         let dir = scratch("write");
-        let path = dir.join("sub").join("goz-gui.ini");
+        let path = dir.join("sub").join("goz-win7-gui.ini");
         assert_eq!(write(&path, b"one", None).expect("first write"), None);
         assert_eq!(fs::read(&path).expect("read"), b"one");
         // Nothing to back up the first time.
@@ -621,14 +621,14 @@ pub mod tests {
     #[test]
     fn a_backup_that_cannot_be_updated_does_not_stop_the_write() {
         let dir = scratch("backup-fails");
-        let path = dir.join("goz-gui.ini");
+        let path = dir.join("goz-win7-gui.ini");
         fs::write(&path, b"one").expect("file");
         // A folder where the backup goes.
         fs::create_dir(backup_path(&path)).expect("folder");
         let note = write(&path, b"two", Some(b"one")).expect("written");
         assert!(
             note.as_deref()
-                .is_some_and(|n| n.starts_with("goz-gui.backup.ini could not be updated")),
+                .is_some_and(|n| n.starts_with("goz-win7-gui.backup.ini could not be updated")),
             "{note:?}"
         );
         assert_eq!(fs::read(&path).expect("read"), b"two");
@@ -907,7 +907,7 @@ pub mod tests {
     #[test]
     fn the_lock_is_one_holder_at_a_time() {
         let dir = scratch("lock");
-        let path = dir.join("goz-gui.ini");
+        let path = dir.join("goz-win7-gui.ini");
         let held = Lock::acquire(&path, Duration::from_millis(100)).expect("free");
         let other = path.clone();
         let waited =
@@ -924,7 +924,7 @@ pub mod tests {
         .expect("thread");
         assert!(
             busy.as_ref()
-                .is_err_and(|why| why.starts_with("goz-gui.ini was not saved yet")),
+                .is_err_and(|why| why.starts_with("goz-win7-gui.ini was not saved yet")),
             "{busy:?}"
         );
         drop(held);
@@ -937,8 +937,8 @@ pub mod tests {
         assert!(got, "free once released");
         // Spelt in another case, it is the same file.
         assert_eq!(
-            lock_name(Path::new(r"C:\A\goz-gui.INI")),
-            lock_name(Path::new(r"c:\a\GOZ-GUI.ini"))
+            lock_name(Path::new(r"C:\A\goz-win7-gui.INI")),
+            lock_name(Path::new(r"c:\a\GOZ-WIN7-GUI.ini"))
         );
         let _ = fs::remove_dir_all(&dir);
     }

@@ -651,7 +651,7 @@ mod tests {
         assert_eq!(
             holds(vec![w.clone()], b"cat_x"),
             1,
-            "_ ends a word, as in gozd"
+            "_ ends a word, as in goz-win7d"
         );
         assert_eq!(holds(vec![w], b"cats"), 0);
     }
@@ -726,7 +726,7 @@ mod tests {
     fn a_stopped_read_says_so() {
         let s = Scanner::new(vec![term(Encoding::Auto, "x")]);
         assert_eq!(s.scan(&b"abc"[..], &|| true), Err(Unread::Stopped));
-        let gone = std::path::Path::new("C:\\goz-gui-w9-no-such-file\\x.txt");
+        let gone = std::path::Path::new("C:\\goz-win7-gui-w9-no-such-file\\x.txt");
         assert_eq!(s.scan_file(gone, &|| false), Err(Unread::Failed));
     }
 }

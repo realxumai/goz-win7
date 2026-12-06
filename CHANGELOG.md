@@ -1,16 +1,26 @@
 # Changelog
 
-All notable changes to goz-gui are documented in this file.
+All notable changes to goz-win7-gui are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Renamed the fork to **goz-win7**: `goz-win7-gui.exe`, `goz-win7.exe` (CLI) and `goz-win7d.exe` (daemon); service `goz-win7`; pipe `\\.\pipe\goz-win7-v1`; `goz-win7:` URL scheme; `%APPDATA%\goz-win7-gui`; `goz-win7-gui.ini` / `[goz-win7-gui]`; Run value and Explorer verb `goz-win7-gui`; `.efu` ProgID `goz-win7-gui.FileList`; AUMID `goz-win7.<key>`. The upstream names are not used, so the fork can coexist with an upstream install.
+- Delivery is portable only: `goz-win7-vX.Y.Z-win7-x64.zip` built by `cargo xtask dist`, installed with `goz-win7d.exe install`. The MSI/WiX path is gone.
+- Windows 7 SP1 x64 is the target platform: `x86_64-win7-windows-msvc`, `-Z build-std`, static CRT, PE import gate for Windows 8+ symbols.
+
+### Added
+
+- `NOTICE` (upstream attribution and modification statement) and `THIRD_PARTY_LICENSES.txt` (all statically linked crates), both included in the portable zip.
+
 ## [0.2.0] - 2026-11-30
 
 ### Added
 
-- Simplified Chinese (`zh-CN`) for the interface, with Options → General → Language (the system's language, English, or Chinese) applied at once: menus, dialogs, the status bar, the panes and Help → Search Syntax. Terms follow Everything 1.5's Chinese; settings values and the files goz-gui keeps stay English.
+- Simplified Chinese (`zh-CN`) for the interface, with Options → General → Language (the system's language, English, or Chinese) applied at once: menus, dialogs, the status bar, the panes and Help → Search Syntax. Terms follow Everything 1.5's Chinese; settings values and the files goz-win7-gui keeps stay English.
 
 ### Changed
 
@@ -18,33 +28,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- Another program could crash goz-gui by posting one of its internal messages with a made-up pointer: values sent between goz-gui's threads now travel as tickets the window claims by type, never as pointers.
+- Another program could crash goz-win7-gui by posting one of its internal messages with a made-up pointer: values sent between goz-win7-gui's threads now travel as tickets the window claims by type, never as pointers.
 
 ## [0.1.0] - 2026-11-11
 
-The first release: a native Windows front end for [goz](https://github.com/mustafaahci/goz), the instant NTFS file search engine, with the window, menus, keys and options of Everything 1.5.
+The first release: a native Windows front end for [goz-win7](https://github.com/mustafaahci/goz), the instant NTFS file search engine, with the window, menus, keys and options of Everything 1.5.
 
 ### Requirements
 
 - 64-bit Windows 10 or 11.
-- gozd, goz's search service, installed and running. goz-gui works with gozd v0.6.0; [gozd v0.7.0 or newer](https://github.com/mustafaahci/goz/releases/latest) is needed for the newest features (see the last item below). goz-gui asks gozd what it supports and does without what it does not.
+- goz-win7d, goz-win7's search service, installed and running. goz-win7-gui works with goz-win7d v0.6.0; [goz-win7d v0.7.0 or newer](https://github.com/mustafaahci/goz/releases/latest) is needed for the newest features (see the last item below). goz-win7-gui asks goz-win7d what it supports and does without what it does not.
 
 ### Added
 
 - A single exe in Rust on plain Win32 and the common controls: no UI framework, no web view, no runtime to install.
-- Talks to gozd over its named pipe with goz's own protocol crates, after checking that the pipe belongs to the elevated service.
-- Search as you type in goz's query syntax, in a virtual results list that stays fast and small with millions of matches; match case and match path, filters, sorting, search history, Advanced Search and a find bar.
+- Talks to goz-win7d over its named pipe with goz-win7's own protocol crates, after checking that the pipe belongs to the elevated service.
+- Search as you type in goz-win7's query syntax, in a virtual results list that stays fast and small with millions of matches; match case and match path, filters, sorting, search history, Advanced Search and a find bar.
 - Live results: new, changed and deleted files show up without searching again.
 - Tabs and multiple windows; details and thumbnail views; zoom; Name, Path, Size, Extension, Type and Date Modified columns.
 - Folders, Filters, Bookmarks and Preview panes; bookmarks, run history and a taskbar jump list.
 - Work on the results: open, Explorer's context menu, copy, cut and paste, delete, rename in place, Advanced Rename, Copy and Move to Folder, New Folder, Set File Time and Create Shortcut, with undo and redo.
 - File lists: open, edit and create Everything file lists (`.efu`, CSV or plain text); export results as EFU, CSV or text.
-- A background mode with a tray icon and global hotkeys, one instance per data folder, Everything's command-line switches and `goz:` links.
+- A background mode with a tray icon and global hotkeys, one instance per data folder, Everything's command-line switches and `goz-win7:` links.
 - Options on Everything's pages, including Start menu, desktop, Explorer and start-with-Windows integration for the current user, keyboard shortcuts, fonts and colours.
 - Follows the system's light or dark theme and per-monitor DPI, and tells screen readers about the parts it draws itself.
-- `content:` searches file contents, read by goz-gui under the user's own account.
-- Settings in `%APPDATA%\goz-gui`, or beside the exe for portable use (a `goz-gui.ini` there with `app_data=0`).
-- With gozd v0.7.0 or newer: live results from gozd's change notifications instead of polling; Date Created, Date Accessed, Attributes and Date Recently Changed columns and sorting by them; folder sizes; Options → Indexes; and Everything 1.5's search syntax (OR, NOT, groups, modifiers, macros), with `content:` terms anywhere in it.
+- `content:` searches file contents, read by goz-win7-gui under the user's own account.
+- Settings in `%APPDATA%\goz-win7-gui`, or beside the exe for portable use (a `goz-win7-gui.ini` there with `app_data=0`).
+- With goz-win7d v0.7.0 or newer: live results from goz-win7d's change notifications instead of polling; Date Created, Date Accessed, Attributes and Date Recently Changed columns and sorting by them; folder sizes; Options → Indexes; and Everything 1.5's search syntax (OR, NOT, groups, modifiers, macros), with `content:` terms anywhere in it.
 
 [Unreleased]: https://github.com/mustafaahci/goz-gui/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/mustafaahci/goz-gui/compare/v0.1.0...v0.2.0

@@ -530,7 +530,7 @@ fn file_of(term: &Term) -> Result<String, String> {
     if !is_full_path(&path) {
         return Err(format!(
             "{} needs the file list's full path, as C:\\Lists\\{path}: a relative name is \
-             not looked for in goz-gui's current folder",
+             not looked for in goz-win7-gui's current folder",
             term.name
         ));
     }
@@ -1069,7 +1069,7 @@ fn substitution(value: &str, func: &str) -> Result<Vec<Piece>, String> {
             "parentname" => Prop::ParentName,
             _ => {
                 return Err(format!(
-                    "{func} cannot put in ${}: (goz-gui puts in $name:, $stem:, $extension:, \
+                    "{func} cannot put in ${}: (goz-win7-gui puts in $name:, $stem:, $extension:, \
                      $path:, $full-path: and $parent-name:)",
                     &after[..word_len]
                 ));
@@ -1392,7 +1392,7 @@ impl RowTests {
 /// Why gozd cannot be asked a file-list search when it reads no OR.
 pub fn needs_or(func: &str) -> String {
     format!(
-        "{func} needs a gozd that reads OR (|), and the gozd running (goz v0.6.0) does not, \
+        "{func} needs a goz-win7d that reads OR (|), and the goz-win7d running (goz-win7 v0.6.0) does not, \
          so it is not asked; {func} works in an open file list (File > Open File List...)"
     )
 }
@@ -1419,8 +1419,8 @@ pub fn needs_boolean(query: &str) -> Option<String> {
 /// way to say "nothing".
 pub fn needs_syntax(func: &str) -> String {
     format!(
-        "{func} needs a gozd that reads the newer syntax (whole:), and the gozd running \
-         (goz v0.6.0) does not, so it is not asked; {func} works in an open file list \
+        "{func} needs a goz-win7d that reads the newer syntax (whole:), and the goz-win7d running \
+         (goz-win7 v0.6.0) does not, so it is not asked; {func} works in an open file list \
          (File > Open File List...)"
     )
 }
@@ -1489,7 +1489,7 @@ pub fn for_gozd<'a, E>(
     // reaches gozd's index was not opened, and gozd is not asked instead.
     if let Some(t) = found.iter().find(|t| t.func == Func::Open) {
         return Err(NotAsked::Refused(format!(
-            "{} names a file list goz-gui has not opened, so gozd's index is not searched \
+            "{} names a file list goz-win7-gui has not opened, so goz-win7d's index is not searched \
              in its place",
             t.name
         )));
@@ -1528,7 +1528,7 @@ pub fn for_gozd<'a, E>(
         let terms = match t.func {
             Func::Include if names.len() > GOZD_MAX_TERMS => {
                 return Err(NotAsked::Refused(format!(
-                    "{} names more than {GOZD_MAX_TERMS} items, and gozd searches at most \
+                    "{} names more than {GOZD_MAX_TERMS} items, and goz-win7d searches at most \
                      {GOZD_MAX_TERMS} terms at once; open the list instead (open-filelist:, or \
                      File > Open File List...)",
                     t.name
@@ -1543,7 +1543,7 @@ pub fn for_gozd<'a, E>(
             Func::Ancestor => ancestor_terms(t, &names)?,
             Func::ExistsIn => {
                 return Err(NotAsked::Refused(format!(
-                    "{} tests each result against file list slot {}, which gozd cannot be \
+                    "{} tests each result against file list slot {}, which goz-win7d cannot be \
                      asked; it works in an open file list (File > Open File List...)",
                     t.name,
                     t.slot.unwrap_or(0)
@@ -1565,7 +1565,7 @@ pub fn for_gozd<'a, E>(
                 };
                 if looked.total > LOOKUP_MAX as u64 || looked.items.len() > LOOKUP_MAX {
                     return Err(NotAsked::Refused(format!(
-                        "{} names {} items of the index, and goz-gui looks up at most {} for \
+                        "{} names {} items of the index, and goz-win7-gui looks up at most {} for \
                          it; open them as a file list instead (Tools > File List Editor...)",
                         t.name,
                         crate::format::grouped(looked.total.max(looked.items.len() as u64)),
@@ -1588,7 +1588,7 @@ pub fn for_gozd<'a, E>(
 /// Why a term is too long for gozd.
 fn too_many(t: &Term, n: usize, what: &str) -> String {
     format!(
-        "{} makes {} {what}, and gozd searches at most {GOZD_MAX_TERMS} terms at once; \
+        "{} makes {} {what}, and goz-win7d searches at most {GOZD_MAX_TERMS} terms at once; \
          open them as a file list instead (Tools > File List Editor...)",
         t.name,
         crate::format::grouped(n as u64)
@@ -1627,7 +1627,7 @@ fn stem_terms(t: &Term, names: &[String]) -> Result<Vec<String>, String> {
             let stem = String::from_utf8_lossy(stem_of(name.as_bytes(), false)).into_owned();
             if stem.is_empty() {
                 return Err(format!(
-                    "{} cannot be asked of gozd: {name} has an empty stem",
+                    "{} cannot be asked of goz-win7d: {name} has an empty stem",
                     t.name
                 ));
             }
@@ -1668,7 +1668,7 @@ fn ancestor_terms(t: &Term, names: &[String]) -> Result<Vec<String>, String> {
 
 fn wildcard_path(t: &Term, n: &str) -> String {
     format!(
-        "{} can ask gozd for full paths and names, not for the wildcard path {n}; \
+        "{} can ask goz-win7d for full paths and names, not for the wildcard path {n}; \
          it works in an open file list (File > Open File List...)",
         t.name
     )
@@ -1740,7 +1740,7 @@ fn found_terms(t: &Term, items: &[FoundItem]) -> Result<Vec<String>, String> {
                     }
                     None => {
                         return Err(format!(
-                            "{} needs the size of {}, which gozd has not read yet; \
+                            "{} needs the size of {}, which goz-win7d has not read yet; \
                              try again in a moment",
                             t.name, f.path
                         ));

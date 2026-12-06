@@ -206,7 +206,7 @@ pub fn open(start: Start) {
     let hwnd = Arc::new(AtomicUsize::new(0));
     let theirs = Arc::clone(&hwnd);
     let thread = std::thread::Builder::new()
-        .name("goz-list-editor".into())
+        .name("goz-win7-list-editor".into())
         .spawn(move || run(start, theirs));
     if let Ok(thread) = thread {
         *slot = Some(Running { hwnd, thread });
@@ -642,7 +642,11 @@ impl Editor {
         let star = if self.modified() { "*" } else { "" };
         set_text(
             dlg,
-            &format!("{}{star} - goz {}", self.name(), crate::text::tr(TITLE)),
+            &format!(
+                "{}{star} - goz-win7 {}",
+                self.name(),
+                crate::text::tr(TITLE)
+            ),
         );
     }
 

@@ -78,7 +78,7 @@ fn flag(name: &str, value: Option<&str>) -> Result<bool, String> {
         None | Some("" | "1" | "true" | "yes" | "on") => Ok(true),
         Some("0" | "false" | "no" | "off") => Ok(false),
         Some(v) => Err(crate::text::fmt(
-            "goz: URL option {}={} is neither 1 nor 0",
+            "goz-win7: URL option {}={} is neither 1 nor 0",
             &[&name, &v],
         )),
     }
@@ -132,14 +132,20 @@ pub fn parse(url: &str) -> Result<UrlSearch, String> {
                                 .then_some(Filter::Everything)
                         })
                         .ok_or_else(|| {
-                            crate::text::fmt("goz: URL filter {} is not one goz-gui has", &[&v])
+                            crate::text::fmt(
+                                "goz-win7: URL filter {} is not one goz-win7-gui has",
+                                &[&v],
+                            )
                         })?,
                 );
             }
             "sort" => {
                 let v = value.unwrap_or_default();
                 out.sort = Some(crate::cmdline::sort_by_name(v).ok_or_else(|| {
-                    crate::text::fmt("goz: URL sort {} is not one goz can sort by", &[&v])
+                    crate::text::fmt(
+                        "goz-win7: URL sort {} is not one goz-win7 can sort by",
+                        &[&v],
+                    )
                 })?);
             }
             "ascending" | "sort-ascending" | "sort_ascending" => {
@@ -158,7 +164,7 @@ pub fn parse(url: &str) -> Result<UrlSearch, String> {
             }
             _ => {
                 return Err(crate::text::fmt(
-                    "goz: URL option {} is not one goz-gui knows",
+                    "goz-win7: URL option {} is not one goz-win7-gui knows",
                     &[&name],
                 ));
             }
@@ -173,69 +179,76 @@ mod tests {
 
     #[test]
     fn the_search_is_decoded() {
-        assert_eq!(parse("goz:report").unwrap().search, "report");
+        assert_eq!(parse("goz-win7:report").unwrap().search, "report");
         assert_eq!(
-            parse("goz:annual%20report%3F.pdf").unwrap().search,
+            parse("goz-win7:annual%20report%3F.pdf").unwrap().search,
             "annual report?.pdf"
         );
         // UTF-8, as browsers escape it; a lone % stays.
-        assert_eq!(parse("goz:%C3%BCber").unwrap().search, "über");
-        assert_eq!(parse("goz:100%").unwrap().search, "100%");
-        assert_eq!(parse("goz:a%2").unwrap().search, "a%2");
-        assert_eq!(parse("goz:a+b").unwrap().search, "a+b");
-        assert_eq!(parse("goz:").unwrap(), UrlSearch::default());
+        assert_eq!(parse("goz-win7:%C3%BCber").unwrap().search, "über");
+        assert_eq!(parse("goz-win7:100%").unwrap().search, "100%");
+        assert_eq!(parse("goz-win7:a%2").unwrap().search, "a%2");
+        assert_eq!(parse("goz-win7:a+b").unwrap().search, "a+b");
+        assert_eq!(parse("goz-win7:").unwrap(), UrlSearch::default());
     }
 
     #[test]
     fn schemes_and_slashes_come_off_but_not_drives() {
         assert_eq!(parse("GOZ:x").unwrap().search, "x");
         assert_eq!(parse("es:x").unwrap().search, "x");
-        assert_eq!(parse("goz://x/").unwrap().search, "x");
-        assert_eq!(parse("goz://x").unwrap().search, "x");
-        assert_eq!(parse(r"goz:C:\Users\%20x").unwrap().search, r"C:\Users\ x");
+        assert_eq!(parse("goz-win7://x/").unwrap().search, "x");
+        assert_eq!(parse("goz-win7://x").unwrap().search, "x");
+        assert_eq!(
+            parse(r"goz-win7:C:\Users\%20x").unwrap().search,
+            r"C:\Users\ x"
+        );
         // No scheme at all: a drive's path is the search.
         assert_eq!(parse(r"C:\Windows").unwrap().search, r"C:\Windows");
         assert_eq!(parse("plain text").unwrap().search, "plain text");
         // A fragment is not part of the search.
-        assert_eq!(parse("goz:x#report.pdf").unwrap().search, "x");
+        assert_eq!(parse("goz-win7:x#report.pdf").unwrap().search, "x");
     }
 
     #[test]
     fn options_set_the_search_options() {
-        let u = parse("goz:*.mp3?case&path&filter=Audio&sort=Size&ascending").unwrap();
+        let u = parse("goz-win7:*.mp3?case&path&filter=Audio&sort=Size&ascending").unwrap();
         assert_eq!(u.search, "*.mp3");
         assert_eq!(u.match_case, Some(true));
         assert_eq!(u.match_path, Some(true));
         assert_eq!(u.filter, Some(Filter::Audio));
         assert_eq!(u.sort, Some(SortKey::Size));
         assert_eq!(u.dir, Some(SortDir::Asc));
-        let u = parse("goz:x?CASE=0&nopath&sort=date%20modified&descending&filter=everything&")
-            .unwrap();
+        let u =
+            parse("goz-win7:x?CASE=0&nopath&sort=date%20modified&descending&filter=everything&")
+                .unwrap();
         assert_eq!(u.match_case, Some(false));
         assert_eq!(u.match_path, Some(false));
         assert_eq!(u.sort, Some(SortKey::DateModified));
         assert_eq!(u.dir, Some(SortDir::Desc));
         assert_eq!(u.filter, Some(Filter::Everything));
-        assert_eq!(parse("goz:x?ascending=0").unwrap().dir, Some(SortDir::Desc));
+        assert_eq!(
+            parse("goz-win7:x?ascending=0").unwrap().dir,
+            Some(SortDir::Desc)
+        );
         // No options: nothing changes but the search.
-        let u = parse("goz:x?").unwrap();
+        let u = parse("goz-win7:x?").unwrap();
         assert_eq!((u.match_case, u.filter, u.sort), (None, None, None));
     }
 
     #[test]
     fn what_goz_gui_cannot_do_is_refused_by_name() {
         assert_eq!(
-            parse("goz:x?regex").unwrap_err(),
-            "goz: URL option regex is not one goz-gui knows"
+            parse("goz-win7:x?regex").unwrap_err(),
+            "goz-win7: URL option regex is not one goz-win7-gui knows"
         );
-        assert!(parse("goz:x?sort=type").unwrap_err().contains("type"));
+        assert!(parse("goz-win7:x?sort=type").unwrap_err().contains("type"));
         assert!(
-            parse("goz:x?filter=pictures")
+            parse("goz-win7:x?filter=pictures")
                 .unwrap_err()
                 .contains("pictures")
         );
         assert!(
-            parse("goz:x?case=maybe")
+            parse("goz-win7:x?case=maybe")
                 .unwrap_err()
                 .contains("case=maybe")
         );

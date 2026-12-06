@@ -87,8 +87,8 @@ const EVERYTHINGS_OWN: [u16; 7] = [
     MODIFIED,
 ];
 
-const ALWAYS: &str = "goz always indexes file sizes and dates modified. The database \
-                      location, the journal and Force Rebuild are Everything's own: gozd keeps \
+const ALWAYS: &str = "goz-win7 always indexes file sizes and dates modified. The database \
+                      location, the journal and Force Rebuild are Everything's own: goz-win7d keeps \
                       its index in its service's folder, keeps no journal and rebuilds by itself.";
 
 /// What the page knows of gozd's settings.
@@ -209,7 +209,7 @@ impl Indexes {
         let requests = Arc::clone(&self.requests);
         let n = self.requests().start();
         let spawned = std::thread::Builder::new()
-            .name("goz-index-settings".into())
+            .name("goz-win7-index-settings".into())
             .spawn(move || {
                 let (got, rest) = work(&*source);
                 let tell = requests
@@ -251,7 +251,7 @@ impl Indexes {
                 let said = match source.set(&change) {
                     Ok(done) => done,
                     Err(why) => {
-                        crate::text::fmt("gozd's index settings were not changed: {}", &[&why])
+                        crate::text::fmt("goz-win7d's index settings were not changed: {}", &[&why])
                     }
                 };
                 (source.get(), said)
@@ -269,11 +269,11 @@ impl Indexes {
 fn note_of(known: &Known) -> String {
     match known {
         Known::Asking => crate::text::fmt(
-            "Asking gozd for its index settings…\n\n{}",
+            "Asking goz-win7d for its index settings…\n\n{}",
             &[&crate::text::tr(ALWAYS)],
         ),
         Known::Settings(_) => crate::text::fmt(
-            "These are gozd's settings, for every user of this computer; changing them takes goz-gui run as administrator.\n\n{}",
+            "These are goz-win7d's settings, for every user of this computer; changing them takes goz-win7-gui run as administrator.\n\n{}",
             &[&crate::text::tr(ALWAYS)],
         ),
         Known::Unavailable(why) => crate::text::fmt(
@@ -544,7 +544,8 @@ impl Page for Indexes {
             return;
         }
         if self.send(change, app.hwnd).is_none() {
-            problems.push(crate::text::tr("gozd's index settings could not be changed").into());
+            problems
+                .push(crate::text::tr("goz-win7d's index settings could not be changed").into());
         }
     }
 
@@ -592,9 +593,9 @@ mod tests {
 
     #[test]
     fn the_note_says_what_the_page_knows() {
-        assert!(note_of(&Known::Asking).starts_with("Asking gozd"));
-        let why = note_of(&Known::Unavailable("gozd 0.6.0 cannot.".into()));
-        assert!(why.starts_with("gozd 0.6.0 cannot. Until then they cannot be shown"));
+        assert!(note_of(&Known::Asking).starts_with("Asking goz-win7d"));
+        let why = note_of(&Known::Unavailable("goz-win7d 0.6.0 cannot.".into()));
+        assert!(why.starts_with("goz-win7d 0.6.0 cannot. Until then they cannot be shown"));
         assert!(note_of(&Known::Settings(IndexConfig::default())).contains("administrator"));
     }
 

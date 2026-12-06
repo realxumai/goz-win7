@@ -41,7 +41,7 @@ impl App {
             msgbox::show(
                 self.hwnd,
                 &crate::text::fmt(
-                    "{} is one of goz-gui's own files; an export would replace it. \
+                    "{} is one of goz-win7-gui's own files; an export would replace it. \
                      Choose another file.",
                     &[&path.display()],
                 ),

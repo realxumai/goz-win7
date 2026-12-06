@@ -202,7 +202,7 @@ mod tests {
 
     #[test]
     fn lists_folders_as_asked_and_reads_back() {
-        let dir = crate::store::file::tests::fresh_dir("goz-gui-create", "");
+        let dir = crate::store::file::tests::fresh_dir("goz-win7-gui-create", "");
         let tree = dir.join("tree");
         fs::create_dir_all(tree.join("sub")).unwrap();
         fs::write(tree.join("a.txt"), "hello").unwrap();
@@ -244,7 +244,7 @@ mod tests {
     /// W6: Everything's include and exclude filters.
     #[test]
     fn include_and_exclude_filters() {
-        let dir = crate::store::file::tests::fresh_dir("goz-gui-create", "f");
+        let dir = crate::store::file::tests::fresh_dir("goz-win7-gui-create", "f");
         let tree = dir.join("tree");
         for d in [r"Music\live", r"cache\deep", "docs"] {
             fs::create_dir_all(tree.join(d)).unwrap();

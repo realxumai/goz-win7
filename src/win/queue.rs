@@ -209,7 +209,7 @@ pub fn post_quit(code: i32) {
 pub fn post_thread(thread: u32, msg: u32, w: usize, l: isize) -> bool {
     assert!(
         (windows_sys::Win32::UI::WindowsAndMessaging::WM_APP..super::msg::APP_END).contains(&msg),
-        "not one of goz-gui's private messages"
+        "not one of goz-win7-gui's private messages"
     );
     let ours = LOOPS
         .lock()

@@ -241,7 +241,7 @@ fn partial_note(act: Act, done: usize, selected: usize) -> Option<String> {
 
 /// Why an action that waited for its rows did not run: the user went to
 /// another program meanwhile.
-const LEFT: &str = "Not done: goz-gui was not in front when the selected items had loaded";
+const LEFT: &str = "Not done: goz-win7-gui was not in front when the selected items had loaded";
 
 /// Why a copy that waited for its rows did not run.
 const COPIED_MEANWHILE: &str =
@@ -668,7 +668,7 @@ impl App {
             return true;
         };
         // Nothing of `App` is borrowed while the box runs its loop.
-        msgbox::show(owner, &question, "goz", MB_YESNO | MB_ICONQUESTION) == IDYES
+        msgbox::show(owner, &question, "goz-win7", MB_YESNO | MB_ICONQUESTION) == IDYES
     }
 
     /// Opens the selection, or (`reveal`) the folders holding it with the

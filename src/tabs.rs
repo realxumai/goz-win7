@@ -1014,8 +1014,8 @@ mod tests {
         assert_eq!(quote(""), "\"\"");
         assert_eq!(quote("two words"), "\"two words\"");
         assert_eq!(
-            quote(r"C:\Program Files\goz\"),
-            r#""C:\Program Files\goz\\""#
+            quote(r"C:\Program Files\goz-win7\"),
+            r#""C:\Program Files\goz-win7\\""#
         );
         assert_eq!(quote(r#"say "hi""#), r#""say \"hi\"""#);
         assert_eq!(quote(r#"a\"b"#), r#""a\\\"b""#);
@@ -1042,8 +1042,8 @@ mod tests {
             ]
         );
         assert_eq!(
-            command_line(r"C:\a b\goz-gui.exe", &args[..3]),
-            r#""C:\a b\goz-gui.exe" -new-window -x 122"#
+            command_line(r"C:\a b\goz-win7-gui.exe", &args[..3]),
+            r#""C:\a b\goz-win7-gui.exe" -new-window -x 122"#
         );
         assert_eq!(new_window_args(Some((0, 0, 1, 1)), None).len(), 9);
         assert_eq!(new_window_args(None, None), ["-new-window"]);
@@ -1077,7 +1077,7 @@ mod tests {
         .iter()
         .map(|s| s.to_string())
         .collect();
-        let exe = r"C:\Program Files\goz gui\goz-gui.exe";
+        let exe = r"C:\Program Files\goz-win7 gui\goz-win7-gui.exe";
         let back = argv(&command_line(exe, &args));
         assert_eq!(back[0], exe);
         assert_eq!(&back[1..], &args[..]);

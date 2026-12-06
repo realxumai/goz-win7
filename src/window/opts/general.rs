@@ -73,7 +73,7 @@ const ITEMS: [Item; 6] = [
         id: URL,
         has: integration::has_url_protocol,
         set: integration::set_url_protocol,
-        failed: "The goz: URL protocol could not be changed",
+        failed: "The goz-win7: URL protocol could not be changed",
     },
     // W4 (G1).
     Item {
@@ -95,14 +95,14 @@ impl Page for General {
 
     fn build(&self, rows: &mut Rows<'_>) {
         rows.combo("&Language:", LANGUAGE, 60, 100)
-            .check(STARTUP, "&Start goz-gui on system startup")
+            .check(STARTUP, "&Start goz-win7-gui on system startup")
             .check(
                 FOLDER_ITEM,
-                "Show \"Search goz...\" folder context &menu item",
+                "Show \"Search goz-win7...\" folder context &menu item",
             )
             .check(START_MENU, "S&tart menu shortcut")
             .check(DESKTOP, "D&esktop shortcut")
-            .check(URL, "goz: URL &protocol")
+            .check(URL, "goz-win7: URL &protocol")
             .check(EFU, "EFU &file association");
     }
 

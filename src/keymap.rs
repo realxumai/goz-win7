@@ -347,13 +347,17 @@ pub const COMMANDS: &[Command] = &[
     ),
     c(
         "help_about_everything_keys",
-        "Help | About goz-gui",
+        "Help | About goz-win7-gui",
         menu::ABOUT,
     ),
-    c("help_everything_help_keys", "Help | goz Help", menu::HELP),
+    c(
+        "help_everything_help_keys",
+        "Help | goz-win7 Help",
+        menu::HELP,
+    ),
     c(
         "help_everything_website_keys",
-        "Help | goz Website",
+        "Help | Upstream goz Website",
         menu::WEBSITE,
     ),
     c(

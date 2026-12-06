@@ -37,7 +37,7 @@ use super::ini::Ini;
 pub const DATA_DIR_VAR: &str = "GOZ_GUI_DATA_DIR";
 pub const DRY_RUN_VAR: &str = "GOZ_GUI_DRY_RUN";
 /// The settings file's name, in the data folder (and beside the exe).
-pub const SETTINGS_FILE: &str = "goz-gui.ini";
+pub const SETTINGS_FILE: &str = "goz-win7-gui.ini";
 pub const DRY_RUN_LOG: &str = "dry-run.log";
 pub const MENU_DUMP_VAR: &str = "GOZ_GUI_MENU_DUMP";
 pub const MENU_PICK_VAR: &str = "GOZ_GUI_MENU_PICK";
@@ -93,7 +93,7 @@ fn choose(
     {
         return Some((dir.to_owned(), Source::Portable));
     }
-    appdata.map(|a| (a.join("goz-gui"), Source::AppData))
+    appdata.map(|a| (a.join("goz-win7-gui"), Source::AppData))
 }
 
 static DATA_DIR: OnceLock<Option<(PathBuf, Source)>> = OnceLock::new();
@@ -305,9 +305,9 @@ mod tests {
 
     #[test]
     fn the_variable_then_portable_then_appdata() {
-        let exe = Path::new(r"C:\Tools\goz");
+        let exe = Path::new(r"C:\Tools\goz-win7");
         let appdata = Some(PathBuf::from(r"C:\Users\u\AppData\Roaming"));
-        let portable_ini = b"[goz-gui]\r\napp_data=0\r\n".as_slice();
+        let portable_ini = b"[goz-win7-gui]\r\napp_data=0\r\n".as_slice();
         assert_eq!(
             choose(
                 Some(r"D:\test\data".into()),
@@ -332,11 +332,11 @@ mod tests {
             choose(None, Some(exe), Some(b"app_data=0"), appdata.clone()).map(|c| c.1),
             Some(Source::Portable)
         );
-        for ini in [Some(b"[goz-gui]\r\napp_data=1\r\n".as_slice()), None] {
+        for ini in [Some(b"[goz-win7-gui]\r\napp_data=1\r\n".as_slice()), None] {
             assert_eq!(
                 choose(None, Some(exe), ini, appdata.clone()),
                 Some((
-                    PathBuf::from(r"C:\Users\u\AppData\Roaming\goz-gui"),
+                    PathBuf::from(r"C:\Users\u\AppData\Roaming\goz-win7-gui"),
                     Source::AppData
                 ))
             );
@@ -347,7 +347,11 @@ mod tests {
     #[test]
     fn goz_guis_own_files_are_told_from_others() {
         let dir = super::super::file::tests::scratch("data-files");
-        for name in ["Bookmarks.csv", "Search History.backup.csv", "goz-gui.ini"] {
+        for name in [
+            "Bookmarks.csv",
+            "Search History.backup.csv",
+            "goz-win7-gui.ini",
+        ] {
             assert!(is_kept_in(&dir, &dir.join(name)), "{name}");
         }
         // Any case, and through another spelling of the folder.

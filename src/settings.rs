@@ -873,7 +873,7 @@ mod tests {
     #[test]
     fn everythings_defaults_are_goz_guis() {
         // The same keys under goz-gui's section header.
-        let ini = Ini::from_text(&EVERYTHING.replace("[Everything]", "[goz-gui]"));
+        let ini = Ini::from_text(&EVERYTHING.replace("[Everything]", "[goz-win7-gui]"));
         let s = Settings::from_ini(&ini);
         let d = Settings::default();
         assert_eq!(
@@ -1110,7 +1110,7 @@ mod tests {
     #[test]
     fn zoom_and_live_updates_read_within_bounds() {
         let read =
-            |text: &str| Settings::from_ini(&Ini::from_text(&format!("[goz-gui]\r\n{text}")));
+            |text: &str| Settings::from_ini(&Ini::from_text(&format!("[goz-win7-gui]\r\n{text}")));
         let d = Settings::default();
         assert_eq!((d.zoom, d.live_update_ms, d.filter_bar), (100, 2000, false));
         assert_eq!(read("zoom=9999\r\n").zoom, 500);
@@ -1125,7 +1125,7 @@ mod tests {
     #[test]
     fn unreadable_values_are_the_defaults() {
         let ini = Ini::from_text(
-            "[goz-gui]\r\ntheme=7\r\nontop=x\r\nfilter=Pictures\r\nsort=Run Count\r\n\
+            "[goz-win7-gui]\r\ntheme=7\r\nontop=x\r\nfilter=Pictures\r\nsort=Run Count\r\n\
              sort_ascending=0\r\nmatch_case=yes\r\nwindow_x=1\r\nwindow_y=2\r\nwindow_wide=0\r\n\
              window_high=10\r\nsearch_history_days_to_keep=-3\r\n",
         );

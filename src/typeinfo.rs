@@ -169,7 +169,7 @@ impl TypeInfo {
     fn start(&self, first: Vec<i32>) {
         let shared = Arc::clone(&self.shared);
         let spawned = std::thread::Builder::new()
-            .name("goz-types".into())
+            .name("goz-win7-types".into())
             .spawn(move || lookup_thread(&shared, first));
         self.started.set(spawned.is_ok());
     }
@@ -426,7 +426,7 @@ mod tests {
     fn answers_are_kept_where_the_columns_look() {
         // On this thread, as the window's: a name the thread answered is
         // the one the Type column, Copy Property and the rest find.
-        let key = k("goz-typeinfo-test");
+        let key = k("goz-win7-typeinfo-test");
         assert_eq!(filetype::known(&key), None);
         filetype::learn(key.clone(), "Goz Test File".encode_utf16().collect());
         let name = filetype::known(&key).expect("kept");

@@ -97,7 +97,7 @@ const GAP: i32 = 8;
 
 const ID_TEXT: usize = 1;
 const ID_HOST: usize = 2;
-const HOST_CLASS: &str = "goz-gui preview host";
+const HOST_CLASS: &str = "goz-win7-gui preview host";
 
 const NOTHING_SELECTED: &str = "Select an item to preview.";
 const LOADING: &str = "Loading\u{2026}";

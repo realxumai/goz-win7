@@ -66,7 +66,8 @@ impl App {
                 let icon = self.window_icons.borrow()[0]
                     .as_ref()
                     .map_or(core::ptr::null_mut(), win::icon::Icon::handle);
-                self.tray_on.set(tray::add(self.hwnd, WM_TRAY, icon, "goz"));
+                self.tray_on
+                    .set(tray::add(self.hwnd, WM_TRAY, icon, "goz-win7"));
             }
         } else if self.tray_on.replace(false) {
             tray::remove(self.hwnd);
@@ -224,7 +225,7 @@ impl App {
         let l = match cmdline::parse(&args) {
             Ok(l) => l,
             Err(why) => {
-                msgbox::show(self.hwnd, &why, "goz-gui", MB_OK | MB_ICONWARNING);
+                msgbox::show(self.hwnd, &why, "goz-win7-gui", MB_OK | MB_ICONWARNING);
                 return;
             }
         };

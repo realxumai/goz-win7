@@ -883,11 +883,11 @@ mod tests {
     #[test]
     fn a_part_without_a_value_says_so_with_its_out_parameter_written() {
         use crate::win::class::{self, Class, Create};
-        let _ = Class::new("goz-gui a11y test").register();
+        let _ = Class::new("goz-win7-gui a11y test").register();
         let hwnd = class::create(
             &Create {
                 ex_style: 0,
-                class: "goz-gui a11y test",
+                class: "goz-win7-gui a11y test",
                 title: "",
                 style: 0,
                 rect: (0, 0, 10, 10),

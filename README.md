@@ -1,35 +1,36 @@
 <div align="center">
 
-<img src="assets/icon.svg" width="96" height="96" alt="goz-gui icon: a green asterisk">
+<img src="assets/icon.svg" width="96" height="96" alt="goz-win7 icon: a green asterisk">
 
-# goz-gui
+# goz-win7
 
-**Everything-style desktop search for Windows, powered by [goz](https://github.com/mustafaahci/goz).**
+**A Windows 7 SP1 x64 fork of [goz-gui](https://github.com/mustafaahci/goz-gui), powered by the [goz](https://github.com/mustafaahci/goz) engine.**
 
-[![CI](https://github.com/mustafaahci/goz-gui/actions/workflows/ci.yml/badge.svg)](https://github.com/mustafaahci/goz-gui/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6.svg)](#requirements)
+[![Platform: Windows 7 SP1 x64](https://img.shields.io/badge/platform-Windows%207%20SP1%20x64-0078D6.svg)](#requirements)
 [![Rust](https://img.shields.io/badge/rust-1.94%2B-orange.svg)](Cargo.toml)
 
 </div>
 
-goz-gui is a native Windows front end for **goz**, the open-source instant file search engine for NTFS. Type a few letters and every matching file and folder appears as you type, in a window that looks, works and keeps its settings like voidtools Everything 1.5.
+goz-win7 is an unofficial, portable Windows 7 SP1 x64 fork of **goz-gui** and its **goz** engine. It is not affiliated with or endorsed by the upstream authors; the original MIT copyright, license and attribution are kept (see [NOTICE](NOTICE) and [LICENSE](LICENSE)). The three programs are renamed: `goz-win7-gui.exe` (this desktop app), `goz-win7.exe` (the `es.exe`-style CLI) and `goz-win7d.exe` (the indexing service). The service is `goz-win7` and links use the `goz-win7:` scheme.
+
+Type a few letters and every matching file and folder appears as you type, in a window that looks, works and keeps its settings like voidtools Everything 1.5.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/hero-light.png">
-  <img src="docs/images/hero-light.png" alt="goz-gui searching for c:\demo\ summer: 33 photos, documents, music files and folders, with the matches in bold and the selected photo in the Preview pane">
+  <img src="docs/images/hero-light.png" alt="goz-win7-gui searching for c:\demo\ summer: 33 photos, documents, music files and folders, with the matches in bold and the selected photo in the Preview pane">
 </picture>
 
 ## Highlights
 
-- **Instant.** gozd answers from its in-memory index while you type. Results go into a virtual list that fetches rows 1,024 at a time, so a million matches scroll as smoothly, and cost as little memory, as ten.
+- **Instant.** goz-win7d answers from its in-memory index while you type. Results go into a virtual list that fetches rows 1,024 at a time, so a million matches scroll as smoothly, and cost as little memory, as ten.
 - **Native and small.** Plain Win32 and the common controls in Rust: no UI framework, no web view, no runtime to install. One exe of about 5 MB that idles at about 6 MB of private memory.
-- **Everything 1.5's search syntax.** Wildcards, path terms, `ext:`, `size:`, `dm:` and, with gozd v0.7.0, OR (`a|b`), NOT (`!draft`), groups, modifiers and macros. `content:` searches inside files, read by goz-gui under your own account.
+- **Everything 1.5's search syntax.** Wildcards, path terms, `ext:`, `size:`, `dm:` and, with goz-win7d v0.7.0, OR (`a|b`), NOT (`!draft`), groups, modifiers and macros. `content:` searches inside files, read by goz-win7-gui under your own account.
 - **Everything's window.** Tabs and windows, Folders, Filters and Bookmarks sidebars, a Preview pane (pictures, text and Windows' preview handlers), thumbnail views, Explorer's context menu, Advanced Rename with undo, and Everything file lists (`.efu`) with an editor.
-- **Live.** New, changed and deleted files appear without searching again, and the scroll position and selection stay. gozd v0.7.0 says when something changed; with an older gozd the results refresh every 2 seconds.
-- **Keyboard-first.** Everything's shortcuts, each one rebindable in Options → Keyboard, plus global hotkeys, a tray icon, a taskbar jump list and `goz:` links.
-- **At home on Windows 11.** Follows the system's light or dark theme down to the title bar, menus and scroll bars, scales per monitor, lets you choose the fonts and colours of every part, and tells screen readers about the parts it draws itself.
+- **Live.** New, changed and deleted files appear without searching again, and the scroll position and selection stay. goz-win7d v0.7.0 says when something changed; with an older goz-win7d the results refresh every 2 seconds.
+- **Keyboard-first.** Everything's shortcuts, each one rebindable in Options → Keyboard, plus global hotkeys, a tray icon, a taskbar jump list and `goz-win7:` links.
+- **At home on Windows 7.** Uses the classic shell theme, scales to the system DPI, lets you choose the fonts and colours of every part, and tells screen readers about the parts it draws itself. Windows 10/11 features that need newer APIs (per-monitor v2 DPI, dark mode) are documented in [docs/WIN7.md](docs/WIN7.md).
 - **Reads Everything's files.** Settings use Everything 1.5's INI keys, and its `Bookmarks.csv`, `Filters.csv`, `Search History.csv`, `Run History.csv` and `Session.json` can be imported or copied over.
 
 ## Screenshots
@@ -52,35 +53,36 @@ goz-gui is a native Windows front end for **goz**, the open-source instant file 
     </td>
     <td width="50%" valign="top">
       <a href="docs/images/options.png"><img src="docs/images/options.png" alt="The Options dialog on its Indexes page, dark theme"></a>
-      <br><sub>Options → Indexes: gozd's index options, read from and applied to gozd.</sub>
+      <br><sub>Options → Indexes: goz-win7d's index options, read from and applied to goz-win7d.</sub>
     </td>
   </tr>
 </table>
 
 ## Requirements
 
-- Windows 10 or 11, 64-bit. The `win7` branch also builds and ships for Windows 7 SP1 x64 — see [docs/WIN7.md](docs/WIN7.md) for the portable install, service commands and known differences.
-- **gozd**, goz's search service, installed and running. Download `goz.exe` and `gozd.exe` from the [latest goz release](https://github.com/mustafaahci/goz/releases/latest) and run `gozd.exe install` in an elevated terminal: it registers gozd as an auto-start Windows service and starts it.
+- **Windows 7 SP1, 64-bit**, with KB2670838 (Platform Update). See [docs/WIN7.md](docs/WIN7.md) for the exact requirements, install, service commands and known differences.
+- **goz-win7d**, the bundled search service, installed and running. The portable zip contains all three programs; run `goz-win7d.exe install` in an elevated terminal: it registers the auto-start Windows service and starts it. The GUI can also install it from Options → Index / Service (UAC prompt).
 
-gozd v0.7.0 or newer is recommended. It adds change notifications, folder sizes, sorting by Date Created, Date Accessed, Attributes and Date Recently Changed, Options → Indexes, and Everything 1.5's OR, NOT and groups. goz-gui asks gozd what it supports, so with gozd v0.6.0 everything else works as before.
+The bundled engine is goz v0.7.0: change notifications, folder sizes, sorting by Date Created, Date Accessed, Attributes and Date Recently Changed, Options → Indexes, and Everything 1.5's OR, NOT and groups. goz-win7-gui asks goz-win7d what it supports, so an older daemon still works for everything else.
 
 ## Install
 
-Download one of these from the [latest goz-gui release](https://github.com/mustafaahci/goz-gui/releases/latest):
+Download the portable zip (`goz-win7-vX.Y.Z-win7-x64.zip`) from this repository's Releases page, then:
 
-- **Installer (recommended):** `goz-gui-vX.Y.Z-x64.msi`. It installs for the current user only, with no administrator prompt, to `%LocalAppData%\Programs\goz-gui`, and adds goz-gui to the Start menu and to Settings → Apps → Installed apps, where you can uninstall it. A newer MSI upgrades an older one in place. Silent install: `msiexec /i goz-gui-vX.Y.Z-x64.msi /qn`.
-- **Portable:** `goz-gui-vX.Y.Z-windows-x86_64.zip`. Unzip it anywhere and run `goz-gui.exe`. Settings go to `%APPDATA%\goz-gui`; to keep them next to the exe instead, put a `goz-gui.ini` containing `app_data=0` beside it.
+1. Unzip it anywhere. It contains `goz-win7-gui.exe`, `goz-win7.exe`, `goz-win7d.exe`, `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.txt`, `README.md` and `WIN7.md`.
+2. Run `goz-win7-gui.exe`. Without the service it shows *"goz-win7 service is not installed"*.
+3. In an elevated command prompt, run `goz-win7d.exe install` (idempotent; refreshes the service path on upgrade). `goz-win7d.exe status` reports `Running` / `Stopped` / `NotInstalled`.
 
-`SHA256SUMS.txt` lists the checksums; compare them with `Get-FileHash <file>` in PowerShell.
+Settings go to `%APPDATA%\goz-win7-gui`; to keep them next to the exe instead, put a `goz-win7-gui.ini` containing `app_data=0` beside it. `SHA256SUMS.txt` lists the archive checksum; compare it with `Get-FileHash <file>` in PowerShell.
 
 > [!NOTE]
-> goz-gui is not code-signed yet, so the first time you open the MSI or the exe, Windows may say "Windows protected your PC". Choose **More info → Run anyway**. The MSI gets the same warning as the exe; only code signing avoids it. For the zip, you can instead right-click it → Properties → **Unblock** before extracting.
+> The binaries are not code-signed yet, so Windows may say "Windows protected your PC". Choose **More info → Run anyway**. For the zip, you can instead right-click it → Properties → **Unblock** before extracting.
 
-Close goz-gui (File → Exit, or Exit in the tray menu) before you upgrade or uninstall. Uninstalling keeps your settings in `%APPDATA%\goz-gui` and whatever you turned on in Options → General (start with Windows, the Explorer folder item, `goz:` links, the `.efu` association, the desktop shortcut), so turn those off first if you want them gone.
+There is **no MSI** and no Programs-and-Features entry: the delivery is the portable zip plus `goz-win7d.exe install/uninstall` (ADR-5). Close goz-win7 before upgrading. `goz-win7d.exe uninstall` stops and deletes the service; your settings in `%APPDATA%\goz-win7-gui` and the per-user integration items (start with Windows, Explorer verbs, `goz-win7:` links, `.efu` association, shortcuts) remain until you turn them off in Options → General.
 
 ## Quick start
 
-Start goz-gui and type: the results follow every keystroke. Words must all appear in the name, in any order and any case. A few keys to start with (the full list is in [Keyboard shortcuts](docs/KEYBOARD.md)):
+Start goz-win7-gui and type: the results follow every keystroke. Words must all appear in the name, in any order and any case. A few keys to start with (the full list is in [Keyboard shortcuts](docs/KEYBOARD.md)):
 
 | Key | Action |
 | --- | --- |
@@ -102,34 +104,32 @@ Some searches to try:
 | `report ext:pdf;docx` | PDF and Word files with "report" in the name |
 | `C:\Projects\ *.rs` | Rust source files anywhere under `C:\Projects` |
 | `size:>100mb dm:thisyear` | Files over 100 MB modified this year |
-| `invoice\|receipt !draft` | Invoices or receipts, but no drafts (gozd v0.7.0 or newer) |
-| `*.txt content:"to do"` | Text files that contain "to do" (read by goz-gui, not by gozd) |
+| `invoice\|receipt !draft` | Invoices or receipts, but no drafts (goz-win7d v0.7.0 or newer) |
+| `*.txt content:"to do"` | Text files that contain "to do" (read by goz-win7-gui, not by goz-win7d) |
 
-Help → Search Syntax lists everything the search box accepts; goz's README has the [full syntax](https://github.com/mustafaahci/goz#search-syntax).
+Help → Search Syntax lists everything the search box accepts; goz-win7's README has the [full syntax](https://github.com/mustafaahci/goz#search-syntax).
 
 ## How it works
 
-goz-gui talks to gozd over its named pipe with goz's own protocol crates, after checking that the pipe belongs to the elevated goz service. It asks gozd only for what gozd lists in its greeting, so one goz-gui works with gozd v0.6.0 and v0.7.0 alike. gozd indexes file names, sizes and dates, never contents: `content:` searches are read by goz-gui itself, under your own account. More in the [feature reference](docs/FEATURES.md#how-it-works).
+goz-win7-gui talks to goz-win7d over its named pipe with goz-win7's own protocol crates, after checking that the pipe belongs to the elevated goz-win7 service. It asks goz-win7d only for what goz-win7d lists in its greeting, so one goz-win7-gui works with goz-win7d v0.6.0 and v0.7.0 alike. goz-win7d indexes file names, sizes and dates, never contents: `content:` searches are read by goz-win7-gui itself, under your own account. More in the [feature reference](docs/FEATURES.md#how-it-works).
 
 ## Documentation
 
 - [Feature reference](docs/FEATURES.md): every menu, pane, dialog, option and settings file, in detail.
 - [Keyboard shortcuts](docs/KEYBOARD.md): all the default keys.
-- [Building](docs/BUILDING.md): building from source, the MSI installer and releases.
+- [Building](docs/BUILDING.md): building from source and the portable release.
 - [Testing](docs/TESTING.md): the checks, and the test hooks that keep a build under test away from your own files and settings.
 - [Changelog](CHANGELOG.md)
 
 ## Building from source
 
-You need Rust 1.94 or newer with the MSVC toolchain (the Visual Studio Build Tools' C++ linker).
+You need the pinned toolchain in `rust-toolchain.toml` (nightly with `rust-src`) and the MSVC linker. Clone this repository with the engine checkout beside it as `../goz` (both on the `win7` branch), then:
 
 ```
-git clone https://github.com/mustafaahci/goz-gui
-cd goz-gui
-cargo build --release
+cargo build --release --target x86_64-win7-windows-msvc -Z build-std=std,panic_abort
 ```
 
-This produces `target\release\goz-gui.exe`, a single exe with the C runtime linked in. To build the MSI as well, see [docs/BUILDING.md](docs/BUILDING.md).
+This produces `target\x86_64-win7-windows-msvc\release\goz-win7-gui.exe` with the C runtime linked in. The full Win7 build, import gate and portable zip commands are in [docs/WIN7.md](docs/WIN7.md) and [docs/BUILDING.md](docs/BUILDING.md).
 
 ## Contributing
 
@@ -145,6 +145,6 @@ When you try a change by hand, point `GOZ_GUI_DATA_DIR` and `GOZ_GUI_REG_ROOT` a
 
 ## License
 
-Licensed under the [MIT License](LICENSE).
+The original work is Copyright (c) 2026 Mustafa Ahci and licensed under the [MIT License](LICENSE); that copyright and license text are kept unchanged. Modifications are Copyright (c) 2026 goz-win7 contributors and released under the same MIT terms. See [NOTICE](NOTICE) for the fork attribution and [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt) for the statically linked Rust crates.
 
-goz-gui is an independent project and is not affiliated with voidtools. Everything is a product of voidtools.
+goz-win7 is an independent, unofficial fork: it is not affiliated with or endorsed by the upstream authors or by voidtools. Everything is a product of voidtools.

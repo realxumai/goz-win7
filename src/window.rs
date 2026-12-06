@@ -630,7 +630,7 @@ pub fn run() -> i32 {
             crate::msgbox::show(
                 core::ptr::null_mut(),
                 &crate::cmdline::start_error(&why),
-                "goz-gui",
+                "goz-win7-gui",
                 MB_OK | MB_ICONWARNING,
             );
             return 2;
@@ -709,7 +709,7 @@ pub fn run() -> i32 {
     // `App` is leaked, so the `&'static App` the window's handler and its
     // subclasses find stays valid until the process exits.
     Class {
-        name: "goz-gui",
+        name: "goz-win7-gui",
         // Double-clicks reach the status bar's indicators.
         style: CS_DBLCLKS,
         cursor: sys::system_cursor(IDC_ARROW),
@@ -731,8 +731,8 @@ pub fn run() -> i32 {
     let hwnd = class::create(
         &Create {
             ex_style: 0,
-            class: "goz-gui",
-            title: "goz",
+            class: "goz-win7-gui",
+            title: "goz-win7",
             style: WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
             rect,
             parent: core::ptr::null_mut(),
@@ -2519,10 +2519,10 @@ impl App {
         // search runs over).
         let list = self.searched_list_name();
         let title = match (text.is_empty(), list) {
-            (true, None) => "goz".to_owned(),
-            (false, None) => format!("{text} - goz"),
-            (true, Some(list)) => format!("{list} - goz"),
-            (false, Some(list)) => format!("{text} - {list} - goz"),
+            (true, None) => "goz-win7".to_owned(),
+            (false, None) => format!("{text} - goz-win7"),
+            (true, Some(list)) => format!("{list} - goz-win7"),
+            (false, Some(list)) => format!("{text} - {list} - goz-win7"),
         };
         // Set only when it changed: a refresh (every live update) would
         // repaint the title bar for nothing.
@@ -2802,8 +2802,8 @@ impl App {
                     let text = match &failure {
                         Failure::NotRunning => crate::client::not_running_text(),
                         Failure::Untrusted => crate::text::tr(
-                            "Something other than gozd holds goz's pipe; \
-                             goz-gui will not read from it.",
+                            "Something other than goz-win7d holds goz-win7's pipe; \
+                             goz-win7-gui will not read from it.",
                         )
                         .into(),
                         Failure::Refused(m) | Failure::Other(m) => m.clone(),
@@ -2851,7 +2851,7 @@ impl App {
                         }
                         Err(Failure::NotRunning) => crate::client::not_running_text(),
                         Err(Failure::Untrusted) => {
-                            crate::text::tr("gozd could not be verified.").into()
+                            crate::text::tr("goz-win7d could not be verified.").into()
                         }
                         Err(Failure::Refused(m) | Failure::Other(m)) => m,
                     };
@@ -3170,7 +3170,7 @@ fn status_text(s: &DaemonStatus) -> String {
     }
     if s.process_working_set > 0 {
         out.push_str(&crate::text::fmt(
-            "\ngozd memory: {} in use, {} committed",
+            "\ngoz-win7d memory: {} in use, {} committed",
             &[
                 &format::size_short(s.process_working_set),
                 &format::size_short(s.process_private_bytes),

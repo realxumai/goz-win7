@@ -372,11 +372,14 @@ mod tests {
         let zh = |en| tr_in(Lang::ZhCn, en);
         let ask = fill(
             zh(
-                "Import {} from {}?\n\nThe files they replace are kept beside them (goz-gui.before-import.ini, ...), and goz-gui restarts to use them.",
+                "Import {} from {}?\n\nThe files they replace are kept beside them (goz-win7-gui.before-import.ini, ...), and goz-win7-gui restarts to use them.",
             ),
-            &[&"goz-gui.ini", &r"D:\Backup"],
+            &[&"goz-win7-gui.ini", &r"D:\Backup"],
         );
-        assert!(ask.starts_with(r"从 D:\Backup 导入 goz-gui.ini？"), "{ask}");
+        assert!(
+            ask.starts_with(r"从 D:\Backup 导入 goz-win7-gui.ini？"),
+            "{ask}"
+        );
         let made = fill(
             zh("Made \"{}\" in {}; it is not among the results of this search"),
             &[&"New folder", &r"C:\Work"],
@@ -406,17 +409,17 @@ mod tests {
     #[test]
     fn a_menu_path_names_the_menus_as_they_are_shown() {
         assert_eq!(
-            menu_path(&["&Tools", "&Start goz Service"]),
-            "Tools > Start goz Service"
+            menu_path(&["&Tools", "&Start goz-win7 Service"]),
+            "Tools > Start goz-win7 Service"
         );
         assert_eq!(without_access_key("工具(&T)"), "工具");
         assert_eq!(without_access_key("导出(&X)..."), "导出...");
         assert_eq!(without_access_key("Copy && &Paste"), "Copy & Paste");
-        let zh: Vec<String> = ["&Tools", "&Start goz Service"]
+        let zh: Vec<String> = ["&Tools", "&Start goz-win7 Service"]
             .iter()
             .map(|label| without_access_key(tr_in(Lang::ZhCn, label)))
             .collect();
-        assert_eq!(zh.join(" > "), "工具 > 启动 goz 服务");
+        assert_eq!(zh.join(" > "), "工具 > 启动 goz-win7 服务");
     }
 
     #[test]

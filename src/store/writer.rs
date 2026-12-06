@@ -49,7 +49,7 @@ impl Writer {
         let shared = Arc::new(Shared::default());
         let theirs = Arc::clone(&shared);
         let threaded = std::thread::Builder::new()
-            .name("goz-store".into())
+            .name("goz-win7-store".into())
             .spawn(move || run(&theirs))
             .is_ok();
         Writer { shared, threaded }

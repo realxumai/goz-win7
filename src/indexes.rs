@@ -193,11 +193,11 @@ impl NoConfig {
     fn reason() -> String {
         match crate::client::server() {
             Some((server, _)) => crate::text::fmt(
-                "{} cannot report or change its index settings: that takes a gozd that lists the \"config\" feature (goz 0.7).",
+                "{} cannot report or change its index settings: that takes a goz-win7d that lists the \"config\" feature (goz-win7 0.7).",
                 &[&server],
             ),
             None => crate::text::tr(
-                "gozd has not answered goz-gui yet, so its index settings cannot be shown.",
+                "goz-win7d has not answered goz-win7-gui yet, so its index settings cannot be shown.",
             )
             .into(),
         }
@@ -226,7 +226,7 @@ impl IndexSettings for GozdConfig {
 
     fn set(&self, change: &IndexChange) -> Result<String, String> {
         if change.is_empty() {
-            return Ok(crate::text::tr("gozd's index settings are as they were").into());
+            return Ok(crate::text::tr("goz-win7d's index settings are as they were").into());
         }
         if goz_winfs::current_process_is_elevated_admin().unwrap_or(false) {
             crate::client::set_config(change.to_gozd())?;
@@ -234,7 +234,7 @@ impl IndexSettings for GozdConfig {
             // gozd takes them from an elevated administrator only: one
             // elevated goz.exe asks the user once, and gozd is read back.
             let goz = goz_exe().ok_or(crate::text::tr(
-                "goz.exe was not found beside gozd.exe or on the PATH, and goz-gui is not \
+                "goz-win7.exe was not found beside goz-win7d.exe or on the PATH, and goz-win7-gui is not \
                  running as administrator",
             ))?;
             run_elevated(&goz, &change.goz_args())?;
@@ -248,11 +248,11 @@ impl IndexSettings for GozdConfig {
             .collect();
         if !missed.is_empty() {
             return Err(crate::text::fmt(
-                "gozd kept {} as it was",
+                "goz-win7d kept {} as it was",
                 &[&missed.join(", ")],
             ));
         }
-        Ok(crate::text::tr("gozd's index settings were changed").into())
+        Ok(crate::text::tr("goz-win7d's index settings were changed").into())
     }
 }
 
@@ -273,12 +273,12 @@ fn goz_exe() -> Option<PathBuf> {
         return Some(PathBuf::from(p));
     }
     let beside = service_binary()
-        .and_then(|bin| Some(bin.parent()?.join("goz.exe")))
+        .and_then(|bin| Some(bin.parent()?.join("goz-win7.exe")))
         .filter(|p| p.is_file());
     beside.or_else(|| {
         std::env::var_os("PATH").and_then(|path| {
             std::env::split_paths(&path)
-                .map(|dir| dir.join("goz.exe"))
+                .map(|dir| dir.join("goz-win7.exe"))
                 .find(|p| p.is_file())
         })
     })
@@ -316,7 +316,7 @@ fn run_elevated(exe: &Path, args: &str) -> Result<(), String> {
     use windows_sys::Win32::UI::WindowsAndMessaging::SW_HIDE;
     let shown = format!("{} {args}", exe.display());
     if crate::store::location::dry_run_instead("config-set", &[shown]) {
-        return Err(crate::text::tr("a dry run: goz.exe was not run").into());
+        return Err(crate::text::tr("a dry run: goz-win7.exe was not run").into());
     }
     let file: Vec<u16> = exe.to_string_lossy().encode_utf16().collect();
     // COM for this thread (the page's own), for the rest of its life.
@@ -354,11 +354,11 @@ fn run_elevated(exe: &Path, args: &str) -> Result<(), String> {
     let code = process.exit_code().unwrap_or(1);
     match (done, code) {
         (false, _) => {
-            Err(crate::text::tr("goz.exe --config set did not finish in a minute").into())
+            Err(crate::text::tr("goz-win7.exe --config set did not finish in a minute").into())
         }
         (true, 0) => Ok(()),
         (true, c) => Err(crate::text::fmt(
-            "goz.exe --config set ended with code {}",
+            "goz-win7.exe --config set ended with code {}",
             &[&c],
         )),
     }
@@ -446,10 +446,16 @@ mod tests {
     #[test]
     fn a_services_program_is_read_from_its_command_line() {
         assert_eq!(
-            program_of(r#""C:\Program Files\goz\gozd.exe" run"#),
-            r"C:\Program Files\goz\gozd.exe"
+            program_of(r#""C:\Program Files\goz-win7\goz-win7d.exe" run"#),
+            r"C:\Program Files\goz-win7\goz-win7d.exe"
         );
-        assert_eq!(program_of(r"C:\goz\gozd.exe run"), r"C:\goz\gozd.exe");
-        assert_eq!(program_of(r"C:\goz\gozd"), r"C:\goz\gozd");
+        assert_eq!(
+            program_of(r"C:\goz-win7\goz-win7d.exe run"),
+            r"C:\goz-win7\goz-win7d.exe"
+        );
+        assert_eq!(
+            program_of(r"C:\goz-win7\goz-win7d"),
+            r"C:\goz-win7\goz-win7d"
+        );
     }
 }

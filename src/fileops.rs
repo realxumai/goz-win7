@@ -182,7 +182,7 @@ impl FileOps {
 fn spawn(owner: usize, message: u32) -> Option<Worker> {
     let (tx, rx) = std::sync::mpsc::channel::<Arc<Queue>>();
     let handle = std::thread::Builder::new()
-        .name("goz-fileops".into())
+        .name("goz-win7-fileops".into())
         .spawn(move || {
             if let Ok(queue) = rx.recv() {
                 thread(&queue, owner, message);
@@ -505,7 +505,7 @@ mod tests {
 
     /// A fresh folder of the test's own under the temporary folder.
     fn scratch(name: &str) -> PathBuf {
-        crate::store::file::tests::fresh_dir("goz-gui-fileops", name)
+        crate::store::file::tests::fresh_dir("goz-win7-gui-fileops", name)
     }
 
     /// Copy, move, rename and a permanent delete, silently, on files the

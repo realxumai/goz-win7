@@ -203,7 +203,7 @@ pub fn properties(hwnd: HWND, paths: Vec<Vec<u16>>) {
 fn spawn_sheet_thread() -> Option<Arc<SheetQueue>> {
     let (tx, rx) = std::sync::mpsc::channel::<Arc<SheetQueue>>();
     let handle = std::thread::Builder::new()
-        .name("goz-properties".into())
+        .name("goz-win7-properties".into())
         .spawn(move || {
             if let Ok(queue) = rx.recv() {
                 sheet_thread(&queue);
@@ -303,7 +303,7 @@ fn properties_now(hwnd: HWND, paths: &[Vec<u16>]) {
 pub fn in_background(f: impl FnOnce() + Send + 'static) {
     RUNNING.fetch_add(1, Ordering::SeqCst);
     let spawned = std::thread::Builder::new()
-        .name("goz-shell".into())
+        .name("goz-win7-shell".into())
         .spawn(move || {
             // COM for this thread, for the rest of its life.
             let _com = Apartment::sta();
@@ -470,17 +470,20 @@ mod tests {
         let sys = r"C:\Windows\system32";
         assert_eq!(
             Service::Start.command(sys),
-            (r"C:\Windows\system32\sc.exe".into(), "start goz".into())
+            (
+                r"C:\Windows\system32\sc.exe".into(),
+                "start goz-win7".into()
+            )
         );
         assert_eq!(
             Service::Stop.command(sys),
-            (r"C:\Windows\system32\sc.exe".into(), "stop goz".into())
+            (r"C:\Windows\system32\sc.exe".into(), "stop goz-win7".into())
         );
         assert_eq!(
             Service::Restart.command(sys),
             (
                 r"C:\Windows\system32\cmd.exe".into(),
-                r#"/d /s /c ""C:\Windows\system32\net.exe" stop goz /y & "C:\Windows\system32\net.exe" start goz""#
+                r#"/d /s /c ""C:\Windows\system32\net.exe" stop goz-win7 /y & "C:\Windows\system32\net.exe" start goz-win7""#
                     .into()
             )
         );

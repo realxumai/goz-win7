@@ -288,10 +288,10 @@ impl App {
             menu::WEBSITE => actions::open_url(self.hwnd, actions::WEBSITE_URL),
             menu::ABOUT => self.message_box(
                 &crate::text::fmt(
-                    "goz-gui {}\n\nA native Windows front end for goz, the instant NTFS file search.\n{}",
+                    "goz-win7-gui {}\n\nA native Windows front end for goz-win7, the instant NTFS file search.\n{}",
                     &[&env!("CARGO_PKG_VERSION"), &"https://github.com/mustafaahci/goz"],
                 ),
-                "About goz-gui",
+                "About goz-win7-gui",
             ),
             _ => {
                 if let Some(filter) = Filter::from_menu_id(id) {

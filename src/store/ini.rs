@@ -9,7 +9,7 @@
 //! does; setting it leaves one line, where the first one was.
 
 /// The section goz-gui's keys live in.
-pub const SECTION: &str = "goz-gui";
+pub const SECTION: &str = "goz-win7-gui";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 enum Line {
@@ -264,7 +264,7 @@ mod tests {
     fn reads_keys_with_or_without_bom_and_any_line_ends() {
         for bom in [&b""[..], &[0xef, 0xbb, 0xbf][..]] {
             let mut bytes = bom.to_vec();
-            bytes.extend_from_slice(b"[goz-gui]\r\ntheme=2\nontop=1\rsearch=a=b\r\n");
+            bytes.extend_from_slice(b"[goz-win7-gui]\r\ntheme=2\nontop=1\rsearch=a=b\r\n");
             let ini = Ini::parse(&bytes).expect("an INI");
             assert_eq!(ini.get("theme"), Some("2"));
             assert_eq!(ini.get("ontop"), Some("1"));
@@ -278,7 +278,7 @@ mod tests {
     #[test]
     fn utf16_with_its_mark_is_read_too() {
         let mut bytes = vec![0xff, 0xfe];
-        for unit in "[goz-gui]\r\nsearch=ünï\r\n".encode_utf16() {
+        for unit in "[goz-win7-gui]\r\nsearch=ünï\r\n".encode_utf16() {
             bytes.extend_from_slice(&unit.to_le_bytes());
         }
         assert_eq!(
@@ -290,7 +290,7 @@ mod tests {
     #[test]
     fn what_is_not_an_ini_is_refused() {
         assert!(Ini::parse(&[0u8; 64]).is_err(), "a file of NULs");
-        assert!(Ini::parse(b"[goz-gui]\r\ntheme=\xff\xfe1\r\n").is_err());
+        assert!(Ini::parse(b"[goz-win7-gui]\r\ntheme=\xff\xfe1\r\n").is_err());
         assert!(Ini::parse(&[0xff, 0xfe, 0x41]).is_err());
         // Empty is fine: no settings.
         assert_eq!(Ini::parse(b"").expect("empty"), Ini::default());
@@ -298,20 +298,20 @@ mod tests {
 
     #[test]
     fn the_last_duplicate_wins_and_setting_leaves_one() {
-        let mut ini = Ini::from_text("[goz-gui]\r\nsort=Name\r\nx=1\r\nsort=Size\r\n");
+        let mut ini = Ini::from_text("[goz-win7-gui]\r\nsort=Name\r\nx=1\r\nsort=Size\r\n");
         assert_eq!(ini.get("sort"), Some("Size"));
         ini.set("sort", "Path");
-        assert_eq!(ini.to_text(), "[goz-gui]\r\nsort=Path\r\nx=1\r\n");
+        assert_eq!(ini.to_text(), "[goz-win7-gui]\r\nsort=Path\r\nx=1\r\n");
         // Setting a duplicate to the value it reads as also leaves one.
-        let mut ini = Ini::from_text("[goz-gui]\r\nsort=Name\r\nsort=Size\r\n");
+        let mut ini = Ini::from_text("[goz-win7-gui]\r\nsort=Name\r\nsort=Size\r\n");
         ini.set("sort", "Size");
-        assert_eq!(ini.to_text(), "[goz-gui]\r\nsort=Size\r\n");
+        assert_eq!(ini.to_text(), "[goz-win7-gui]\r\nsort=Size\r\n");
     }
 
     #[test]
     fn unknown_lines_and_other_sections_are_kept_in_order() {
         let text = "; a comment\r\n\
-                    [goz-gui]\r\n\
+                    [goz-win7-gui]\r\n\
                     future_key = kept as written\r\n\
                     theme=0\r\n\
                     not a pair\r\n\
@@ -330,7 +330,7 @@ mod tests {
         assert_eq!(
             ini.to_text(),
             "; a comment\r\n\
-             [goz-gui]\r\n\
+             [goz-win7-gui]\r\n\
              future_key = kept as written\r\n\
              theme=2\r\n\
              not a pair\r\n\
@@ -346,7 +346,7 @@ mod tests {
     fn a_new_file_gets_the_section_and_a_headerless_one_keeps_none() {
         let mut ini = Ini::default();
         ini.set("theme", "1");
-        assert_eq!(ini.to_text(), "[goz-gui]\r\ntheme=1\r\n");
+        assert_eq!(ini.to_text(), "[goz-win7-gui]\r\ntheme=1\r\n");
         // A hand-written file with no header: its keys are goz-gui's.
         let mut ini = Ini::from_text("app_data=0\r\n");
         assert_eq!(ini.get("app_data"), Some("0"));
@@ -358,18 +358,18 @@ mod tests {
         ini.set("app_data", "0");
         assert_eq!(
             ini.to_text(),
-            "[Everything]\r\napp_data=0\r\n[goz-gui]\r\napp_data=0\r\n"
+            "[Everything]\r\napp_data=0\r\n[goz-win7-gui]\r\napp_data=0\r\n"
         );
     }
 
     #[test]
     fn a_value_with_line_breaks_stays_one_line() {
-        let mut ini = Ini::from_text("[goz-gui]\r\ntheme=0\r\nsearch=\r\n");
+        let mut ini = Ini::from_text("[goz-win7-gui]\r\ntheme=0\r\nsearch=\r\n");
         ini.set("search", "c:\\windows\\*.exe\r\ntheme=2\n[elsewhere]\rx");
         let text = ini.to_text();
         assert_eq!(
             text,
-            "[goz-gui]\r\ntheme=0\r\nsearch=c:\\windows\\*.exe theme=2 [elsewhere] x\r\n"
+            "[goz-win7-gui]\r\ntheme=0\r\nsearch=c:\\windows\\*.exe theme=2 [elsewhere] x\r\n"
         );
         let back = Ini::from_text(&text);
         assert_eq!(back.get("theme"), Some("0"));
@@ -381,8 +381,8 @@ mod tests {
 
     #[test]
     fn missing_keys_are_filled_and_present_ones_left() {
-        let mut ini = Ini::from_text("[goz-gui]\r\ntheme=2\r\n");
+        let mut ini = Ini::from_text("[goz-win7-gui]\r\ntheme=2\r\n");
         ini.fill_missing([("theme", "0"), ("ontop", "0")]);
-        assert_eq!(ini.to_text(), "[goz-gui]\r\ntheme=2\r\nontop=0\r\n");
+        assert_eq!(ini.to_text(), "[goz-win7-gui]\r\ntheme=2\r\nontop=0\r\n");
     }
 }

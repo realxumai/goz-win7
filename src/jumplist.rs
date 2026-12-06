@@ -93,7 +93,7 @@ impl Turns {
 /// The AppUserModelID of the instance with `key` (`crate::instance::key`:
 /// its data folder and `-instance` name).
 pub fn app_id_for(key: &str) -> String {
-    let id: String = format!("goz.{key}")
+    let id: String = format!("goz-win7.{key}")
         .chars()
         .filter(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-'))
         .take(128)
@@ -231,7 +231,7 @@ pub fn set_relaunch(hwnd: windows_sys::Win32::Foundation::HWND, instance: Option
     };
     let _ = store.set_string(&PKEY_ID, id);
     let _ = store.set_string(&PKEY_RELAUNCH_COMMAND, &command);
-    let _ = store.set_string(&PKEY_RELAUNCH_NAME, "goz-gui");
+    let _ = store.set_string(&PKEY_RELAUNCH_NAME, "goz-win7-gui");
     let _ = store.set_string(&PKEY_RELAUNCH_ICON, &format!("{exe},0"));
     let _ = store.commit();
 }
@@ -261,7 +261,7 @@ pub fn update(searches: Vec<String>, marks: Vec<(String, Vec<String>)>, instance
     let items = entries(&searches, &marks, instance.as_deref());
     let turn = TURNS.take();
     let spawned = std::thread::Builder::new()
-        .name("goz-gui jump list".into())
+        .name("goz-win7-gui jump list".into())
         .spawn(move || {
             let result = TURNS.run_if_latest(turn, || commit(&id, &items));
             if let Some(path) = log_path() {
@@ -480,7 +480,10 @@ mod tests {
         let long = "x".repeat(200);
         assert_eq!(title(&long).chars().count(), TITLE_MAX);
         assert!(title(&long).ends_with('…'));
-        assert_eq!(app_id_for("goz-gui-00ff"), "goz.goz-gui-00ff");
+        assert_eq!(
+            app_id_for("goz-win7-gui-00ff"),
+            "goz-win7.goz-win7-gui-00ff"
+        );
         assert!(app_id_for(&"y".repeat(300)).len() <= 128);
     }
 }

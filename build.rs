@@ -18,14 +18,14 @@ const CODE_PAGE: u16 = 1200;
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-changed=goz-gui.manifest");
-    println!("cargo:rerun-if-changed=assets/goz.ico");
+    println!("cargo:rerun-if-changed=goz-win7-gui.manifest");
+    println!("cargo:rerun-if-changed=assets/goz-win7.ico");
     if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() != Ok("msvc") {
         return;
     }
     let dir = std::env::var("CARGO_MANIFEST_DIR").expect("cargo sets CARGO_MANIFEST_DIR");
     let dir = Path::new(&dir);
-    let manifest = dir.join("goz-gui.manifest");
+    let manifest = dir.join("goz-win7-gui.manifest");
     println!("cargo:rustc-link-arg-bins=/MANIFEST:EMBED");
     println!(
         "cargo:rustc-link-arg-bins=/MANIFESTINPUT:{}",
@@ -37,17 +37,17 @@ fn main() {
     entry(&mut res, 0, 0, 0, 0, &[]);
     // The app icon is optional: without assets/goz.ico the windows get
     // Windows' default application icon.
-    match std::fs::read(dir.join("assets").join("goz.ico")) {
+    match std::fs::read(dir.join("assets").join("goz-win7.ico")) {
         Ok(ico) => icon(&mut res, &ico),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-        Err(e) => panic!("read assets/goz.ico: {e}"),
+        Err(e) => panic!("read assets/goz-win7.ico: {e}"),
     }
     let version = version_info();
     entry(&mut res, RT_VERSION, 1, LANG, 0x0030, &version);
 
     let out = std::env::var("OUT_DIR").expect("cargo sets OUT_DIR");
-    let path = Path::new(&out).join("goz-gui.res");
-    std::fs::write(&path, res).expect("write goz-gui.res");
+    let path = Path::new(&out).join("goz-win7-gui.res");
+    std::fs::write(&path, res).expect("write goz-win7-gui.res");
     println!("cargo:rustc-link-arg-bins={}", path.display());
 }
 
@@ -91,7 +91,7 @@ fn icon(out: &mut Vec<u8>, ico: &[u8]) {
     let dword = |at: usize| u32::from_le_bytes([ico[at], ico[at + 1], ico[at + 2], ico[at + 3]]);
     assert!(
         word(0) == 0 && word(2) == 1,
-        "assets/goz.ico is not an icon"
+        "assets/goz-win7.ico is not an icon"
     );
     let count = word(4);
     let mut group = Vec::new();
@@ -179,15 +179,15 @@ fn version_info() -> Vec<u8> {
         true,
         &[
             string("CompanyName", &authors),
-            string("FileDescription", "goz-gui"),
+            string("FileDescription", "goz-win7-gui"),
             string("FileVersion", &version),
-            string("InternalName", "goz-gui"),
+            string("InternalName", "goz-win7-gui"),
             string(
                 "LegalCopyright",
                 &format!("Copyright (c) {authors}. MIT License."),
             ),
-            string("OriginalFilename", "goz-gui.exe"),
-            string("ProductName", "goz-gui"),
+            string("OriginalFilename", "goz-win7-gui.exe"),
+            string("ProductName", "goz-win7-gui"),
             string("ProductVersion", &version),
         ],
     );

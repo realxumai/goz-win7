@@ -25,17 +25,17 @@ pub const REG_ROOT_VAR: &str = "GOZ_GUI_REG_ROOT";
 pub const SHORTCUT_DIR_VAR: &str = "GOZ_GUI_SHORTCUT_DIR";
 
 /// The URL scheme goz-gui answers: `goz:<search>?<options>` (`crate::url`).
-const PROTOCOL: &str = "goz";
+const PROTOCOL: &str = "goz-win7";
 /// The shortcuts' file name, and the tip Explorer shows for them. These and
 /// the registry's words below stay English: they are written to the disk
 /// and the registry, and stay there whatever the interface's language.
-const SHORTCUT_NAME: &str = "goz-gui.lnk";
-const SHORTCUT_TIP: &str = "Search files and folders by name with goz";
+const SHORTCUT_NAME: &str = "goz-win7-gui.lnk";
+const SHORTCUT_TIP: &str = "Search files and folders by name with goz-win7";
 
-const RUN_VALUE: &str = "goz-gui";
+const RUN_VALUE: &str = "goz-win7-gui";
 /// The folder item's key name under each `...\shell`.
-const VERB: &str = "goz-gui";
-const VERB_LABEL: &str = "Search goz...";
+const VERB: &str = "goz-win7-gui";
+const VERB_LABEL: &str = "Search goz-win7...";
 
 /// A test hook's value (`REG_ROOT_VAR`, `SHORTCUT_DIR_VAR`), unless it is
 /// empty: the environment's, or in a unit test the one the test gave its
@@ -178,7 +178,7 @@ pub fn set_url_protocol(on: bool) -> bool {
         let icon = std::env::current_exe()
             .map(|p| format!("{},0", p.display()))
             .unwrap_or_default();
-        set(&key, None, "URL:goz Protocol")
+        set(&key, None, "URL:goz-win7 Protocol")
             && set(&key, Some("URL Protocol"), "")
             && set(&format!(r"{key}\DefaultIcon"), None, &icon)
             && set(&format!(r"{key}\shell\open\command"), None, &cmd)
@@ -194,9 +194,9 @@ pub fn set_url_protocol(on: bool) -> bool {
 
 /// The `.efu` file association's own key: Everything File Lists open in
 /// goz-gui as file lists (`-filelist "%1"`).
-const EFU_PROG_ID: &str = "goz-gui.FileList";
+const EFU_PROG_ID: &str = "goz-win7-gui.FileList";
 /// Where `.efu`'s program was before goz-gui took it, to give it back.
-const EFU_PREVIOUS: &str = "goz-gui.previous";
+const EFU_PREVIOUS: &str = "goz-win7-gui.previous";
 
 fn efu_key() -> String {
     format!(r"{}\.efu", classes())
@@ -371,7 +371,7 @@ mod tests {
     /// user's real ones.
     #[test]
     fn registry_round_trip_under_a_test_root() {
-        let root = format!(r"Software\goz-gui-test-{}", std::process::id());
+        let root = format!(r"Software\goz-win7-gui-test-{}", std::process::id());
         // For this test's thread only.
         set_hook(REG_ROOT_VAR, Some(&root));
         assert!(!starts_with_windows() && !has_folder_item() && !has_url_protocol());
@@ -381,8 +381,8 @@ mod tests {
         assert!(cmd.ends_with(" -path \"%V\""), "{cmd}");
         assert!(set_url_protocol(true) && has_url_protocol());
         let key = protocol_key();
-        assert!(key.ends_with(r"\Classes\goz"), "{key}");
-        assert_eq!(get(&key, None).as_deref(), Some("URL:goz Protocol"));
+        assert!(key.ends_with(r"\Classes\goz-win7"), "{key}");
+        assert_eq!(get(&key, None).as_deref(), Some("URL:goz-win7 Protocol"));
         assert_eq!(get(&key, Some("URL Protocol")).as_deref(), Some(""));
         let open = get(&format!(r"{key}\shell\open\command"), None).unwrap();
         assert!(
@@ -429,7 +429,8 @@ mod tests {
     fn shortcuts_round_trip_under_a_test_folder() {
         // COM for this test thread (the window's thread has it).
         let _com = crate::win::com::Apartment::sta();
-        let dir = std::env::temp_dir().join(format!("goz-gui-shortcuts-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("goz-win7-gui-shortcuts-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         // For this test's thread only.
         set_hook(SHORTCUT_DIR_VAR, Some(&dir.to_string_lossy()));
@@ -457,12 +458,12 @@ mod tests {
 
     #[test]
     fn only_goz_guis_command_is_its_url_protocol() {
-        assert!(is_url_command(r#""C:\x\goz-gui.exe" -url "%1""#));
+        assert!(is_url_command(r#""C:\x\goz-win7-gui.exe" -url "%1""#));
         assert!(is_url_command(
-            r#""D:\Tools\GOZ GUI\goz-gui.exe" -url "%1""#
+            r#""D:\Tools\GOZ GUI\goz-win7-gui.exe" -url "%1""#
         ));
         assert!(!is_url_command(r#"C:\x\other.exe "%1""#));
-        assert!(!is_url_command(r#""C:\x\goz-gui.exe" "%1""#));
+        assert!(!is_url_command(r#""C:\x\goz-win7-gui.exe" "%1""#));
         assert!(url_command().unwrap().ends_with("\" -url \"%1\""));
     }
 

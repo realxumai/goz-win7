@@ -14,7 +14,7 @@ use super::dlg::{self, Template};
 use super::hook::{self, Event, Kind};
 use super::{Msg, parcel, queue, subclass};
 
-const CLASS: &str = "goz-gui test window";
+const CLASS: &str = "goz-win7-gui test window";
 
 /// Sets a flag when it drops: whether a handler (and what it holds) was
 /// freed.

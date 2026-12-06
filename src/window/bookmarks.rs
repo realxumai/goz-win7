@@ -153,7 +153,7 @@ impl App {
         self.jump_list_later();
         let Some(path) = file.path().map(ToOwned::to_owned) else {
             self.show_note(
-                crate::text::tr("The bookmarks cannot be saved: goz-gui has no data folder")
+                crate::text::tr("The bookmarks cannot be saved: goz-win7-gui has no data folder")
                     .to_owned(),
             );
             return;

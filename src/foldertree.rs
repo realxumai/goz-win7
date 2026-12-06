@@ -467,7 +467,7 @@ pub fn spawn(job: Job, hwnd: HWND, msg: u32, alive: Alive) {
     // An HWND is not Send: the window goes to the thread as a number.
     let hwnd = hwnd as usize;
     let spawned = std::thread::Builder::new()
-        .name("goz-folders".into())
+        .name("goz-win7-folders".into())
         .spawn(move || {
             // No dialog for a drive without a disk on this thread; COM for
             // the shell's icons and names, for the rest of the thread.
@@ -622,7 +622,7 @@ mod tests {
 
     #[test]
     fn a_folder_lists_its_subfolders_only() {
-        let base = crate::store::file::tests::fresh_dir("goz-gui-foldertree", "");
+        let base = crate::store::file::tests::fresh_dir("goz-win7-gui-foldertree", "");
         let _ = std::fs::remove_dir_all(&base);
         for dir in ["b10", "B2", "a\\inner", "empty"] {
             std::fs::create_dir_all(base.join(dir)).expect("make dirs");
@@ -649,7 +649,7 @@ mod tests {
 
     #[test]
     fn a_probe_reads_only_so_far() {
-        let base = crate::store::file::tests::fresh_dir("goz-gui-probe", "");
+        let base = crate::store::file::tests::fresh_dir("goz-win7-gui-probe", "");
         let _ = std::fs::remove_dir_all(&base);
         std::fs::create_dir_all(base.join("files")).expect("make dir");
         std::fs::create_dir_all(base.join("deep").join("inner")).expect("make dirs");

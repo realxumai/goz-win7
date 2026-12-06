@@ -97,7 +97,8 @@ mod tests {
 
     #[test]
     fn terms_read_as_goz_reads_them() {
-        let dir = std::env::temp_dir().join(format!("goz-gui-w9-exact-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("goz-win7-gui-w9-exact-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let utf16: Vec<u8> = [0xFF, 0xFE]
             .into_iter()

@@ -787,7 +787,7 @@ impl App {
         edit::set_sel(self.edit, end as i32, end as i32);
         if paths.len() > 1 && !any {
             self.show_note(crate::text::fmt(
-                "{} items dropped; goz searches one path at a time, so this is the first",
+                "{} items dropped; goz-win7 searches one path at a time, so this is the first",
                 &[&paths.len()],
             ));
         }

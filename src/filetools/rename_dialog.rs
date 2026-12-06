@@ -693,7 +693,7 @@ impl Dlg {
     fn start_scan(&self, dlg: HWND, folders: Vec<String>, folder: Option<String>) {
         let to = dlg as usize;
         let spawned = std::thread::Builder::new()
-            .name("goz-rename-scan".into())
+            .name("goz-win7-rename-scan".into())
             .spawn(move || {
                 let exists = folders
                     .first()

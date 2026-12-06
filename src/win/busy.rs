@@ -61,7 +61,7 @@ thread_local! {
 }
 
 /// The reaper's class, registered for the process's module.
-const REAPER_CLASS: &str = "goz-gui deferred destroy";
+const REAPER_CLASS: &str = "goz-win7-gui deferred destroy";
 
 /// The message that has the reaper destroy what waits: a private message
 /// of its own class's windows, which have no other.

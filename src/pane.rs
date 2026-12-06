@@ -206,7 +206,7 @@ impl PaneSpec {
 }
 
 /// The pane window's class.
-const CLASS: &str = "goz-gui pane";
+const CLASS: &str = "goz-win7-gui pane";
 /// A pane window's child id: this plus the pane's code.
 const CHILD_ID: usize = 0x5000;
 

@@ -74,7 +74,7 @@ pub fn plan_exact(text: &str, match_case: bool) -> Planned {
         Err(QueryError::TooManyContentTerms(n)) => {
             return Planned::Refused(format!(
                 "A search can have at most {MAX_CONTENT_TERMS} content terms, and this one has \
-                 {n}: each doubles the searches gozd is asked"
+                 {n}: each doubles the searches goz-win7d is asked"
             ));
         }
         Err(_) => return plan(text, match_case),
@@ -342,9 +342,9 @@ fn find_content(text: &str) -> Vec<Found> {
 /// The reasons a content term cannot be answered where it stands.
 fn not_yet(func: &str, place: &str) -> String {
     format!(
-        "{func} {place} is not supported by this gozd: with it goz-gui reads content for \
-         {func} terms joined with spaces (AND) at the search's top level only (a gozd that \
-         reads OR, goz 0.7, takes any)"
+        "{func} {place} is not supported by this goz-win7d: with it goz-win7-gui reads content for \
+         {func} terms joined with spaces (AND) at the search's top level only (a goz-win7d that \
+         reads OR, goz-win7 0.7, takes any)"
     )
 }
 
@@ -602,7 +602,7 @@ mod tests {
         assert_eq!(
             all(0, [true, true]),
             (false, 0),
-            "not read when gozd did not find it"
+            "not read when goz-win7d did not find it"
         );
     }
 }

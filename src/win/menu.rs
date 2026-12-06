@@ -627,11 +627,11 @@ mod tests {
         assert!(unsafe { InsertMenuItemW(menu, 0, 1, &mii) } != 0);
         let seen = Rc::new(Cell::new((0u32, 0usize, core::ptr::null_mut())));
         let got = Rc::clone(&seen);
-        let _ = Class::new("goz-gui menu owner").register();
+        let _ = Class::new("goz-win7-gui menu owner").register();
         let owner = class::create(
             &Create {
                 ex_style: 0,
-                class: "goz-gui menu owner",
+                class: "goz-win7-gui menu owner",
                 title: "",
                 style: 0,
                 rect: (0, 0, 0, 0),

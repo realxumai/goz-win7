@@ -617,8 +617,8 @@ mod tests {
     #[test]
     fn ctrl_c_copies_as_windows_box_does() {
         assert_eq!(
-            copy_text("goz", "Open 3 items?\nSure.", &["&Yes", "&No"]),
-            "---------------------------\r\ngoz\r\n---------------------------\r\n\
+            copy_text("goz-win7", "Open 3 items?\nSure.", &["&Yes", "&No"]),
+            "---------------------------\r\ngoz-win7\r\n---------------------------\r\n\
              Open 3 items?\r\nSure.\r\n---------------------------\r\nYes   No   \r\n\
              ---------------------------\r\n"
         );

@@ -641,7 +641,7 @@ pub(crate) fn is_goz_window(hwnd: HWND) -> bool {
 /// # Panics
 /// If `msg` is not in that range.
 pub fn post_app(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> bool {
-    assert!(is_app(msg), "not one of goz-gui's private messages");
+    assert!(is_app(msg), "not one of goz-win7-gui's private messages");
     if !is_goz_window(hwnd) {
         return false;
     }
@@ -658,7 +658,7 @@ pub fn post_app(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> bool {
 /// # Panics
 /// If `msg` is not one of goz-gui's private messages.
 pub fn post_app_to_other_process(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> bool {
-    assert!(is_app(msg), "not one of goz-gui's private messages");
+    assert!(is_app(msg), "not one of goz-win7-gui's private messages");
     let pid = process_of(hwnd);
     if pid == 0 || pid == super::sys::process_id() {
         return false;
@@ -675,7 +675,7 @@ pub fn post_app_to_other_process(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> 
 /// # Panics
 /// If `msg` is not one of goz-gui's private messages.
 pub fn send_app(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LRESULT {
-    assert!(is_app(msg), "not one of goz-gui's private messages");
+    assert!(is_app(msg), "not one of goz-win7-gui's private messages");
     if !is_goz_window(hwnd) {
         return 0;
     }

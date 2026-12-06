@@ -23,9 +23,9 @@ use crate::win::process::NamedMutex;
 use crate::win::{self, Msg, parcel};
 
 /// The message-only windows' class.
-const CLASS: &str = "goz-gui-instance";
+const CLASS: &str = "goz-win7-gui-instance";
 /// The class of each window's message-only window, which Exit reaches.
-const WINDOW_CLASS: &str = "goz-gui-window";
+const WINDOW_CLASS: &str = "goz-win7-gui-window";
 /// Posted to a window's message-only window: its goz-gui is to end, as
 /// Exit was chosen in another window of the instance. wParam 1: it ends
 /// writing nothing more (see [`exit_others`]); passed on to the window.
@@ -46,7 +46,7 @@ pub fn key(instance: Option<&str>) -> String {
         h ^= u64::from(b);
         h = h.wrapping_mul(0x100_0000_01b3);
     }
-    format!("goz-gui-{h:016x}")
+    format!("goz-win7-gui-{h:016x}")
 }
 
 /// Takes the instance: true when this goz-gui is the first with `key`. The

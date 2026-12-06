@@ -111,7 +111,7 @@ fn copy_whole(from: &Path, to: &Path) -> io::Result<()> {
 pub fn export(data: &Path, to: &Path) -> io::Result<Vec<&'static str>> {
     if same_folder(data, to) {
         return Err(io::Error::other(crate::text::tr(
-            "that is goz-gui's own data folder",
+            "that is goz-win7-gui's own data folder",
         )));
     }
     let names = present_in(data);
@@ -126,14 +126,14 @@ pub fn export(data: &Path, to: &Path) -> io::Result<Vec<&'static str>> {
 pub fn import(from: &Path, data: &Path) -> io::Result<Vec<&'static str>> {
     if same_folder(data, from) {
         return Err(io::Error::other(crate::text::tr(
-            "that is goz-gui's own data folder",
+            "that is goz-win7-gui's own data folder",
         )));
     }
     let names = present_in(from);
     if names.is_empty() {
         return Err(io::Error::new(
             io::ErrorKind::NotFound,
-            crate::text::tr("it holds none of goz-gui's files"),
+            crate::text::tr("it holds none of goz-win7-gui's files"),
         ));
     }
     std::fs::create_dir_all(data)?;
@@ -228,7 +228,7 @@ pub fn ask(owner: HWND, look: Look) -> Option<Action> {
     )
     .control(
         Class::Static,
-        &crate::text::fmt("goz-gui {} Settings", &[&env!("CARGO_PKG_VERSION")]),
+        &crate::text::fmt("goz-win7-gui {} Settings", &[&env!("CARGO_PKG_VERSION")]),
         STATIC,
         WS_GROUP,
         0,
@@ -293,25 +293,25 @@ mod tests {
     use super::*;
 
     fn temp(name: &str) -> PathBuf {
-        crate::store::file::tests::fresh_dir("goz-gui-settings-io", name)
+        crate::store::file::tests::fresh_dir("goz-win7-gui-settings-io", name)
     }
 
     #[test]
     fn export_import_and_reset_round_trip() {
         let data = temp("data");
         let out = temp("out");
-        std::fs::write(data.join(SETTINGS_FILE), "[goz-gui]\r\ntheme=2\r\n").unwrap();
+        std::fs::write(data.join(SETTINGS_FILE), "[goz-win7-gui]\r\ntheme=2\r\n").unwrap();
         std::fs::write(data.join(crate::filters::FILE_NAME), "Name,Search\r\n").unwrap();
         std::fs::write(data.join(crate::session::FILE_NAME), "{}").unwrap();
         // Only goz-gui's own files go.
         std::fs::write(data.join("dry-run.log"), "x").unwrap();
         let mut names = export(&data, &out).unwrap();
         names.sort_unstable();
-        assert_eq!(names, ["Filters.csv", "Session.json", "goz-gui.ini"]);
+        assert_eq!(names, ["Filters.csv", "Session.json", "goz-win7-gui.ini"]);
         assert!(!out.join("dry-run.log").exists());
         assert!(export(&data, &data).is_err(), "not over its own files");
         // Imported back over changed files: those are kept as backups.
-        std::fs::write(data.join(SETTINGS_FILE), "[goz-gui]\r\ntheme=1\r\n").unwrap();
+        std::fs::write(data.join(SETTINGS_FILE), "[goz-win7-gui]\r\ntheme=1\r\n").unwrap();
         let names = import(&out, &data).unwrap();
         assert_eq!(names.len(), 3);
         assert!(
@@ -320,7 +320,7 @@ mod tests {
                 .contains("theme=2")
         );
         assert!(
-            std::fs::read_to_string(data.join("goz-gui.before-import.ini"))
+            std::fs::read_to_string(data.join("goz-win7-gui.before-import.ini"))
                 .unwrap()
                 .contains("theme=1")
         );

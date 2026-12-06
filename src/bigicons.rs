@@ -264,7 +264,7 @@ impl BigIcons {
         if !self.started.replace(true) {
             let shared = Arc::clone(&self.shared);
             let spawned = std::thread::Builder::new()
-                .name("goz-big-icons".into())
+                .name("goz-win7-big-icons".into())
                 .spawn(move || load_thread(&shared));
             if spawned.is_err() {
                 self.started.set(false);

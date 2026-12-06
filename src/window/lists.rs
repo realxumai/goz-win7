@@ -300,7 +300,7 @@ impl App {
         *self.data_tools.saving.borrow_mut() = Some(stop.clone());
         let hwnd = self.hwnd as usize;
         let spawned = std::thread::Builder::new()
-            .name("goz-save-filelist".into())
+            .name("goz-win7-save-filelist".into())
             .spawn(move || {
                 let mut paths = Vec::new();
                 let range = crate::client::RowRange {
@@ -322,7 +322,7 @@ impl App {
                     crate::client::Streamed::Failed(f) => Err(match f {
                         crate::client::Failure::NotRunning => crate::client::not_running_text(),
                         crate::client::Failure::Untrusted => {
-                            crate::text::tr("gozd could not be verified").into()
+                            crate::text::tr("goz-win7d could not be verified").into()
                         }
                         crate::client::Failure::Refused(m) | crate::client::Failure::Other(m) => m,
                     }),

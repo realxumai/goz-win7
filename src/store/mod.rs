@@ -143,7 +143,7 @@ fn merge_and_write(
         }
         Loaded::Unreadable(why) => {
             return Err(crate::text::fmt(
-                "{} could not be read, so goz-gui does not write over it: {}",
+                "{} could not be read, so goz-win7-gui does not write over it: {}",
                 &[&path.display(), &why],
             ));
         }
@@ -187,30 +187,38 @@ mod tests {
     #[test]
     fn the_keys_changed_here_win_and_the_others_come_from_the_file() {
         let dir = file::tests::scratch("ini-merge");
-        let path = dir.join("goz-gui.ini");
+        let path = dir.join("goz-win7-gui.ini");
         let all = pairs(&[("theme", "0"), ("ontop", "0"), ("match_case", "0")]);
         // This process: theme changed to 2.
         let mine = IniWrites::new(path.clone(), Ini::default());
         // Another process wrote ontop=1 and an unknown key meanwhile.
-        fs::write(&path, "[goz-gui]\r\nontop=1\r\nfuture=x\r\ntheme=1\r\n").expect("theirs");
+        fs::write(
+            &path,
+            "[goz-win7-gui]\r\nontop=1\r\nfuture=x\r\ntheme=1\r\n",
+        )
+        .expect("theirs");
         mine.stage(pairs(&[("theme", "2")]), all.clone(), true);
         mine.write_now().expect("written");
         assert_eq!(
             fs::read_to_string(&path).expect("read"),
-            "[goz-gui]\r\nontop=1\r\nfuture=x\r\ntheme=2\r\nmatch_case=0\r\n"
+            "[goz-win7-gui]\r\nontop=1\r\nfuture=x\r\ntheme=2\r\nmatch_case=0\r\n"
         );
         assert_eq!(
             fs::read_to_string(file::backup_path(&path)).expect("backup"),
-            "[goz-gui]\r\nontop=1\r\nfuture=x\r\ntheme=1\r\n"
+            "[goz-win7-gui]\r\nontop=1\r\nfuture=x\r\ntheme=1\r\n"
         );
         // Written keys are not written again: the other process's later
         // theme stays.
-        fs::write(&path, "[goz-gui]\r\nontop=1\r\ntheme=1\r\nmatch_case=0\r\n").expect("theirs");
+        fs::write(
+            &path,
+            "[goz-win7-gui]\r\nontop=1\r\ntheme=1\r\nmatch_case=0\r\n",
+        )
+        .expect("theirs");
         mine.stage(pairs(&[("match_case", "1")]), all, true);
         mine.write_now().expect("written");
         assert_eq!(
             fs::read_to_string(&path).expect("read"),
-            "[goz-gui]\r\nontop=1\r\ntheme=1\r\nmatch_case=1\r\n"
+            "[goz-win7-gui]\r\nontop=1\r\ntheme=1\r\nmatch_case=1\r\n"
         );
         let _ = fs::remove_dir_all(&dir);
     }
@@ -218,15 +226,15 @@ mod tests {
     #[test]
     fn a_corrupt_file_is_kept_aside_and_the_backup_merged_into() {
         let dir = file::tests::scratch("ini-corrupt");
-        let path = dir.join("goz-gui.ini");
-        fs::write(file::backup_path(&path), "[goz-gui]\r\nontop=2\r\n").expect("backup");
+        let path = dir.join("goz-win7-gui.ini");
+        fs::write(file::backup_path(&path), "[goz-win7-gui]\r\nontop=2\r\n").expect("backup");
         fs::write(&path, [0u8; 32]).expect("zeroed by a power cut");
         let w = IniWrites::new(path.clone(), Ini::default());
         w.stage(pairs(&[("theme", "1")]), Vec::new(), true);
         w.write_now().expect("written");
         assert_eq!(
             fs::read_to_string(&path).expect("read"),
-            "[goz-gui]\r\nontop=2\r\ntheme=1\r\n"
+            "[goz-win7-gui]\r\nontop=2\r\ntheme=1\r\n"
         );
         assert_eq!(
             fs::read(file::corrupt_path(&path, 1)).expect("kept"),
@@ -238,10 +246,10 @@ mod tests {
     #[test]
     fn a_file_gone_since_startup_is_written_from_what_was_read() {
         let dir = file::tests::scratch("ini-base");
-        let path = dir.join("goz-gui.ini");
+        let path = dir.join("goz-win7-gui.ini");
         // Read at startup (here: from the backup of a corrupt file, which
         // was moved aside), with a key goz-gui does not know.
-        let base = Ini::from_text("[goz-gui]\r\nfuture=kept\r\ntheme=1\r\n");
+        let base = Ini::from_text("[goz-win7-gui]\r\nfuture=kept\r\ntheme=1\r\n");
         let w = IniWrites::new(path.clone(), base);
         w.stage(
             pairs(&[("ontop", "2")]),
@@ -251,7 +259,7 @@ mod tests {
         w.write_now().expect("written");
         assert_eq!(
             fs::read_to_string(&path).expect("read"),
-            "[goz-gui]\r\nfuture=kept\r\ntheme=1\r\nontop=2\r\n"
+            "[goz-win7-gui]\r\nfuture=kept\r\ntheme=1\r\nontop=2\r\n"
         );
         let _ = fs::remove_dir_all(&dir);
     }
@@ -259,7 +267,7 @@ mod tests {
     #[test]
     fn an_unreadable_file_is_not_written_over_and_the_changes_wait() {
         let dir = file::tests::scratch("ini-unreadable");
-        let path = dir.join("goz-gui.ini");
+        let path = dir.join("goz-win7-gui.ini");
         fs::create_dir(&path).expect("a folder in its place");
         let w = IniWrites::new(path.clone(), Ini::default());
         assert!(!w.pending());
@@ -275,7 +283,7 @@ mod tests {
         assert!(!w.pending());
         assert_eq!(
             fs::read_to_string(&path).expect("read"),
-            "[goz-gui]\r\ntheme=1\r\n"
+            "[goz-win7-gui]\r\ntheme=1\r\n"
         );
         let _ = fs::remove_dir_all(&dir);
     }
@@ -283,7 +291,7 @@ mod tests {
     #[test]
     fn a_file_held_by_another_goz_gui_is_not_written_unlocked() {
         let dir = file::tests::scratch("ini-busy");
-        let path = dir.join("goz-gui.ini");
+        let path = dir.join("goz-win7-gui.ini");
         let w = IniWrites::new(path.clone(), Ini::default());
         w.stage(pairs(&[("theme", "2")]), Vec::new(), true);
         let held = file::Lock::acquire(&path, std::time::Duration::from_secs(1)).expect("lock");
@@ -298,7 +306,7 @@ mod tests {
         w.write_now().expect("written");
         assert_eq!(
             fs::read_to_string(&path).expect("read"),
-            "[goz-gui]\r\ntheme=2\r\n"
+            "[goz-win7-gui]\r\ntheme=2\r\n"
         );
         let _ = fs::remove_dir_all(&dir);
     }
@@ -306,8 +314,8 @@ mod tests {
     #[test]
     fn an_empty_file_beside_a_good_backup_never_replaces_it() {
         let dir = file::tests::scratch("ini-empty");
-        let path = dir.join("goz-gui.ini");
-        let good = "[goz-gui]\r\ntheme=2\r\nmy_own_key=keep me\r\n";
+        let path = dir.join("goz-win7-gui.ini");
+        let good = "[goz-win7-gui]\r\ntheme=2\r\nmy_own_key=keep me\r\n";
         fs::write(file::backup_path(&path), good).expect("backup");
         fs::write(&path, "").expect("cut to nothing by a sync tool");
         // Read at startup: the backup, put back.

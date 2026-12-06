@@ -208,7 +208,7 @@ pub fn start(hwnd: HWND, msg: u32, job: Job) -> Running {
     let (t_stop, t_done, t_total) = (stop.clone(), Arc::clone(&done), Arc::clone(&total));
     let hwnd = hwnd as usize;
     let thread = std::thread::Builder::new()
-        .name("goz-export".into())
+        .name("goz-win7-export".into())
         .spawn(move || {
             // The Type column asks the shell for type names, which wants COM
             // on the thread (this new thread's, for its life).
@@ -301,8 +301,8 @@ fn run(
         }
         (None, Streamed::Stopped) => Ended::Stopped,
         (None, Streamed::Failed(f)) => Ended::Failed(match f {
-            Failure::NotRunning => crate::text::tr("gozd is not running").into(),
-            Failure::Untrusted => crate::text::tr("gozd could not be verified").into(),
+            Failure::NotRunning => crate::text::tr("goz-win7d is not running").into(),
+            Failure::Untrusted => crate::text::tr("goz-win7d could not be verified").into(),
             Failure::Refused(m) | Failure::Other(m) => m,
         }),
     };

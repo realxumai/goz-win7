@@ -154,7 +154,7 @@ impl Matcher {
             Some(e) => {
                 if let Some(what) = unsupported(e) {
                     return Err(format!(
-                        "{what} need gozd's index: an open file list has no folder tree to \
+                        "{what} need goz-win7d's index: an open file list has no folder tree to \
                          answer them"
                     ));
                 }
@@ -601,7 +601,7 @@ mod tests {
         assert_eq!(
             hits("CAFÉ", false, &ROWS),
             [ROWS[4].0],
-            "folded as goz folds"
+            "folded as goz-win7 folds"
         );
         // W9: `C:` alone is the drive, as in Everything (the new parser).
         assert_eq!(
@@ -629,7 +629,7 @@ mod tests {
         assert_eq!(
             hits("*.txt !café", false, &ROWS),
             [ROWS[1].0],
-            "NOT, folded as goz folds"
+            "NOT, folded as goz-win7 folds"
         );
         assert_eq!(hits("<queen | report> !pdf", false, &ROWS), [ROWS[0].0]);
         assert_eq!(

@@ -640,7 +640,7 @@ mod tests {
             DT_CALCRECT, DT_NOPREFIX, DT_PATH_ELLIPSIS, DT_SINGLELINE,
         };
         let dc = MemDc::compatible(core::ptr::null_mut());
-        let path: Vec<u16> = r"C:\Users\someone\Documents\Projects\goz\src\window.rs"
+        let path: Vec<u16> = r"C:\Users\someone\Documents\Projects\goz-win7\src\window.rs"
             .encode_utf16()
             .collect();
         let (all, size) = text_fit(dc.hdc(), &path, i32::MAX);

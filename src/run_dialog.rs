@@ -611,7 +611,7 @@ impl Dlg<'_> {
             warn(
                 dlg,
                 &crate::text::fmt(
-                    "{} is goz-gui's own file. Export the run history to another file or folder.",
+                    "{} is goz-win7-gui's own file. Export the run history to another file or folder.",
                     &[&path.display()],
                 ),
             );

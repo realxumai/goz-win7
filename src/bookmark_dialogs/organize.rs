@@ -797,7 +797,7 @@ impl Organize<'_> {
             warn(
                 dlg,
                 &crate::text::fmt(
-                    "{} is goz-gui's own file. Export the bookmarks to another file or folder.",
+                    "{} is goz-win7-gui's own file. Export the bookmarks to another file or folder.",
                     &[&path.display()],
                 ),
             );

@@ -192,7 +192,7 @@ impl App {
         if changed.iter().any(|(k, _)| !live.contains(k)) {
             problems.push(
                 crate::text::tr(
-                    "Some of the settings changed take effect when goz-gui starts again",
+                    "Some of the settings changed take effect when goz-win7-gui starts again",
                 )
                 .into(),
             );

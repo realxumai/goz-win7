@@ -74,7 +74,7 @@ impl Page for History {
         })
         .text(
             "Turning a history on or off, and how long it keeps, take effect the \
-             next time goz-gui starts.",
+             next time goz-win7-gui starts.",
             2,
         );
     }

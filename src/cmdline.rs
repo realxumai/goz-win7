@@ -350,7 +350,7 @@ pub fn parse(args: &[String]) -> Result<Launch, String> {
             }
             "url" | "uri" => {
                 if i >= args.len() {
-                    return Err(crate::text::fmt("{} needs a goz: link", &[&arg]));
+                    return Err(crate::text::fmt("{} needs a goz-win7: link", &[&arg]));
                 }
                 let link = args[i..].join(" ");
                 i = args.len();
@@ -375,7 +375,7 @@ pub fn parse(args: &[String]) -> Result<Launch, String> {
 /// error), and where the switches are described.
 pub fn start_error(why: &str) -> String {
     crate::text::fmt(
-        "{}\n\nSee Help > Search Syntax and the README for goz-gui's switches.",
+        "{}\n\nSee Help > Search Syntax and the README for goz-win7-gui's switches.",
         &[&why],
     )
 }
@@ -579,14 +579,14 @@ mod tests {
             p(&["-wait-pid", "me"]).unwrap_err(),
             "-wait-pid needs a process id, not me"
         );
-        assert_eq!(p(&["-url"]).unwrap_err(), "-url needs a goz: link");
+        assert_eq!(p(&["-url"]).unwrap_err(), "-url needs a goz-win7: link");
     }
 
     #[test]
     fn a_start_says_where_the_switches_are_described() {
         assert_eq!(
             start_error("unknown switch: -bogus"),
-            "unknown switch: -bogus\n\nSee Help > Search Syntax and the README for goz-gui's switches."
+            "unknown switch: -bogus\n\nSee Help > Search Syntax and the README for goz-win7-gui's switches."
         );
     }
 
@@ -620,7 +620,7 @@ mod tests {
 
     #[test]
     fn a_goz_link_sets_the_search_and_its_options() {
-        let l = p(&["-url", "goz:*.mp3%20live?case&filter=Audio&sort=size"]).unwrap();
+        let l = p(&["-url", "goz-win7:*.mp3%20live?case&filter=Audio&sort=size"]).unwrap();
         assert_eq!(l.search.as_deref(), Some("*.mp3 live"));
         assert_eq!(l.match_case, Some(true));
         assert_eq!(l.filter, Some(Filter::Audio));
@@ -628,11 +628,15 @@ mod tests {
         assert!(l.changes_search());
         // Whatever follows is the link's, never a switch: a link broken up
         // at its quotes and spaces is searched for as it was.
-        let l = p(&["-url", "goz:a", "-exit", "b"]).unwrap();
+        let l = p(&["-url", "goz-win7:a", "-exit", "b"]).unwrap();
         assert!(!l.exit);
         assert_eq!(l.search.as_deref(), Some("a -exit b"));
-        assert_eq!(p(&["-url"]).unwrap_err(), "-url needs a goz: link");
-        assert!(p(&["-url", "goz:x?regex"]).unwrap_err().contains("regex"));
+        assert_eq!(p(&["-url"]).unwrap_err(), "-url needs a goz-win7: link");
+        assert!(
+            p(&["-url", "goz-win7:x?regex"])
+                .unwrap_err()
+                .contains("regex")
+        );
         // Switches before it still count.
         let l = p(&["-new-window", "/URI", "es:x"]).unwrap();
         assert_eq!((l.new_window, l.search.as_deref()), (Some(true), Some("x")));

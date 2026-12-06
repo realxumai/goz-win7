@@ -470,7 +470,7 @@ impl Page for Advanced {
                 control: VALUE,
                 message: match why {
                     Why::ReadsAs(reads) => crate::text::fmt(
-                        "{} does not take that value (goz-gui reads it as {}).",
+                        "{} does not take that value (goz-win7-gui reads it as {}).",
                         &[
                             &key,
                             &if reads.is_empty() {
@@ -481,7 +481,7 @@ impl Page for Advanced {
                         ],
                     ),
                     Why::Unreadable(e) => crate::text::fmt(
-                        "{} does not take that value: goz-gui cannot read it ({}).",
+                        "{} does not take that value: goz-win7-gui cannot read it ({}).",
                         &[&key, &e],
                     ),
                 },

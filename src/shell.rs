@@ -837,7 +837,7 @@ mod tests {
     fn drag_data_of_scratch_files() {
         // COM for this test thread, while the test runs.
         let _com = Apartment::sta();
-        let dir = crate::store::file::tests::fresh_dir("goz-gui-drag", "");
+        let dir = crate::store::file::tests::fresh_dir("goz-win7-gui-drag", "");
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("sub")).unwrap();
         let files = [
@@ -870,7 +870,7 @@ mod tests {
     #[test]
     fn shortcuts_resolve_to_their_targets() {
         assert!(ole_ready());
-        let dir = crate::store::file::tests::fresh_dir("goz-gui-lnk", "");
+        let dir = crate::store::file::tests::fresh_dir("goz-win7-gui-lnk", "");
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let target = dir.join("target folder");

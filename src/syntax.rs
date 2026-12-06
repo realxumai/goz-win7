@@ -28,7 +28,7 @@ use crate::win::gdi::{self, Paint};
 use crate::win::{self, Msg, edit, subclass, sys};
 use crate::window::app_icon;
 
-const CLASS: &str = "goz-gui-syntax";
+const CLASS: &str = "goz-win7-gui-syntax";
 const ID_TEXT: usize = 1;
 
 /// The text box's subclass (Esc, Ctrl+A).
@@ -52,17 +52,17 @@ const OLDER_GOZD: &[(&str, &[&str])] = &[
     (
         "|  !  < >",
         &[
-            "This gozd refuses OR, NOT, groups, modifiers",
+            "This goz-win7d refuses OR, NOT, groups, modifiers",
             "and the newer functions in a search of its",
             "index; quote | ! < > to search for them as",
             "text, as in \"a|b\". An open file list reads",
-            "them all; a newer gozd (goz 0.7) does too",
+            "them all; a newer goz-win7d (goz-win7 0.7) does too",
         ],
     ),
     (
         "content:",
         &[
-            "With this gozd, only content terms joined",
+            "With this goz-win7d, only content terms joined",
             "to the search with spaces (AND)",
         ],
     ),
@@ -82,8 +82,8 @@ const IN_GOZ_GUI: &[(&str, &[&str])] = &[
     (
         "content:abc",
         &[
-            "Read by goz-gui under your account, not by",
-            "gozd; up to 3 content terms in any place of",
+            "Read by goz-win7-gui under your account, not by",
+            "goz-win7d; up to 3 content terms in any place of",
             "the search (in an OR, after !), Esc stops it",
         ],
     ),
@@ -112,7 +112,7 @@ const IN_GOZ_GUI: &[(&str, &[&str])] = &[
         &[
             "Items of those whole names, or full paths",
             "with a \\ (* and ? too). In an open file",
-            "list; from gozd's index with a gozd that",
+            "list; from goz-win7d's index with a goz-win7d that",
             "reads OR",
         ],
     ),
@@ -193,7 +193,7 @@ const IN_GOZ_GUI: &[(&str, &[&str])] = &[
         "filelist-filename:l.efu",
         &[
             "Rows of an open file list of that name",
-            "(nothing of gozd's index is in one)",
+            "(nothing of goz-win7d's index is in one)",
         ],
     ),
 ];
@@ -216,16 +216,16 @@ pub fn text_for(boolean: bool) -> String {
     let mut out = String::from(
         "Search syntax\n\
          \n\
-         goz-gui searches as you type. Separate words with spaces to find\n\
+         goz-win7-gui searches as you type. Separate words with spaces to find\n\
          names that contain all of them, in any order.\n\
          \n",
     );
     out.push_str(terms);
     let mut tables = Vec::new();
     if !boolean {
-        tables.push(("This gozd", OLDER_GOZD));
+        tables.push(("This goz-win7d", OLDER_GOZD));
     }
-    tables.push(("In goz-gui", IN_GOZ_GUI));
+    tables.push(("In goz-win7-gui", IN_GOZ_GUI));
     for (title, rows) in tables {
         out.push('\n');
         out.push_str(title);
@@ -265,7 +265,7 @@ fn text_column(table: &str) -> usize {
 
 const ZH_HEAD: &str = "搜索语法\n\
      \n\
-     goz-gui 会在你输入时搜索。用空格分隔词语，以查找名称中包含\n\
+     goz-win7-gui 会在你输入时搜索。用空格分隔词语，以查找名称中包含\n\
      所有这些词（顺序不限）的项目。\n\
      \n";
 
@@ -317,7 +317,7 @@ const ZH_SEARCH_TEXT: &[(&str, &str)] = &[
     ),
     (
         "dc:2020, da:today, rc:today",
-        "创建、访问或最近更改的时间，读取方式与 dm: 相同；除非 goz --config 对其建立索引，否则从磁盘读取；rc: 需要 index_recent_changes，与 Everything 相同",
+        "创建、访问或最近更改的时间，读取方式与 dm: 相同；除非 goz-win7 --config 对其建立索引，否则从磁盘读取；rc: 需要 index_recent_changes，与 Everything 相同",
     ),
     (
         "attrib:rh, attrib:0x200",
@@ -381,18 +381,18 @@ const ZH_SEARCH_TEXT: &[(&str, &str)] = &[
     ("matchpath:", "将所有搜索文本与完整路径匹配，如同 -p"),
     (
         "content:TEXT",
-        "内容包含 TEXT 的文件，由 goz 在你的账户下读取，方式与 Everything 相同：纯文本按其字节顺序标记读取为 UTF-16、UTF-8 或 ANSI；其他文件按字节读取。修饰符会生效；* ? ; 作为文本。utf8content:、utf16content:、utf16becontent:、ansicontent: 读取指定编码。每个候选文件都会被读取，因此请添加其他词项。一次搜索最多 3 个；进度显示在 stderr；Ctrl+C 停止",
+        "内容包含 TEXT 的文件，由 goz-win7 在你的账户下读取，方式与 Everything 相同：纯文本按其字节顺序标记读取为 UTF-16、UTF-8 或 ANSI；其他文件按字节读取。修饰符会生效；* ? ; 作为文本。utf8content:、utf16content:、utf16becontent:、ansicontent: 读取指定编码。每个候选文件都会被读取，因此请添加其他词项。一次搜索最多 3 个；进度显示在 stderr；Ctrl+C 停止",
     ),
 ];
 
 const ZH_OLDER_GOZD: &[(&str, &str)] = &[
     (
         "|  !  < >",
-        "此 gozd 在搜索其索引时会拒绝 OR、NOT、分组、修饰符和较新的函数；要按文本搜索这些符号，请给 | ! < > 加引号，如 \"a|b\"。打开的文件列表可以全部读取；较新的 gozd（goz 0.7）也可以",
+        "此 goz-win7d 在搜索其索引时会拒绝 OR、NOT、分组、修饰符和较新的函数；要按文本搜索这些符号，请给 | ! < > 加引号，如 \"a|b\"。打开的文件列表可以全部读取；较新的 goz-win7d（goz-win7 0.7）也可以",
     ),
     (
         "content:",
-        "使用此 gozd 时，只能以空格（AND）连接到搜索的内容词项",
+        "使用此 goz-win7d 时，只能以空格（AND）连接到搜索的内容词项",
     ),
 ];
 
@@ -403,7 +403,7 @@ const ZH_IN_GOZ_GUI: &[(&str, &str)] = &[
     ),
     (
         "content:abc",
-        "由 goz-gui 在你的账户下读取，而不是 gozd；搜索中任意位置最多 3 个内容词项（OR 中、! 之后也可以），按 Esc 停止",
+        "由 goz-win7-gui 在你的账户下读取，而不是 goz-win7d；搜索中任意位置最多 3 个内容词项（OR 中、! 之后也可以），按 Esc 停止",
     ),
     ("搜索 > 匹配大小写", "匹配大小写，如同 case:"),
     ("搜索 > 匹配路径", "匹配完整路径，如同 matchpath:"),
@@ -417,7 +417,7 @@ const ZH_IN_GOZ_GUI: &[(&str, &str)] = &[
     ),
     (
         "filelist:a.txt;b.txt",
-        "这些完整名称或完整路径的条目（带 \\ 时也可用 * 和 ?）。在打开的文件列表中可用；从 gozd 的索引中使用需要 gozd 支持 OR",
+        "这些完整名称或完整路径的条目（带 \\ 时也可用 * 和 ?）。在打开的文件列表中可用；从 goz-win7d 的索引中使用需要 goz-win7d 支持 OR",
     ),
     (
         "filelist0:",
@@ -458,7 +458,7 @@ const ZH_IN_GOZ_GUI: &[(&str, &str)] = &[
     ),
     (
         "filelist-filename:l.efu",
-        "具有该名称的打开文件列表中的行（其中不含 gozd 索引的任何内容）",
+        "具有该名称的打开文件列表中的行（其中不含 goz-win7d 索引的任何内容）",
     ),
 ];
 
@@ -473,9 +473,9 @@ fn zh_text(boolean: bool) -> String {
     }
     let mut tables: Vec<(&str, &[(&str, &str)])> = Vec::new();
     if !boolean {
-        tables.push(("此 gozd", ZH_OLDER_GOZD));
+        tables.push(("此 goz-win7d", ZH_OLDER_GOZD));
     }
-    tables.push(("在 goz-gui 中", ZH_IN_GOZ_GUI));
+    tables.push(("在 goz-win7-gui 中", ZH_IN_GOZ_GUI));
     for (title, rows) in tables {
         out.push('\n');
         out.push_str(title);
@@ -668,7 +668,7 @@ pub fn show(owner: HWND, dark: bool) {
         &Create {
             ex_style: 0,
             class: CLASS,
-            title: crate::text::tr("Search Syntax - goz"),
+            title: crate::text::tr("Search Syntax - goz-win7"),
             style: WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
             rect: (x, y, w, h),
             parent: owner,
@@ -768,7 +768,7 @@ pub fn relanguage() {
     if box_.is_null() {
         return;
     }
-    win::set_text(hwnd, crate::text::tr("Search Syntax - goz"));
+    win::set_text(hwnd, crate::text::tr("Search Syntax - goz-win7"));
     win::set_text(box_, &text().replace('\n', "\r\n"));
     // The face follows the language (a monospaced Chinese face).
     apply_fonts(hwnd);
@@ -905,7 +905,7 @@ mod tests {
     #[test]
     fn the_terms_are_gozs() {
         let full = help(HelpScreen::Full);
-        let terms = section(&full, "Search text").expect("goz's help has the section");
+        let terms = section(&full, "Search text").expect("goz-win7's help has the section");
         assert!(terms.starts_with("Search text\n"));
         assert!(terms.ends_with('\n') && !terms.ends_with("\n\n"));
         for term in [
@@ -939,9 +939,9 @@ mod tests {
             assert!(text.contains("File > Open File List..."));
         }
         let old = text_for(false);
-        assert!(old.contains("This gozd refuses OR, NOT, groups"));
+        assert!(old.contains("This goz-win7d refuses OR, NOT, groups"));
         let new = text_for(true);
-        assert!(!new.contains("This gozd"));
+        assert!(!new.contains("This goz-win7d"));
     }
 
     #[test]
@@ -957,8 +957,8 @@ mod tests {
                 "{boolean}: a line is too wide"
             );
         }
-        assert!(zh_text(false).contains("此 gozd"));
-        assert!(!zh_text(true).contains("此 gozd"));
+        assert!(zh_text(false).contains("此 goz-win7d"));
+        assert!(!zh_text(true).contains("此 goz-win7d"));
     }
 
     #[test]

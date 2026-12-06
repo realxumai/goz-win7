@@ -259,7 +259,7 @@ impl Reader {
             });
             let thread = Arc::clone(&shared);
             std::thread::Builder::new()
-                .name("goz-props".into())
+                .name("goz-win7-props".into())
                 .spawn(move || run(&thread))
                 .expect("spawn properties thread");
             shared
@@ -454,7 +454,9 @@ mod tests {
         let d = read_disk(&path).expect("the test's own exe");
         assert_eq!(d.attrib & 0x10, 0, "a file");
         assert!(d.ctime > 0 && d.atime > 0);
-        let gone: Vec<u16> = "C:\\goz-gui-w9-no-such-file\\x".encode_utf16().collect();
+        let gone: Vec<u16> = "C:\\goz-win7-gui-w9-no-such-file\\x"
+            .encode_utf16()
+            .collect();
         assert_eq!(read_disk(&gone), None);
     }
 

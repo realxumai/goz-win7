@@ -58,5 +58,5 @@ jobs:
         working-directory: goz-gui
         run: >
           cargo run --quiet --manifest-path tools/win7-import-gate/Cargo.toml --
-          target/x86_64-win7-windows-msvc/release/goz-gui.exe
+          target/x86_64-win7-windows-msvc/release/goz-win7-gui.exe
           --check tools/win7-import-gate/win7-forbidden-imports.txt

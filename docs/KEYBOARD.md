@@ -1,12 +1,12 @@
 # Keyboard shortcuts
 
-goz-gui's default keys, most of them Everything's. Back to the [README](../README.md); every feature in detail is in the [feature reference](FEATURES.md).
+goz-win7-gui's default keys, most of them Everything's. Back to the [README](../README.md); every feature in detail is in the [feature reference](FEATURES.md).
 
 ## Main window
 
 | Key | Action |
 | --- | --- |
-| Type | Search (goz query syntax: `*.pdf`, `C:\Users\ report`, `ext:jpg dm:lastweek`, `size:>1mb`…) |
+| Type | Search (goz-win7 query syntax: `*.pdf`, `C:\Users\ report`, `ext:jpg dm:lastweek`, `size:>1mb`…) |
 | Enter (search box) | Select the result opened most often (the top one when none of them was opened before); Enter again opens the selection |
 | Up / Down / PgUp / PgDn (search box) | Move through the results while typing (Shift extends the selection, Ctrl moves the focus only) |
 | Tab / Shift+Tab | Move between the search box and the results (and the panes that are tab stops) |
@@ -29,7 +29,7 @@ goz-gui's default keys, most of them Everything's. Back to the [README](../READM
 | Delete / Shift+Delete | Delete the selection to the Recycle Bin / for good (Windows asks first) |
 | F2, or a slow second click on a name | Rename in place (Enter or a click elsewhere keeps it, Esc cancels; the slow click not with one-click opening); with several rows selected, Advanced Rename |
 | Shift+F2 | Advanced Rename (the results) |
-| Ctrl+Z or Alt+Backspace / Ctrl+Y (the results) | Undo / Redo the last file operation goz-gui did |
+| Ctrl+Z or Alt+Backspace / Ctrl+Y (the results) | Undo / Redo the last file operation goz-win7-gui did |
 | Ctrl+Shift+Z | Undo History |
 | Ctrl+Shift+C | Copy full path |
 | Ctrl+A | Select all |
@@ -52,7 +52,7 @@ goz-gui's default keys, most of them Everything's. Back to the [README](../READM
 | Right-click a result, Shift+F10, Apps key | The row menu; with Shift held, Explorer's extended verbs too |
 | F5 | Refresh |
 | Ctrl+Backspace / Ctrl+Delete | Delete the previous / next word in the search box |
-| F1 / Ctrl+F1 | goz help / about goz-gui |
+| F1 / Ctrl+F1 | goz-win7 help / about goz-win7-gui |
 | Ctrl+Shift+Q | Exit |
 
 These are the defaults: Options → Keyboard gives any command other keys or none (see [Customization](FEATURES.md#customization-fonts-colours-keys-scale)), and the menus show the keys in force.

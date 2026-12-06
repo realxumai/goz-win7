@@ -110,7 +110,10 @@ impl Page for Ui {
             .check(SINGLE_CLICK, "Single click &tray")
             .check(NEW_FROM_TRAY, "Create a new &window from the system tray")
             .check(MINIMIZE, "&Minimize to tray")
-            .check(NEW_ON_START, "Create a &new window when running goz-gui")
+            .check(
+                NEW_ON_START,
+                "Create a &new window when running goz-win7-gui",
+            )
             .skip(4)
             .combo("Double &Ctrl:", DOUBLE_CTRL, 60, 90);
     }
