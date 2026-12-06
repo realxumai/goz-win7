@@ -175,6 +175,8 @@ pub const RUN_HISTORY: u16 = 1703;
 pub const OPTIONS: u16 = 1704;
 /// The tray menu's Show Window.
 pub const TRAY_SHOW: u16 = 1705;
+/// Tools > Install goz-win7 Service (UAC).
+pub const SERVICE_INSTALL: u16 = 1706;
 
 // Help.
 pub const HELP: u16 = 1800;
@@ -369,6 +371,7 @@ pub fn menu_bar(run_history: bool) -> Bar {
         append(tools, &Sep);
     }
     for item in [
+        Cmd(SERVICE_INSTALL, "I&nstall goz-win7 Service"),
         Cmd(SERVICE_START, "&Start goz-win7 Service"),
         Cmd(SERVICE_STOP, "S&top goz-win7 Service"),
         Cmd(SERVICE_RESTART, "&Restart goz-win7 Service"),
@@ -663,6 +666,9 @@ pub struct State {
     pub view: u16,
     pub can_go_back: bool,
     pub can_go_forward: bool,
+    /// Whether the SCM has the goz-win7 service, when it could be read:
+    /// Tools' Install follows it.
+    pub service_installed: Option<bool>,
     /// What the SCM says about the goz service, when it could be read:
     /// Tools' Start, Stop and Restart follow it.
     pub service_running: Option<bool>,
@@ -719,7 +725,9 @@ pub fn update(menu: HMENU, s: &State) {
     enable(menu, NAV_BACK, s.can_go_back);
     enable(menu, NAV_FORWARD, s.can_go_forward);
     if let Some(running) = s.service_running {
-        enable(menu, SERVICE_START, !running);
+        let installed = s.service_installed.unwrap_or(true);
+        enable(menu, SERVICE_INSTALL, !installed || !running);
+        enable(menu, SERVICE_START, installed && !running);
         enable(menu, SERVICE_STOP, running);
         enable(menu, SERVICE_RESTART, running);
     }

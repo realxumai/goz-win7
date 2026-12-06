@@ -47,15 +47,17 @@ starts with its own `%APPDATA%\goz-win7-gui` folder.
    `THIRD_PARTY_LICENSES.txt`.
 2. Run `goz-win7-gui.exe`. Without the service it shows *"goz-win7 service is not
    installed"* — search needs the indexer.
-3. Install the service from an elevated command prompt:
+3. Install the service. In the GUI, choose **Tools → Install goz-win7
+   Service** and approve the UAC prompt; it runs the bundled
+   `goz-win7d.exe install` elevated. Or do that yourself from an elevated
+   command prompt:
 
    ```
    goz-win7d.exe install
    ```
 
-   (Or use *Options → Index / Service* in the GUI, which asks for elevation
-   via UAC.) `install` is idempotent: it (re)registers the auto-start
-   service, points it at *this* `goz-win7d.exe`, and starts it. It prints
+   `install` is idempotent: it (re)registers the auto-start service, points
+   it at *this* `goz-win7d.exe`, and starts it. It prints
    `goz-win7 service installed and started.`
 
 4. `goz-win7d.exe status` reports `Running` / `Stopped` / `NotInstalled`.

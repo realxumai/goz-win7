@@ -61,7 +61,7 @@ Type a few letters and every matching file and folder appears as you type, in a 
 ## Requirements
 
 - **Windows 7 SP1, 64-bit**, with KB2670838 (Platform Update). See [docs/WIN7.md](docs/WIN7.md) for the exact requirements, install, service commands and known differences.
-- **goz-win7d**, the bundled search service, installed and running. The portable zip contains all three programs; run `goz-win7d.exe install` in an elevated terminal: it registers the auto-start Windows service and starts it. The GUI can also install it from Options → Index / Service (UAC prompt).
+- **goz-win7d**, the bundled search service, installed and running. The portable zip contains all three programs; run `goz-win7d.exe install` in an elevated terminal, or choose **Tools → Install goz-win7 Service** in the GUI and approve the UAC prompt. It registers the auto-start Windows service and starts it.
 
 The bundled engine is goz v0.7.0: change notifications, folder sizes, sorting by Date Created, Date Accessed, Attributes and Date Recently Changed, Options → Indexes, and Everything 1.5's OR, NOT and groups. goz-win7-gui asks goz-win7d what it supports, so an older daemon still works for everything else.
 
@@ -71,7 +71,7 @@ Download the portable zip (`goz-win7-vX.Y.Z-win7-x64.zip`) from this repository'
 
 1. Unzip it anywhere. It contains `goz-win7-gui.exe`, `goz-win7.exe`, `goz-win7d.exe`, `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.txt`, `README.md` and `WIN7.md`.
 2. Run `goz-win7-gui.exe`. Without the service it shows *"goz-win7 service is not installed"*.
-3. In an elevated command prompt, run `goz-win7d.exe install` (idempotent; refreshes the service path on upgrade). `goz-win7d.exe status` reports `Running` / `Stopped` / `NotInstalled`.
+3. Install the service: choose **Tools → Install goz-win7 Service** in the GUI (Windows asks for elevation), or run `goz-win7d.exe install` from an elevated command prompt. It is idempotent; on upgrade it refreshes the service path. `goz-win7d.exe status` reports `Running` / `Stopped` / `NotInstalled`.
 
 Settings go to `%APPDATA%\goz-win7-gui`; to keep them next to the exe instead, put a `goz-win7-gui.ini` containing `app_data=0` beside it. `SHA256SUMS.txt` lists the archive checksum; compare it with `Get-FileHash <file>` in PowerShell.
 

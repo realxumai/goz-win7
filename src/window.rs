@@ -133,7 +133,10 @@ mod w9b;
 
 pub const WM_REPLY: u32 = WM_APP + 1;
 pub const WM_ICON: u32 = WM_APP + 2;
-/// A Tools > goz Service command finished; wParam is 1 if it ran.
+/// A Tools > goz-win7 Service command finished; wParam is 1 if a
+/// start/stop/restart ran, 4 if an install succeeded, 0 if the UAC prompt
+/// was refused, 2/5 for an install that failed (exit code / start error in
+/// the parcel), and 3 for an install that did not finish in time.
 pub const WM_SERVICE: u32 = WM_APP + 3;
 /// The store thread could not write a file (wParam `prefs::STORE_FAILED`:
 /// it is tried again), or wrote it with something to say
@@ -1816,10 +1819,51 @@ impl App {
                 0
             }
             WM_SERVICE => {
-                if w != 0 {
-                    // gozd stopped or (re)started: search again, which
-                    // reconnects, or retries until it is up.
-                    self.start_search(true);
+                match w {
+                    1 => {
+                        // gozd stopped or (re)started: search again, which
+                        // reconnects, or retries until it is up.
+                        self.start_search(true);
+                    }
+                    4 => {
+                        self.show_note(
+                            crate::text::tr("goz-win7 service installed and started.").into(),
+                        );
+                        self.start_search(true);
+                    }
+                    2 => {
+                        let code = parcel::take::<u32>(m).unwrap_or(0);
+                        msgbox::show(
+                            self.hwnd,
+                            &crate::text::fmt(
+                                "goz-win7d.exe install failed (exit code {}).",
+                                &[&code],
+                            ),
+                            "goz-win7",
+                            MB_OK | MB_ICONERROR,
+                        );
+                    }
+                    3 => {
+                        msgbox::show(
+                            self.hwnd,
+                            crate::text::tr("goz-win7d.exe install did not finish."),
+                            "goz-win7",
+                            MB_OK | MB_ICONERROR,
+                        );
+                    }
+                    5 => {
+                        let code = parcel::take::<u32>(m).unwrap_or(0);
+                        msgbox::show(
+                            self.hwnd,
+                            &crate::text::fmt(
+                                "goz-win7d.exe install could not be started (error {}).",
+                                &[&code],
+                            ),
+                            "goz-win7",
+                            MB_OK | MB_ICONERROR,
+                        );
+                    }
+                    _ => {}
                 }
                 0
             }

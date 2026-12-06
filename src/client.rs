@@ -1380,7 +1380,13 @@ pub fn not_running_text() -> String {
     use goz_winfs::ServiceState;
     let text = match goz_winfs::service_state(goz_core::proto::SERVICE_NAME) {
         Ok(ServiceState::NotInstalled) => {
-            "The goz-win7 service is not installed. Run goz-win7d.exe install from an elevated terminal."
+            return crate::text::fmt(
+                "The goz-win7 service is not installed. Choose {}.",
+                &[&crate::text::menu_path(&[
+                    "&Tools",
+                    "I&nstall goz-win7 Service",
+                ])],
+            );
         }
         Ok(ServiceState::Disabled) => "The goz-win7 service is disabled.",
         Ok(ServiceState::Stopped) => {

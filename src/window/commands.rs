@@ -278,6 +278,7 @@ impl App {
             menu::BOOKMARK_ADD => self.add_bookmark(),
             menu::BOOKMARK_FIND => self.find_bookmark(),
             menu::BOOKMARK_ORGANIZE => self.organize_bookmarks(),
+            menu::SERVICE_INSTALL => actions::service(self.hwnd, Service::Install, WM_SERVICE),
             menu::SERVICE_START => actions::service(self.hwnd, Service::Start, WM_SERVICE),
             menu::SERVICE_STOP => actions::service(self.hwnd, Service::Stop, WM_SERVICE),
             menu::SERVICE_RESTART => actions::service(self.hwnd, Service::Restart, WM_SERVICE),
@@ -374,6 +375,12 @@ impl App {
 
     fn menu_state(&self, can_copy: bool, can_paste: bool) -> menu::State {
         let o = self.opts.get();
+        let service = goz_winfs::service_state(goz_core::proto::SERVICE_NAME).ok();
+        let (service_installed, service_running) = match service {
+            Some(goz_winfs::ServiceState::NotInstalled) => (Some(false), Some(false)),
+            Some(state) => (Some(true), Some(state == goz_winfs::ServiceState::Running)),
+            None => (None, None),
+        };
         menu::State {
             can_copy,
             can_paste,
@@ -398,9 +405,8 @@ impl App {
             view: view_id(self.view()),
             can_go_back: self.can_go_back(),
             can_go_forward: self.can_go_forward(),
-            service_running: goz_winfs::service_state(goz_core::proto::SERVICE_NAME)
-                .ok()
-                .map(|s| s == goz_winfs::ServiceState::Running),
+            service_installed,
+            service_running,
         }
     }
 

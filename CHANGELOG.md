@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Tools → Install goz-win7 Service**: installs or repairs the bundled `goz-win7d.exe` service from the GUI, asking Windows for elevation (UAC) and reporting a failed install. When the service is missing, the not-installed message points to it; Start is disabled until it is installed.
 - `NOTICE` (upstream attribution and modification statement) and `THIRD_PARTY_LICENSES.txt` (all statically linked crates), both included in the portable zip.
 
 ## [0.2.0] - 2026-11-30

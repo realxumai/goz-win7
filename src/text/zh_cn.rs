@@ -386,6 +386,7 @@ pub const ENTRIES: &[(&str, &str)] = &[
     // Tools.
     ("&Options...", "选项(&O)..."),
     ("Run &History...", "运行历史(&H)..."),
+    ("I&nstall goz-win7 Service", "安装 goz-win7 服务(&N)"),
     ("&Start goz-win7 Service", "启动 goz-win7 服务(&S)"),
     ("S&top goz-win7 Service", "停止 goz-win7 服务(&T)"),
     ("&Restart goz-win7 Service", "重启 goz-win7 服务(&R)"),
@@ -1732,8 +1733,28 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("(none)", "（无）"),
     // gozd, the service and the connection to it.
     (
-        "The goz-win7 service is not installed. Run goz-win7d.exe install from an elevated terminal.",
-        "goz-win7 服务未安装。请在提升权限的终端中运行 goz-win7d.exe install。",
+        "The goz-win7 service is not installed. Choose {}.",
+        "goz-win7 服务未安装。请选择 {}。",
+    ),
+    (
+        "goz-win7d.exe was not found beside goz-win7-gui.exe or on the PATH.",
+        "在 goz-win7-gui.exe 旁或 PATH 中未找到 goz-win7d.exe。",
+    ),
+    (
+        "goz-win7d.exe install failed (exit code {}).",
+        "goz-win7d.exe install 失败（退出码 {}）。",
+    ),
+    (
+        "goz-win7d.exe install did not finish.",
+        "goz-win7d.exe install 未完成。",
+    ),
+    (
+        "goz-win7d.exe install could not be started (error {}).",
+        "无法启动 goz-win7d.exe install（错误 {}）。",
+    ),
+    (
+        "goz-win7 service installed and started.",
+        "goz-win7 服务已安装并启动。",
     ),
     ("The goz-win7 service is disabled.", "goz-win7 服务已禁用。"),
     (

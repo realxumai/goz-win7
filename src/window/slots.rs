@@ -331,6 +331,7 @@ mod tests {
             menu::CLOSE_PANE,
             menu::NEXT_FRAME,
             menu::PREV_FRAME,
+            menu::SERVICE_INSTALL,
             menu::SERVICE_START,
             menu::SERVICE_STOP,
             menu::SERVICE_RESTART,

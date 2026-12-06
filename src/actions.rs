@@ -12,8 +12,12 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
-use windows_sys::Win32::Foundation::HWND;
-use windows_sys::Win32::UI::WindowsAndMessaging::{SW_HIDE, SW_SHOWNORMAL, WM_APP};
+use std::path::{Path, PathBuf};
+
+use windows_sys::Win32::Foundation::{ERROR_CANCELLED, HWND};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    MB_ICONERROR, MB_OK, SW_HIDE, SW_SHOWNORMAL, WM_APP,
+};
 
 use crate::store::location::dry_run_instead;
 use crate::win;
@@ -395,9 +399,19 @@ pub enum Service {
     Start,
     Stop,
     Restart,
+    Install,
 }
 
 impl Service {
+    fn verb(self) -> &'static str {
+        match self {
+            Service::Start => "service-start",
+            Service::Stop => "service-stop",
+            Service::Restart => "service-restart",
+            Service::Install => "service-install",
+        }
+    }
+
     /// The program and arguments that do it, given the system folder. `net
     /// stop` waits for the service to stop, so the start that follows it
     /// finds it stopped; `/y` answers its question about dependent services
@@ -413,8 +427,26 @@ impl Service {
                     r#"/d /s /c ""{system}\net.exe" stop {name} /y & "{system}\net.exe" start {name}""#
                 ),
             ),
+            Service::Install => unreachable!("install runs goz-win7d.exe, not sc.exe"),
         }
     }
+}
+
+/// goz-win7d.exe beside this GUI, else the first one on the PATH.
+fn daemon_exe() -> Option<PathBuf> {
+    let gui = std::env::current_exe().ok()?;
+    beside(&gui).or_else(|| {
+        let path = std::env::var_os("PATH")?;
+        std::env::split_paths(&path)
+            .map(|dir| dir.join("goz-win7d.exe"))
+            .find(|candidate| candidate.is_file())
+    })
+}
+
+/// goz-win7d.exe in `gui`'s folder, if it is there.
+fn beside(gui: &Path) -> Option<PathBuf> {
+    let daemon = gui.parent()?.join("goz-win7d.exe");
+    daemon.is_file().then_some(daemon)
 }
 
 /// The system folder, such as `C:\Windows\system32`.
@@ -422,19 +454,33 @@ fn system_dir() -> String {
     win::sys::system_dir().unwrap_or_else(|| r"C:\Windows\System32".into())
 }
 
-/// Starts, stops or restarts the goz service, elevated (Windows asks the
-/// user first), off the UI thread. When the command has finished, `hwnd`
-/// gets `msg` with wParam 1, or 0 if it never ran (the user said no).
+/// Starts, stops or restarts the goz service, or installs it from
+/// goz-win7d.exe beside this GUI: elevated (Windows asks the user first),
+/// off the UI thread. When it has finished, `hwnd` gets `msg`: wParam 1 for
+/// a start/stop/restart that ran, 4 for an install that succeeded, 0 when
+/// the user said no to the UAC prompt. Install failures carry a code in
+/// the parcel (wParam 2: exit code, 5: the process did not start); wParam 3
+/// means it did not finish in two minutes.
 pub fn service(hwnd: HWND, what: Service, msg: u32) {
-    let verb = match what {
-        Service::Start => "service-start",
-        Service::Stop => "service-stop",
-        Service::Restart => "service-restart",
-    };
-    if dry_run(verb, []) {
+    if dry_run(what.verb(), []) {
         // Nothing ran, so there is nothing to search again for.
         // Posts to this thread's window.
         win::post_app(hwnd, msg, 0, 0);
+        return;
+    }
+    if what == Service::Install {
+        let Some(exe) = daemon_exe() else {
+            crate::msgbox::show(
+                hwnd,
+                crate::text::tr(
+                    "goz-win7d.exe was not found beside goz-win7-gui.exe or on the PATH.",
+                ),
+                "goz-win7",
+                MB_OK | MB_ICONERROR,
+            );
+            return;
+        };
+        install(hwnd, exe, msg);
         return;
     }
     let owner = hwnd as usize;
@@ -454,6 +500,67 @@ pub fn service(hwnd: HWND, what: Service, msg: u32) {
         );
         // Posts to the window, which ignores it if it is gone.
         win::post_app(owner as HWND, msg, usize::from(ran), 0);
+    });
+}
+
+/// Runs `goz-win7d.exe install` elevated, off the UI thread. The UAC prompt
+/// is Windows'; if it is refused, nothing is reported (the user knows).
+fn install(hwnd: HWND, exe: PathBuf, msg: u32) {
+    enum Outcome {
+        Done,
+        Exit(u32),
+        NotStarted(u32),
+        Cancelled,
+        TimedOut,
+    }
+    let owner = hwnd as usize;
+    in_background(move || {
+        let file: Vec<u16> = exe.to_string_lossy().encode_utf16().collect();
+        let outcome = match win::shell::execute(&Execute {
+            owner: owner as HWND,
+            verb: Some("runas"),
+            file: &file,
+            params: Some("install"),
+            dir: None,
+            show: SW_HIDE,
+            process: true,
+        }) {
+            Err(code) if code == ERROR_CANCELLED => Outcome::Cancelled,
+            Err(code) => Outcome::NotStarted(code),
+            Ok(None) => Outcome::Done,
+            Ok(Some(process)) => {
+                // Install registers and starts the service, which never takes
+                // long; a start still pending after this is left to the
+                // search's own reconnects.
+                if process.wait(120_000) {
+                    match process.exit_code() {
+                        Some(0) | None => Outcome::Done,
+                        Some(code) => Outcome::Exit(code),
+                    }
+                } else {
+                    Outcome::TimedOut
+                }
+            }
+        };
+        // The window takes the code (for 2 and 5) from the parcel, and
+        // ignores the message if it is gone.
+        match outcome {
+            Outcome::Done => {
+                win::post_app(owner as HWND, msg, 4, 0);
+            }
+            Outcome::Exit(code) => {
+                crate::win::parcel::post(owner as HWND, msg, 2, code);
+            }
+            Outcome::NotStarted(code) => {
+                crate::win::parcel::post(owner as HWND, msg, 5, code);
+            }
+            Outcome::Cancelled => {
+                win::post_app(owner as HWND, msg, 0, 0);
+            }
+            Outcome::TimedOut => {
+                win::post_app(owner as HWND, msg, 3, 0);
+            }
+        }
     });
 }
 
@@ -488,6 +595,20 @@ mod tests {
             )
         );
         assert!(system_dir().to_ascii_lowercase().ends_with("system32"));
+        assert_eq!(Service::Install.verb(), "service-install");
+    }
+
+    #[test]
+    fn install_finds_the_daemon_beside_the_gui() {
+        let dir = std::env::temp_dir().join(format!("goz-win7-install-{}", std::process::id()));
+        let empty = dir.join("empty");
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&empty).unwrap();
+        let daemon = dir.join("goz-win7d.exe");
+        std::fs::write(&daemon, b"stub").unwrap();
+        assert_eq!(beside(&dir.join("goz-win7-gui.exe")), Some(daemon));
+        assert_eq!(beside(&empty.join("goz-win7-gui.exe")), None);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

@@ -56,6 +56,11 @@ const UNTRANSLATED: &[&str] = &[
     // The programs' names, as message boxes' titles.
     "goz-win7",
     "goz-win7-gui",
+    // The dry-run log's verbs for Tools' service commands.
+    "service-start",
+    "service-stop",
+    "service-restart",
+    "service-install",
     // A language's name is written in that language (Options > General).
     "English",
     // `GOZ_GUI_TEST_PANES`' panes, there only to test the docks.
