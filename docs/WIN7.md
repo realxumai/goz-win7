@@ -1,6 +1,6 @@
 # goz-win7 on Windows 7 SP1
 
-This branch (`win7`) ships goz-win7-gui v0.4.0 + goz-win7 v0.7.0 built for
+This branch (`win7`) ships goz-win7-gui v0.4.1 + goz-win7 v0.7.0 built for
 `x86_64-win7-windows-msvc` (Tier-3 target, `-Z build-std`, static CRT).
 Win7 support is a fork feature: the upstream READMEs still list Windows
 10/11 only.

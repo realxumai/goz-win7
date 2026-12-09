@@ -4,7 +4,7 @@
 
 # goz-win7
 
-**Windows 7 SP1 x64 的 [goz-gui](https://github.com/mustafaahci/goz-gui) 分支，由 [goz](https://github.com/mustafaahci/goz) 引擎驱动。**
+**Windows 7 SP1 x64 的 [goz-gui](https://github.com/mustafaahci/goz-gui) 分支，由 [goz-win7 引擎](https://github.com/realxumai/goz-win7-engine)驱动，该引擎是 [goz](https://github.com/mustafaahci/goz) 的分支。**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform: Windows 7 SP1 x64](https://img.shields.io/badge/platform-Windows%207%20SP1%20x64-0078D6.svg)](#系统要求)
@@ -112,7 +112,7 @@ goz-win7 是 **goz-gui** 及其 **goz** 引擎的非官方、便携式 Windows 7
 | `invoice\|receipt !draft` | 发票或收据，但排除草稿（需 goz-win7d v0.7.0 或更新） |
 | `*.txt content:"to do"` | 内容包含 “to do” 的文本文件（由 goz-win7-gui 读取，而非 goz-win7d） |
 
-“帮助 → 搜索语法”列出搜索框支持的全部内容；goz-win7 的 README 有[完整语法](https://github.com/mustafaahci/goz#search-syntax)。
+“帮助 → 搜索语法”列出搜索框支持的全部内容；goz-win7 的 README 有[完整语法](https://github.com/realxumai/goz-win7-engine#search-syntax)。
 
 ## 工作原理
 

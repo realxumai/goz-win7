@@ -384,7 +384,7 @@ pub fn menu_bar(run_history: bool) -> Bar {
         Cmd(HELP, "goz-win7 &Help\tF1"),
         Cmd(SEARCH_SYNTAX, "&Search Syntax"),
         Sep,
-        Cmd(WEBSITE, "Upstream goz &Website"),
+        Cmd(WEBSITE, "goz-win7 &Website"),
         Sep,
         Cmd(ABOUT, "&About goz-win7-gui\tCtrl+F1"),
     ]);

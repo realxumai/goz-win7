@@ -35,8 +35,8 @@ fn dry_run<'a>(verb: &str, items: impl IntoIterator<Item = &'a [u16]>) -> bool {
 }
 
 /// Where goz's documentation starts, for Help > goz Help.
-pub const HELP_URL: &str = "https://github.com/mustafaahci/goz#usage";
-pub const WEBSITE_URL: &str = "https://github.com/mustafaahci/goz";
+pub const HELP_URL: &str = "https://github.com/realxumai/goz-win7#quick-start";
+pub const WEBSITE_URL: &str = "https://github.com/realxumai/goz-win7";
 
 const BACKSLASH: u16 = b'\\' as u16;
 

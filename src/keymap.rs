@@ -357,7 +357,7 @@ pub const COMMANDS: &[Command] = &[
     ),
     c(
         "help_everything_website_keys",
-        "Help | Upstream goz Website",
+        "Help | goz-win7 Website",
         menu::WEBSITE,
     ),
     c(

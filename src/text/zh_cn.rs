@@ -106,7 +106,7 @@ pub const ENTRIES: &[(&str, &str)] = &[
     ("File | Set Run Count...", "文件 | 设置运行次数..."),
     ("Help | About goz-win7-gui", "帮助 | 关于 goz-win7-gui"),
     ("Help | goz-win7 Help", "帮助 | goz-win7 帮助"),
-    ("Help | Upstream goz Website", "帮助 | 上游 goz 网站"),
+    ("Help | goz-win7 Website", "帮助 | goz-win7 网站"),
     ("Help | Search Syntax", "帮助 | 搜索语法"),
     ("Help | Troubleshooting Information", "帮助 | 疑难解答信息"),
     ("History | Back", "历史 | 后退"),
@@ -396,7 +396,7 @@ pub const ENTRIES: &[(&str, &str)] = &[
     // Help.
     ("goz-win7 &Help", "goz-win7 帮助(&H)"),
     ("&Search Syntax", "搜索语法(&S)"),
-    ("Upstream goz &Website", "上游 goz 网站(&W)"),
+    ("goz-win7 &Website", "goz-win7 网站(&W)"),
     ("&About goz-win7-gui", "关于 goz-win7-gui(&A)"),
     ("&Troubleshooting Information", "疑难解答信息(&T)"),
     // The tray.

@@ -4,7 +4,7 @@
 
 # goz-win7
 
-**A Windows 7 SP1 x64 fork of [goz-gui](https://github.com/mustafaahci/goz-gui), powered by the [goz](https://github.com/mustafaahci/goz) engine.**
+**A Windows 7 SP1 x64 fork of [goz-gui](https://github.com/mustafaahci/goz-gui), powered by the [goz-win7 engine](https://github.com/realxumai/goz-win7-engine), a fork of [goz](https://github.com/mustafaahci/goz).**
 
 [**简体中文**](README.zh-CN.md) | English
 
@@ -112,7 +112,7 @@ Some searches to try:
 | `invoice\|receipt !draft` | Invoices or receipts, but no drafts (goz-win7d v0.7.0 or newer) |
 | `*.txt content:"to do"` | Text files that contain "to do" (read by goz-win7-gui, not by goz-win7d) |
 
-Help → Search Syntax lists everything the search box accepts; goz-win7's README has the [full syntax](https://github.com/mustafaahci/goz#search-syntax).
+Help → Search Syntax lists everything the search box accepts; goz-win7's README has the [full syntax](https://github.com/realxumai/goz-win7-engine#search-syntax).
 
 ## How it works
 
